@@ -217,11 +217,13 @@ export default function App() {
       <main>
         {route === 'welcome' && (
           <WelcomeScreen
-            language={inputs.language}
+            inputs={inputs}
+            district={district}
             strings={strings}
             hasSavedPlan={Boolean(saved)}
-            onSelectLanguage={(l) => updateInputs({ language: l })}
-            onStart={() => setRoute('intake')}
+            onChangeInputs={updateInputs}
+            onStartQuick={() => setRoute('verify')}
+            onOpenFullIntake={() => setRoute('intake')}
             onResume={() => setRoute('hub')}
             onOpenTools={() => setRoute('tools')}
           />
