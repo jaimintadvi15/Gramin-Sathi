@@ -153,7 +153,7 @@ export function SummaryExportScreen({
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4 px-4 py-4 pb-24">
+    <div className="mx-auto max-w-2xl space-y-4 px-4 py-4 pb-24 lg:max-w-5xl lg:px-6 lg:py-6 lg:pb-12">
       <div className="no-print flex items-center justify-between gap-2">
         <h2 className="text-lg font-extrabold text-stone-900">{t.bsTitle}</h2>
         <ReadAloudButton
@@ -165,8 +165,8 @@ export function SummaryExportScreen({
       </div>
 
       {/* Controls — hidden when printing to PDF */}
-      <div className="no-print space-y-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-        <div>
+      <div className="no-print grid grid-cols-1 gap-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-5">
           <label className="block text-xs font-semibold text-stone-700" htmlFor="applicant-name">
             {strings.applicantNameLabel}
           </label>
@@ -176,19 +176,18 @@ export function SummaryExportScreen({
             value={applicantName}
             onChange={(e) => onChangeApplicantName(e.target.value)}
             placeholder={strings.applicantNamePlaceholder}
-            className="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+            className="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
           />
         </div>
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-800"
-        >
-          <Printer className="h-4 w-4" />
-          <span>{t.bsDownloadPdf}</span>
-        </button>
-        <p className="text-[11px] text-stone-500">{t.bsPdfTip}</p>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:col-span-7">
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-800"
+          >
+            <Printer className="h-4 w-4" />
+            <span>{t.bsDownloadPdf}</span>
+          </button>
           <button
             type="button"
             onClick={handleBalanceSheetCsv}
@@ -207,6 +206,7 @@ export function SummaryExportScreen({
             <span>{t.bsLoanScheduleCsv}</span>
           </button>
         </div>
+        <p className="text-[11px] text-stone-500 lg:col-span-12">{t.bsPdfTip}</p>
       </div>
 
       {/* Printable A4 PDF Sheet */}

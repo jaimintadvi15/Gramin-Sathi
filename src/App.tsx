@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Calculator, Compass, FileCheck2, FileText, Sparkles, Sprout } from 'lucide-react';
 import { ANAND_DISTRICT_DATA } from './data/pilotDistrict/anand.ts';
 import { CATEGORY_TEMPLATES } from './data/categoryTemplates/index.ts';
@@ -67,6 +68,10 @@ export default function App() {
   const [checkedDocIds, setCheckedDocIds] = useState<string[]>(saved?.checkedDocIds ?? []);
   const [applicantName, setApplicantName] = useState<string>(saved?.applicantName ?? '');
   const [startupTargetOverride, setStartupTargetOverride] = useState<number | null>(null);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [route]);
 
   const strings = UI_STRINGS[inputs.language];
   const district = ANAND_DISTRICT_DATA;
@@ -190,142 +195,189 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-amber-50/40 text-stone-900">
-      {isReportView && (
-        <header className="no-print sticky top-0 z-20 border-b border-stone-200 bg-white/95 backdrop-blur">
-          <div className="mx-auto flex max-w-lg items-center justify-between px-4 py-2.5">
-            <button type="button" onClick={() => setRoute('intake')} className="flex items-center gap-1.5 text-sm font-extrabold text-emerald-900">
-              <Sprout className="h-4 w-4 text-emerald-600" />
-              <span>{strings.appName}</span>
-            </button>
-            <div className="flex items-center gap-1">
-              {(['gu', 'hi', 'en'] as Language[]).map((lang) => (
-                <button
-                  key={lang}
-                  type="button"
-                  onClick={() => updateInputs({ language: lang })}
-                  className={`rounded-md px-2 py-1 text-[11px] font-bold ${inputs.language === lang ? 'bg-emerald-700 text-white' : 'bg-stone-100 text-stone-600'}`}
-                >
-                  {lang === 'gu' ? 'ગુ' : lang === 'hi' ? 'हि' : 'EN'}
-                </button>
-              ))}
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-amber-50/40 text-stone-900 overflow-x-clip">
+        {isReportView && (
+          <header className="no-print sticky top-0 z-20 border-b border-stone-200 bg-white/95 backdrop-blur">
+            <div className="mx-auto flex max-w-lg items-center justify-between gap-4 px-4 py-2.5 lg:max-w-6xl lg:px-6">
+              <button type="button" onClick={() => setRoute('welcome')} className="flex shrink-0 items-center gap-1.5 text-sm font-extrabold text-emerald-900">
+                <Sprout className="h-4 w-4 text-emerald-600" />
+                <span>{strings.appName}</span>
+              </button>
+
+              {/* Desktop inline navigation tabs */}
+              <nav className="hidden items-center gap-1 lg:flex">
+                {(
+                  [
+                    { id: 'hub', label: strings.navHub, icon: Compass },
+                    { id: 'tools', label: strings.navTools, icon: Sparkles },
+                    { id: 'feasibility', label: strings.navFeasibility, icon: FileText },
+                    { id: 'finance', label: strings.navFinance, icon: Calculator },
+                    { id: 'export', label: strings.navExport, icon: FileCheck2 },
+                  ] as const
+                ).map(({ id, label, icon: Icon }) => {
+                  const active = route === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setRoute(id)}
+                      className={`relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                        active ? 'text-emerald-800' : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="desktop-nav-indicator"
+                          transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                          className="absolute inset-0 -z-10 rounded-lg bg-emerald-50 ring-1 ring-emerald-200"
+                        />
+                      )}
+                      <Icon className="h-4 w-4" />
+                      <span>{label}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+
+              <div className="flex shrink-0 items-center gap-1">
+                {(['gu', 'hi', 'en'] as Language[]).map((lang) => (
+                  <button
+                    key={lang}
+                    type="button"
+                    onClick={() => updateInputs({ language: lang })}
+                    className={`rounded-md px-2 py-1 text-[11px] font-bold transition ${inputs.language === lang ? 'bg-emerald-700 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'}`}
+                  >
+                    {lang === 'gu' ? 'ગુ' : lang === 'hi' ? 'हि' : 'EN'}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-        </header>
-      )}
+          </header>
+        )}
 
       <main>
-        {route === 'welcome' && (
-          <WelcomeScreen
-            inputs={inputs}
-            district={district}
-            strings={strings}
-            hasSavedPlan={Boolean(saved)}
-            onChangeInputs={updateInputs}
-            onStartQuick={() => setRoute('verify')}
-            onOpenFullIntake={() => setRoute('intake')}
-            onResume={() => setRoute('hub')}
-            onOpenTools={() => setRoute('tools')}
-          />
-        )}
-        {route === 'intake' && <IntakeScreen inputs={inputs} district={district} strings={strings} onChange={updateInputs} onBack={() => setRoute('welcome')} onNext={() => setRoute('verify')} />}
-        {route === 'verify' && (
-          <VerifyScreen
-            language={inputs.language}
-            villageName={displayVillageName}
-            verification={verification}
-            strings={strings}
-            onChange={(patch) => setVerification((prev) => ({ ...prev, ...patch }))}
-            onBack={() => setRoute('intake')}
-            onSkip={() => { setVerification((prev) => ({ ...prev, skipped: true })); setRoute('hub'); }}
-            onConfirm={() => { setVerification((prev) => ({ ...prev, skipped: false, verifiedAt: new Date().toISOString() })); setRoute('hub'); }}
-          />
-        )}
-        {route === 'hub' && (
-          <VerdictHubScreen
-            language={inputs.language}
-            villageName={displayVillageName}
-            strings={strings}
-            verdict={verdict}
-            activeLoan={activeLoan}
-            maxLoan={maxLoan}
-            rightSized={rightSized}
-            narrative={narrative}
-            useRecommendedSize={useRecommendedSize}
-            onToggleSize={(useRec) => { setStartupTargetOverride(null); setUseRecommendedSize(useRec); }}
-            onOpenVerify={() => setRoute('verify')}
-            onOpenTools={() => setRoute('tools')}
-            onGoFeasibility={() => setRoute('feasibility')}
-            onGoFinance={() => setRoute('finance')}
-            onGoExport={() => setRoute('export')}
-          />
-        )}
-        {route === 'tools' && (
-          <ToolsScreen
-            inputs={inputs}
-            village={village}
-            verification={verification}
-            activeLoan={activeLoan}
-            stress={stress}
-            strings={strings}
-            onSelectCategory={(category) => updateInputs({ category })}
-            onApplyToLoanPlan={applyFromStartupCalc}
-          />
-        )}
-        {route === 'feasibility' && (
-          <FeasibilityScreen
-            language={inputs.language}
-            strings={strings}
-            district={district}
-            village={village}
-            customVillageName={inputs.customVillageName}
-            template={template}
-            competitors={competitors}
-            onOpenVerify={() => setRoute('verify')}
-          />
-        )}
-        {route === 'finance' && (
-          <FinancialScreen
-            language={inputs.language}
-            strings={strings}
-            template={template}
-            loan={activeLoan}
-            maxLoan={maxLoan}
-            useRecommendedSize={useRecommendedSize}
-            onToggleSize={(useRec) => { setStartupTargetOverride(null); setUseRecommendedSize(useRec); }}
-            moratoriumMode={moratoriumMode}
-            onChangeMoratoriumMode={setMoratoriumMode}
-            breakdown={breakdown}
-            economics={economics}
-            stress={stress}
-            balanceSheet={balanceSheet}
-            leanSeasonPct={leanSeasonPct}
-            onChangeLeanSeasonPct={setCustomLeanSeasonPct}
-            onOpenBalanceSheetPdf={() => setRoute('export')}
-          />
-        )}
-        {route === 'export' && (
-          <SummaryExportScreen
-            language={inputs.language}
-            strings={strings}
-            villageName={displayVillageName}
-            blockName={block.name}
-            districtName={district.districtName}
-            applicantName={applicantName}
-            onChangeApplicantName={setApplicantName}
-            template={template}
-            loan={activeLoan}
-            stress={stress}
-            verdict={verdict}
-            balanceSheet={balanceSheet}
-            checkedDocIds={checkedDocIds}
-            onToggleDoc={(docId) => setCheckedDocIds((prev) => (prev.includes(docId) ? prev.filter((id) => id !== docId) : [...prev, docId]))}
-          />
-        )}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={route}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {route === 'welcome' && (
+              <WelcomeScreen
+                inputs={inputs}
+                district={district}
+                strings={strings}
+                hasSavedPlan={Boolean(saved)}
+                onChangeInputs={updateInputs}
+                onStartQuick={() => setRoute('verify')}
+                onOpenFullIntake={() => setRoute('intake')}
+                onResume={() => setRoute('hub')}
+                onOpenTools={() => setRoute('tools')}
+              />
+            )}
+            {route === 'intake' && <IntakeScreen inputs={inputs} district={district} strings={strings} onChange={updateInputs} onBack={() => setRoute('welcome')} onNext={() => setRoute('verify')} />}
+            {route === 'verify' && (
+              <VerifyScreen
+                language={inputs.language}
+                villageName={displayVillageName}
+                verification={verification}
+                strings={strings}
+                onChange={(patch) => setVerification((prev) => ({ ...prev, ...patch }))}
+                onBack={() => setRoute('intake')}
+                onSkip={() => { setVerification((prev) => ({ ...prev, skipped: true })); setRoute('hub'); }}
+                onConfirm={() => { setVerification((prev) => ({ ...prev, skipped: false, verifiedAt: new Date().toISOString() })); setRoute('hub'); }}
+              />
+            )}
+            {route === 'hub' && (
+              <VerdictHubScreen
+                language={inputs.language}
+                villageName={displayVillageName}
+                strings={strings}
+                verdict={verdict}
+                activeLoan={activeLoan}
+                maxLoan={maxLoan}
+                rightSized={rightSized}
+                narrative={narrative}
+                useRecommendedSize={useRecommendedSize}
+                onToggleSize={(useRec) => { setStartupTargetOverride(null); setUseRecommendedSize(useRec); }}
+                onOpenVerify={() => setRoute('verify')}
+                onOpenTools={() => setRoute('tools')}
+                onGoFeasibility={() => setRoute('feasibility')}
+                onGoFinance={() => setRoute('finance')}
+                onGoExport={() => setRoute('export')}
+              />
+            )}
+            {route === 'tools' && (
+              <ToolsScreen
+                inputs={inputs}
+                village={village}
+                verification={verification}
+                activeLoan={activeLoan}
+                stress={stress}
+                strings={strings}
+                onSelectCategory={(category) => updateInputs({ category })}
+                onApplyToLoanPlan={applyFromStartupCalc}
+              />
+            )}
+            {route === 'feasibility' && (
+              <FeasibilityScreen
+                language={inputs.language}
+                strings={strings}
+                district={district}
+                village={village}
+                customVillageName={inputs.customVillageName}
+                template={template}
+                competitors={competitors}
+                onOpenVerify={() => setRoute('verify')}
+              />
+            )}
+            {route === 'finance' && (
+              <FinancialScreen
+                language={inputs.language}
+                strings={strings}
+                template={template}
+                loan={activeLoan}
+                maxLoan={maxLoan}
+                useRecommendedSize={useRecommendedSize}
+                onToggleSize={(useRec) => { setStartupTargetOverride(null); setUseRecommendedSize(useRec); }}
+                moratoriumMode={moratoriumMode}
+                onChangeMoratoriumMode={setMoratoriumMode}
+                breakdown={breakdown}
+                economics={economics}
+                stress={stress}
+                balanceSheet={balanceSheet}
+                leanSeasonPct={leanSeasonPct}
+                onChangeLeanSeasonPct={setCustomLeanSeasonPct}
+                onOpenBalanceSheetPdf={() => setRoute('export')}
+              />
+            )}
+            {route === 'export' && (
+              <SummaryExportScreen
+                language={inputs.language}
+                strings={strings}
+                villageName={displayVillageName}
+                blockName={block.name}
+                districtName={district.districtName}
+                applicantName={applicantName}
+                onChangeApplicantName={setApplicantName}
+                template={template}
+                loan={activeLoan}
+                stress={stress}
+                verdict={verdict}
+                balanceSheet={balanceSheet}
+                checkedDocIds={checkedDocIds}
+                onToggleDoc={(docId) => setCheckedDocIds((prev) => (prev.includes(docId) ? prev.filter((id) => id !== docId) : [...prev, docId]))}
+              />
+            )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       {isReportView && (
-        <nav className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-stone-200 bg-white/95 backdrop-blur">
+        <nav className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-stone-200 bg-white/95 backdrop-blur lg:hidden">
           <div className="mx-auto grid max-w-lg grid-cols-5">
             {(
               [
@@ -342,9 +394,16 @@ export default function App() {
                   key={id}
                   type="button"
                   onClick={() => setRoute(id)}
-                  className={`flex flex-col items-center gap-0.5 py-2.5 text-[10px] font-semibold transition ${active ? 'text-emerald-700' : 'text-stone-500'}`}
+                  className={`relative flex flex-col items-center gap-0.5 py-2.5 text-[10px] font-semibold transition-colors ${active ? 'text-emerald-700' : 'text-stone-500 hover:text-stone-800'}`}
                 >
-                  <Icon className={`h-5 w-5 ${active ? 'stroke-[2.5]' : ''}`} />
+                  {active && (
+                    <motion.span
+                      layoutId="bottom-nav-indicator"
+                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                      className="absolute inset-x-2 top-0 h-0.5 rounded-full bg-emerald-600"
+                    />
+                  )}
+                  <Icon className={`h-5 w-5 transition-transform ${active ? 'scale-105 stroke-[2.5]' : ''}`} />
                   <span className="truncate">{label}</span>
                 </button>
               );
@@ -352,6 +411,7 @@ export default function App() {
           </div>
         </nav>
       )}
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

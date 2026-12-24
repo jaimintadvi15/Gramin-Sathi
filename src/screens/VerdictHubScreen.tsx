@@ -51,8 +51,10 @@ export function VerdictHubScreen({
     const audioText = `${narrative.summaryHeadline}. ${narrative.viabilityExplanation} ${narrative.sizingExplanation} ${narrative.repaymentExplanation}`;
 
     return (
-        <div className="mx-auto max-w-lg space-y-4 px-4 py-4 pb-24">
-            <div className={`rounded-2xl border p-4 shadow-sm ${verdictMeta.box}`}>
+        <div className="mx-auto max-w-lg space-y-4 px-4 py-4 pb-24 lg:max-w-6xl lg:px-6 lg:py-6 lg:pb-12">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
+                <div className="space-y-4 lg:col-span-7">
+                    <div className={`rounded-2xl border p-4 shadow-sm ${verdictMeta.box}`}>
                 <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
                         {verdictMeta.icon}
@@ -108,6 +110,9 @@ export function VerdictHubScreen({
                     ))}
                 </ul>
             </section>
+                </div>
+
+                <div className="space-y-4 lg:col-span-5">
 
             <section className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
                 <div className="flex items-center gap-1.5 text-sm font-bold text-stone-900"><Compass className="h-4 w-4 text-emerald-700" /><span>{strings.alternativesTitle}</span></div>
@@ -133,9 +138,11 @@ export function VerdictHubScreen({
                 <button type="button" onClick={onGoFinance} className="flex items-center justify-between rounded-2xl border border-stone-200 bg-white px-4 py-3 text-left text-sm font-bold shadow-sm">
                     <span>{strings.financeTitle}</span><ArrowRight className="h-4 w-4 text-emerald-700" />
                 </button>
-                <button type="button" onClick={onGoExport} className="flex items-center justify-between rounded-2xl bg-emerald-700 px-4 py-3.5 text-left text-sm font-bold text-white shadow-sm">
+                <button type="button" onClick={onGoExport} className="flex items-center justify-between rounded-2xl bg-emerald-700 px-4 py-3.5 text-left text-sm font-bold text-white shadow-sm hover:bg-emerald-800">
                     <span>{strings.exportTitle}</span><ArrowRight className="h-4 w-4" />
                 </button>
+            </div>
+                </div>
             </div>
         </div>
     );

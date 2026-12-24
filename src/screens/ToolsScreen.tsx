@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -168,7 +169,7 @@ export function ToolsScreen({
   };
 
   return (
-    <div className="mx-auto max-w-lg space-y-4 px-4 py-4 pb-24">
+    <div className="mx-auto max-w-lg space-y-4 px-4 py-4 pb-24 lg:max-w-6xl lg:px-6 lg:py-6 lg:pb-12">
       <div>
         <div className="flex items-center gap-1.5 text-lg font-extrabold text-stone-900">
           <Sparkles className="h-5 w-5 text-emerald-700" />
@@ -193,12 +194,19 @@ export function ToolsScreen({
               key={id}
               type="button"
               onClick={() => setTab(id)}
-              className={`flex flex-col items-center gap-0.5 rounded-xl px-1 py-2 text-[10px] font-bold transition ${
-                active ? 'bg-white text-emerald-800 shadow-sm' : 'text-stone-600'
+              className={`relative flex flex-col items-center gap-0.5 rounded-xl px-1 py-2 text-[10px] font-bold transition-colors ${
+                active ? 'text-emerald-800' : 'text-stone-600 hover:text-stone-900'
               }`}
             >
-              <Icon className="h-4 w-4" />
-              <span className="truncate">{label}</span>
+              {active && (
+                <motion.span
+                  layoutId="tools-active-pill"
+                  transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                  className="absolute inset-0 rounded-xl bg-white shadow-sm"
+                />
+              )}
+              <Icon className="relative z-10 h-4 w-4" />
+              <span className="relative z-10 truncate">{label}</span>
             </button>
           );
         })}
@@ -226,9 +234,18 @@ export function ToolsScreen({
       )}
 
       {/* TOOL 1: AI Business Idea Generator */}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={tab}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="space-y-3"
+        >
       {tab === 'ideas' && (
-        <div className="space-y-3">
-          <section className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <section className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm md:col-span-2 lg:col-span-3">
             <h3 className="text-sm font-bold text-stone-900">{strings.ideasTitle}</h3>
             <p className="mt-1 text-xs text-stone-500">{strings.ideasResourcesLabel}</p>
             <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -502,9 +519,9 @@ export function ToolsScreen({
 
       {/* TOOL 4: AI Business Risk Assessment */}
       {tab === 'risk' && (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <section
-            className={`rounded-2xl border p-4 shadow-sm ${
+            className={`rounded-2xl border p-4 shadow-sm md:col-span-2 ${
               riskReport.overallLevel === 'low'
                 ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
                 : riskReport.overallLevel === 'medium'
@@ -564,6 +581,8 @@ export function ToolsScreen({
           })}
         </div>
       )}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }
