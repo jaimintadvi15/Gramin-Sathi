@@ -223,8 +223,8 @@ export function WelcomeScreen({
                                                 type="button"
                                                 onClick={() => onChangeInputs({ category: cat.id })}
                                                 className={`flex flex-col items-center gap-1 rounded-xl border px-2 py-2 text-center transition ${active
-                                                        ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm'
-                                                        : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-emerald-300'
+                                                    ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm'
+                                                    : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-emerald-300'
                                                     }`}
                                             >
                                                 <Icon className="h-4 w-4" />
@@ -250,8 +250,8 @@ export function WelcomeScreen({
                                                 type="button"
                                                 onClick={() => onChangeInputs({ marginMoney: amt })}
                                                 className={`rounded-full px-2 py-0.5 text-[10px] font-bold transition ${inputs.marginMoney === amt
-                                                        ? 'bg-amber-500 text-white'
-                                                        : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                                                    ? 'bg-amber-500 text-white'
+                                                    : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
                                                     }`}
                                             >
                                                 {amt >= 100_000 ? '₹1L' : `₹${amt / 1000}k`}
