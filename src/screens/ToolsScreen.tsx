@@ -7,7 +7,7 @@ import {
   CheckCircle2,
   Lightbulb,
   ShieldAlert,
-  Sparkles,
+  ClipboardList,
 } from 'lucide-react';
 import { CATEGORY_LIST, CATEGORY_TEMPLATES } from '../data/categoryTemplates/index.ts';
 import type {
@@ -172,7 +172,7 @@ export function ToolsScreen({
     <div className="mx-auto max-w-lg space-y-4 px-4 py-4 pb-24 lg:max-w-6xl lg:px-6 lg:py-6 lg:pb-12">
       <div>
         <div className="flex items-center gap-1.5 text-lg font-extrabold text-stone-900">
-          <Sparkles className="h-5 w-5 text-emerald-700" />
+          <ClipboardList className="h-5 w-5 text-emerald-800" />
           <span>{strings.toolsTitle}</span>
         </div>
         <p className="mt-0.5 text-xs text-stone-600">{strings.toolsSubtitle}</p>

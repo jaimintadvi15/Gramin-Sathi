@@ -5,7 +5,7 @@ import {
     FileDown,
     Milk,
     Scissors,
-    Sparkles,
+    ClipboardList,
     Sprout,
     Store,
     Calculator,
@@ -330,7 +330,7 @@ export function WelcomeScreen({
                                     onClick={onOpenTools}
                                     className="inline-flex items-center gap-1 text-emerald-800 hover:underline"
                                 >
-                                    <Sparkles className="h-3.5 w-3.5" />
+                                    <ClipboardList className="h-3.5 w-3.5" />
                                     <span>{strings.openToolsBtn}</span>
                                 </button>
                                 <div className="flex items-center gap-3">

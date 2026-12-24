@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { Calculator, Compass, FileCheck2, FileText, Sparkles, Sprout } from 'lucide-react';
+import { ClipboardList, Calculator, Compass, FileCheck2, FileText, Sprout } from 'lucide-react';
 import { ANAND_DISTRICT_DATA } from './data/pilotDistrict/anand.ts';
 import { CATEGORY_TEMPLATES } from './data/categoryTemplates/index.ts';
 import type {
@@ -208,7 +208,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-amber-50/40 text-stone-900 overflow-x-clip">
+      <div className="min-h-screen bg-[#f6f4ee] text-stone-900 overflow-x-clip">
         {isReportView && (
           <header className="no-print sticky top-0 z-20 border-b border-stone-200 bg-white/95 backdrop-blur">
             <div className="mx-auto flex max-w-lg items-center justify-between gap-4 px-4 py-2.5 lg:max-w-6xl lg:px-6">
@@ -222,7 +222,7 @@ export default function App() {
                 {(
                   [
                     { id: 'hub', label: strings.navHub, icon: Compass },
-                    { id: 'tools', label: strings.navTools, icon: Sparkles },
+                    { id: 'tools', label: strings.navTools, icon: ClipboardList },
                     { id: 'feasibility', label: strings.navFeasibility, icon: FileText },
                     { id: 'finance', label: strings.navFinance, icon: Calculator },
                     { id: 'export', label: strings.navExport, icon: FileCheck2 },
@@ -315,6 +315,7 @@ export default function App() {
                 narrative={narrative}
                 useRecommendedSize={useRecommendedSize}
                 onToggleSize={(useRec) => { setStartupTargetOverride(null); setUseRecommendedSize(useRec); }}
+                economics={economics}
                 dataSource={effectiveEconomicsResult.activeSource}
                 onOpenVerify={() => setRoute('verify')}
                 onOpenTools={() => setRoute('tools')}
@@ -398,7 +399,7 @@ export default function App() {
             {(
               [
                 { id: 'hub', label: strings.navHub, icon: Compass },
-                { id: 'tools', label: strings.navTools, icon: Sparkles },
+                { id: 'tools', label: strings.navTools, icon: ClipboardList },
                 { id: 'feasibility', label: strings.navFeasibility, icon: FileText },
                 { id: 'finance', label: strings.navFinance, icon: Calculator },
                 { id: 'export', label: strings.navExport, icon: FileCheck2 },

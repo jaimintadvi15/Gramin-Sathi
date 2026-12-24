@@ -4,6 +4,7 @@
   html {
     font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Gujarati", "Noto Sans Devanagari", Roboto, sans-serif;
     scroll-behavior: smooth;
+    background-color: #f6f4ee;
   }
 }
 

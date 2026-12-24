@@ -64,15 +64,27 @@ export function assessBusinessRisks(params: {
       en:
         loan.status === 'NEITHER_SCHEME_APPLIES'
           ? 'Project cost exceeds ₹50 lakh scheme limit.'
-          : `Baseline DSCR is ${baseDscr?.toFixed(2) ?? '—'} (safe target is ≥ 1.50).`,
+          : debtScore >= 70
+            ? 'Monthly earnings barely cover the loan instalment — high default risk.'
+            : debtScore >= 45
+              ? 'Small cushion left after expenses and loan instalment.'
+              : 'Monthly earnings leave comfortable room after paying the loan instalment.',
       hi:
         loan.status === 'NEITHER_SCHEME_APPLIES'
           ? 'प्रोजेक्ट लागत ₹50 लाख सीमा से अधिक है।'
-          : `सामान्य DSCR ${baseDscr?.toFixed(2) ?? '—'} है (सुरक्षित लक्ष्य ≥ 1.50)।`,
+          : debtScore >= 70
+            ? 'मासिक कमाई से किश्त भरना कठिन होगा — भारी दबाव।'
+            : debtScore >= 45
+              ? 'खर्च और किश्त के बाद बहुत कम बचत बचती है।'
+              : 'खर्च और किश्त के बाद भी आरामदायक बचत रहती है।',
       gu:
         loan.status === 'NEITHER_SCHEME_APPLIES'
           ? 'પ્રોજેક્ટ ખર્ચ ₹50 લાખની મર્યાદાથી વધુ છે.'
-          : `સામાન્ય DSCR ${baseDscr?.toFixed(2) ?? '—'} છે (સલામત લક્ષ્ય ≥ 1.50).`,
+          : debtScore >= 70
+            ? 'માસિક કમાણીમાંથી હપ્તો ભરવો મુશ્કેલ પડશે.'
+            : debtScore >= 45
+              ? 'ખર્ચ અને હપ્તા પછી બહુ ઓછી બચત રહે છે.'
+              : 'ખર્ચ અને હપ્તા પછી પણ સારી બચત રહે છે.',
     },
     mitigation: {
       en: 'Reduce starting project size or borrow only what matches verified demand.',

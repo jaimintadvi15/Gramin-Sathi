@@ -187,15 +187,15 @@ export function checkBusinessFeasibility(params: {
           en:
             loan.status === 'NEITHER_SCHEME_APPLIES'
               ? 'Above ₹50 lakh scheme limit.'
-              : `Est. monthly surplus ₹${monthlySurplusBeforeLoan.toLocaleString('en-IN')} vs DSCR ${baselineDscr?.toFixed(2) ?? '—'}.`,
+              : `About ₹${monthlySurplusBeforeLoan.toLocaleString('en-IN')}/mo left before ₹${Math.round(loan.quarterlyInstalment / 3).toLocaleString('en-IN')}/mo loan saving.`,
           hi:
             loan.status === 'NEITHER_SCHEME_APPLIES'
               ? '₹50 लाख योजना सीमा से ऊपर।'
-              : `मासिक बचत ₹${monthlySurplusBeforeLoan.toLocaleString('en-IN')} • DSCR ${baselineDscr?.toFixed(2) ?? '—'}।`,
+              : `किश्त से पहले ₹${monthlySurplusBeforeLoan.toLocaleString('en-IN')}/माह बचत vs ₹${Math.round(loan.quarterlyInstalment / 3).toLocaleString('en-IN')}/माह किश्त।`,
           gu:
             loan.status === 'NEITHER_SCHEME_APPLIES'
               ? '₹50 લાખ યોજના મર્યાદાથી વધુ.'
-              : `માસિક બચત ₹${monthlySurplusBeforeLoan.toLocaleString('en-IN')} • DSCR ${baselineDscr?.toFixed(2) ?? '—'}.`,
+              : `હપ્તા પહેલા ₹${monthlySurplusBeforeLoan.toLocaleString('en-IN')}/માસ બચત vs ₹${Math.round(loan.quarterlyInstalment / 3).toLocaleString('en-IN')}/માસ હપ્તો.`,
         },
       },
       {
