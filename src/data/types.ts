@@ -152,6 +152,16 @@ export interface UserInputs {
 
 export type MoratoriumInterestMode = 'pay_as_due' | 'capitalize';
 
+export interface RealNumbersInput {
+    enabled: boolean;
+    unitPrice: number | null;
+    dailyUnits: number | null;
+    daysOpenPerMonth: number | null;
+    monthlySalesOverride: number | null;
+    monthlyVariableCostOverride: number | null;
+    monthlyFixedCostOverride: number | null;
+}
+
 export interface AdvisoryNarrative {
     source: 'gemini' | 'deterministic_fallback';
     language: Language;

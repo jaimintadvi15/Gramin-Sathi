@@ -1,4 +1,4 @@
-import type { LocalVerificationInput, MoratoriumInterestMode, UserInputs } from '../data/types.ts';
+import type { LocalVerificationInput, MoratoriumInterestMode, RealNumbersInput, UserInputs } from '../data/types.ts';
 
 const STORAGE_KEY = 'graminsathi_pilot_state_v1';
 
@@ -10,6 +10,7 @@ export interface PersistedAppState {
     applicantName: string;
     useRecommendedSize: boolean;
     customLeanSeasonPct: number | null;
+    realNumbers?: RealNumbersInput;
     savedAt: string;
 }
 

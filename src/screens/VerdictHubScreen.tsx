@@ -5,6 +5,7 @@ import type { LoanCalculationResult } from '../domain/financialEngine.ts';
 import type { RightSizedEstimate } from '../domain/unitEconomics.ts';
 import type { VerdictResult } from '../domain/verdictEngine.ts';
 import { pickText, type UiStrings } from '../i18n/index.ts';
+import { REAL_NUMBERS_TERMS } from '../i18n/realNumbersTerms.ts';
 import { ReadAloudButton } from '../components/VoiceButton.tsx';
 import { formatInr } from '../utils/format.ts';
 
@@ -19,6 +20,7 @@ export function VerdictHubScreen({
     narrative,
     useRecommendedSize,
     onToggleSize,
+    dataSource,
     onOpenVerify,
     onOpenTools,
     onGoFeasibility,
@@ -35,6 +37,7 @@ export function VerdictHubScreen({
     narrative: AdvisoryNarrative;
     useRecommendedSize: boolean;
     onToggleSize: (useRec: boolean) => void;
+    dataSource: 'user_numbers' | 'model_estimate';
     onOpenVerify: () => void;
     onOpenTools: () => void;
     onGoFeasibility: () => void;
@@ -74,6 +77,19 @@ export function VerdictHubScreen({
                         <span>{strings.editBtn}</span>
                     </button>
                     <span className="text-[11px] opacity-70">{narrative.source === 'gemini' ? 'Narrative: AI grounded' : 'Narrative: Offline verified'}</span>
+                    <button
+                      type="button"
+                      onClick={onGoFinance}
+                      className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
+                        dataSource === 'user_numbers'
+                          ? 'bg-emerald-700 text-white'
+                          : 'bg-white/80 text-stone-800 hover:bg-white'
+                      }`}
+                    >
+                      {dataSource === 'user_numbers'
+                        ? REAL_NUMBERS_TERMS[language].badgeUser
+                        : REAL_NUMBERS_TERMS[language].badgeEstimate}
+                    </button>
                 </div>
             </div>
 

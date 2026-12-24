@@ -9,6 +9,7 @@ import type {
   Language,
   LocalVerificationInput,
   MoratoriumInterestMode,
+  RealNumbersInput,
   UserInputs,
 } from './data/types.ts';
 import { calculateLoan } from './domain/financialEngine.ts';
@@ -18,6 +19,10 @@ import {
   estimateRightSizedProject,
   resolveCompetitorProfile,
 } from './domain/unitEconomics.ts';
+import {
+  EMPTY_REAL_NUMBERS,
+  applyRealNumbersToEconomics,
+} from './domain/realNumbers.ts';
 import { runStressTest } from './domain/stressTest.ts';
 import { evaluateVerdict } from './domain/verdictEngine.ts';
 import { generateBalanceSheet } from './domain/balanceSheet.ts';
@@ -68,6 +73,7 @@ export default function App() {
   const [checkedDocIds, setCheckedDocIds] = useState<string[]>(saved?.checkedDocIds ?? []);
   const [applicantName, setApplicantName] = useState<string>(saved?.applicantName ?? '');
   const [startupTargetOverride, setStartupTargetOverride] = useState<number | null>(null);
+  const [realNumbers, setRealNumbers] = useState<RealNumbersInput>(saved?.realNumbers ?? EMPTY_REAL_NUMBERS);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -81,8 +87,8 @@ export default function App() {
   const displayVillageName = village?.name ?? (inputs.customVillageName.trim() || `${block.name} (Village)`);
 
   useEffect(() => {
-    saveAppState({ inputs, verification, moratoriumMode, checkedDocIds, applicantName, useRecommendedSize, customLeanSeasonPct });
-  }, [inputs, verification, moratoriumMode, checkedDocIds, applicantName, useRecommendedSize, customLeanSeasonPct]);
+    saveAppState({ inputs, verification, moratoriumMode, checkedDocIds, applicantName, useRecommendedSize, customLeanSeasonPct, realNumbers });
+  }, [inputs, verification, moratoriumMode, checkedDocIds, applicantName, useRecommendedSize, customLeanSeasonPct, realNumbers]);
 
   const maxLoan = useMemo(() => calculateLoan(inputs.marginMoney, { moratoriumMode }), [inputs.marginMoney, moratoriumMode]);
   const competitors = useMemo(() => resolveCompetitorProfile(village, inputs.category, verification), [village, inputs.category, verification]);
@@ -106,7 +112,7 @@ export default function App() {
   );
 
   const breakdown = useMemo(() => buildProjectCostBreakdown(activeLoan.projectCost, template), [activeLoan.projectCost, template]);
-  const economics = useMemo(
+  const baseEconomics = useMemo(
     () =>
       estimateOperatingEconomics(activeLoan.projectCost, template, {
         density: competitors.density,
@@ -116,6 +122,12 @@ export default function App() {
       }),
     [activeLoan.projectCost, template, competitors.density, inputs.experience, verification.hasConfirmedBuyer, verification.hasRegularSupplier],
   );
+
+  const effectiveEconomicsResult = useMemo(
+    () => applyRealNumbersToEconomics(baseEconomics, realNumbers, template),
+    [baseEconomics, realNumbers, template],
+  );
+  const economics = effectiveEconomicsResult.economics;
 
   const leanSeasonPct = customLeanSeasonPct ?? template.defaultLeanSeasonRevenuePct;
   const stress = useMemo(() => runStressTest(activeLoan, economics, leanSeasonPct), [activeLoan, economics, leanSeasonPct]);
@@ -303,6 +315,7 @@ export default function App() {
                 narrative={narrative}
                 useRecommendedSize={useRecommendedSize}
                 onToggleSize={(useRec) => { setStartupTargetOverride(null); setUseRecommendedSize(useRec); }}
+                dataSource={effectiveEconomicsResult.activeSource}
                 onOpenVerify={() => setRoute('verify')}
                 onOpenTools={() => setRoute('tools')}
                 onGoFeasibility={() => setRoute('feasibility')}
@@ -347,6 +360,9 @@ export default function App() {
                 onChangeMoratoriumMode={setMoratoriumMode}
                 breakdown={breakdown}
                 economics={economics}
+                realNumbers={realNumbers}
+                activeEconomicsSource={effectiveEconomicsResult.activeSource}
+                onChangeRealNumbers={setRealNumbers}
                 stress={stress}
                 balanceSheet={balanceSheet}
                 leanSeasonPct={leanSeasonPct}

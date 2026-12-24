@@ -8,7 +8,7 @@ import {
   ChevronUp,
   FileDown,
 } from 'lucide-react';
-import type { CategoryTemplate, Language, MoratoriumInterestMode } from '../data/types.ts';
+import type { CategoryTemplate, Language, MoratoriumInterestMode, RealNumbersInput } from '../data/types.ts';
 import type { LoanCalculationResult } from '../domain/financialEngine.ts';
 import type { StressTestReport } from '../domain/stressTest.ts';
 import type { OperatingEconomics, ProjectCostBreakdown } from '../domain/unitEconomics.ts';
@@ -16,6 +16,7 @@ import type { BusinessBalanceSheet } from '../domain/balanceSheet.ts';
 import { pickText, type UiStrings } from '../i18n/index.ts';
 import { SIMPLE_FINANCE_TERMS } from '../i18n/simpleTerms.ts';
 import { ReadAloudButton } from '../components/VoiceButton.tsx';
+import { RealNumbersCard } from '../components/RealNumbersCard.tsx';
 import { formatInr, formatInrExact } from '../utils/format.ts';
 
 const LazyStressChart = lazy(() => import('../components/StressChart.tsx'));
@@ -32,6 +33,9 @@ export function FinancialScreen({
   onChangeMoratoriumMode,
   breakdown,
   economics,
+  realNumbers,
+  activeEconomicsSource,
+  onChangeRealNumbers,
   stress,
   balanceSheet,
   leanSeasonPct,
@@ -49,6 +53,9 @@ export function FinancialScreen({
   onChangeMoratoriumMode: (mode: MoratoriumInterestMode) => void;
   breakdown: ProjectCostBreakdown;
   economics: OperatingEconomics;
+  realNumbers: RealNumbersInput;
+  activeEconomicsSource: 'user_numbers' | 'model_estimate';
+  onChangeRealNumbers: (next: RealNumbersInput) => void;
   stress: StressTestReport;
   balanceSheet: BusinessBalanceSheet;
   leanSeasonPct: number;
@@ -229,6 +236,18 @@ export function FinancialScreen({
           </section>
           </div>
           </div>
+
+          {/* Real Local Numbers Input Card */}
+          <RealNumbersCard
+            language={language}
+            category={template.id}
+            realNumbers={realNumbers}
+            effectiveEconomics={economics}
+            activeSource={activeEconomicsSource}
+            listenLabel={strings.listenBtn}
+            stopLabel={strings.stopListenBtn}
+            onChange={onChangeRealNumbers}
+          />
 
           {/* Collapsible Extra Details (keeps screen calm & simple!) */}
           <button
