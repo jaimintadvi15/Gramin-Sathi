@@ -19,6 +19,7 @@ import {
 } from './domain/unitEconomics.ts';
 import { runStressTest } from './domain/stressTest.ts';
 import { evaluateVerdict } from './domain/verdictEngine.ts';
+import { generateBalanceSheet } from './domain/balanceSheet.ts';
 import { fetchAdvisoryNarrative } from './services/advisoryClient.ts';
 import { buildDeterministicNarrative } from '../server/advisoryPrompt.ts';
 import { loadAppState, saveAppState } from './services/storageService.ts';
@@ -113,6 +114,10 @@ export default function App() {
 
   const leanSeasonPct = customLeanSeasonPct ?? template.defaultLeanSeasonRevenuePct;
   const stress = useMemo(() => runStressTest(activeLoan, economics, leanSeasonPct), [activeLoan, economics, leanSeasonPct]);
+  const balanceSheet = useMemo(
+    () => generateBalanceSheet(activeLoan, breakdown, economics),
+    [activeLoan, breakdown, economics],
+  );
   const verdict = useMemo(
     () => evaluateVerdict({ category: inputs.category, loan: activeLoan, stress, rightSized, competitorDensity: competitors.density, verification }),
     [inputs.category, activeLoan, stress, rightSized, competitors.density, verification],
@@ -291,8 +296,10 @@ export default function App() {
             breakdown={breakdown}
             economics={economics}
             stress={stress}
+            balanceSheet={balanceSheet}
             leanSeasonPct={leanSeasonPct}
             onChangeLeanSeasonPct={setCustomLeanSeasonPct}
+            onOpenBalanceSheetPdf={() => setRoute('export')}
           />
         )}
         {route === 'export' && (
@@ -308,6 +315,7 @@ export default function App() {
             loan={activeLoan}
             stress={stress}
             verdict={verdict}
+            balanceSheet={balanceSheet}
             checkedDocIds={checkedDocIds}
             onToggleDoc={(docId) => setCheckedDocIds((prev) => (prev.includes(docId) ? prev.filter((id) => id !== docId) : [...prev, docId]))}
           />
