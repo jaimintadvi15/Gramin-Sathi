@@ -1,6 +1,15 @@
 import { Suspense, lazy, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { AlertTriangle, CheckCircle2, ChevronDown, ChevronUp, FileDown } from 'lucide-react';
+import {
+  AlertTriangleIcon,
+  BalanceSheetIcon,
+  CheckCircleIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
+  DownloadIcon,
+  RepaymentIcon,
+  SavingsIcon,
+} from '../components/icons/index.ts';
 import type { CategoryTemplate, Language, MoratoriumInterestMode, RealNumbersInput } from '../data/types.ts';
 import type { LoanCalculationResult } from '../domain/financialEngine.ts';
 import type { StressTestReport } from '../domain/stressTest.ts';
@@ -109,7 +118,7 @@ export function FinancialScreen({
       {loan.status === 'NEITHER_SCHEME_APPLIES' ? (
         <div className="border-l-4 border-[#991B1B] bg-[#FEF2F2] p-5 text-sm font-semibold text-[#991B1B]">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="h-5 w-5" />
+            <AlertTriangleIcon size={20} />
             <span>{t.bsOver50L}</span>
           </div>
         </div>
@@ -132,7 +141,10 @@ export function FinancialScreen({
               </div>
             </div>
             <div className="p-4 sm:p-5">
-              <div className="text-xs font-medium text-stone-500">{t.emiEvery3Months}</div>
+              <div className="flex items-center gap-1.5 text-xs font-medium text-stone-500">
+                <RepaymentIcon size={15} animation="contextual" />
+                <span>{t.emiEvery3Months}</span>
+              </div>
               <div className="mt-1 text-2xl font-bold text-stone-900">
                 {formatInr(Math.round(loan.quarterlyInstalment))}
               </div>
@@ -141,7 +153,10 @@ export function FinancialScreen({
               </div>
             </div>
             <div className="bg-[#FDF6EE] p-4 sm:p-5">
-              <div className="text-xs font-semibold text-[#9A3412]">{t.saveEveryMonth}</div>
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#9A3412]">
+                <SavingsIcon size={15} color="#9A3412" secondaryColor="#C5A46D" accentColor="#C5A46D" animation="contextual" />
+                <span>{t.saveEveryMonth}</span>
+              </div>
               <div className="mt-1 text-2xl font-bold text-[#9A3412]">
                 ~{formatInr(monthlySavingNeeded)}
               </div>
@@ -151,7 +166,7 @@ export function FinancialScreen({
 
           {loan.isLoanCapped && (
             <div className="flex items-start gap-2.5 border-l-4 border-[#B45309] bg-[#FDF6EE] px-4 py-3 text-sm font-medium text-[#9A3412]">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+              <AlertTriangleIcon size={16} className="mt-0.5 shrink-0" />
               <span>
                 {t.bsCapGapShort} <strong className="tabular-nums">{formatInr(loan.requiredUserContribution)}</strong>
               </span>
@@ -180,9 +195,9 @@ export function FinancialScreen({
                     >
                       <div className="flex items-center gap-3">
                         {data.canServiceDebt ? (
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#14532D]" />
+                          <CheckCircleIcon size={16} color="#174C3C" className="shrink-0" />
                         ) : (
-                          <AlertTriangle className="h-4 w-4 shrink-0 text-[#B45309]" />
+                          <AlertTriangleIcon size={16} color="#9A6316" className="shrink-0" />
                         )}
                         <div>
                           <div className="font-semibold text-stone-900">{label}</div>
@@ -214,7 +229,10 @@ export function FinancialScreen({
 
             <section className="lg:col-span-5">
               <div className="flex items-baseline justify-between border-b border-stone-300 pb-2">
-                <h2 className="text-base font-bold text-stone-900">{t.bsTitle}</h2>
+                <h2 className="inline-flex items-center gap-2 text-base font-bold text-stone-900">
+                  <BalanceSheetIcon size={18} animation="draw" />
+                  <span>{t.bsTitle}</span>
+                </h2>
                 {balanceSheet.opening.isBalanced && (
                   <span className="text-[11px] font-semibold text-[#14532D]">✓ Balanced</span>
                 )}
@@ -244,7 +262,7 @@ export function FinancialScreen({
                 onClick={onOpenBalanceSheetPdf}
                 className="gs-btn-primary mt-4 w-full"
               >
-                <FileDown className="h-4 w-4" />
+                <DownloadIcon size={16} animation="hover" />
                 <span>{t.bsDownloadPdf}</span>
               </button>
             </section>
@@ -271,7 +289,7 @@ export function FinancialScreen({
                 className="flex min-h-[48px] w-full items-center justify-between py-3 text-left text-sm font-semibold text-stone-900 hover:text-[#14532D]"
               >
                 <span>{showDetails ? t.hideMoreDetails : t.seeMoreDetails}</span>
-                {showDetails ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                {showDetails ? <ChevronUpIcon size={16} /> : <ChevronDownIcon size={16} />}
               </button>
               <AnimatePresence initial={false}>
                 {showDetails && (
@@ -368,7 +386,7 @@ export function FinancialScreen({
                 className="flex min-h-[48px] w-full items-center justify-between py-3 text-left text-sm font-semibold text-stone-900 hover:text-[#14532D]"
               >
                 <span>{showCalendar ? t.hidePaymentCalendar : t.seePaymentCalendar}</span>
-                {showCalendar ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                {showCalendar ? <ChevronUpIcon size={16} /> : <ChevronDownIcon size={16} />}
               </button>
               <AnimatePresence initial={false}>
                 {showCalendar && (

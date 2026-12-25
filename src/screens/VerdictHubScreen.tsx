@@ -1,4 +1,13 @@
-import { AlertTriangle, ArrowRight, CheckCircle2, ClipboardList, Edit3, ShieldAlert } from 'lucide-react';
+import {
+  AlertTriangleIcon,
+  ArrowRightIcon,
+  BusinessFeasibilityIcon,
+  BusinessPlanningIcon,
+  CheckCircleIcon,
+  EditIcon,
+  LoanCalculatorIcon,
+  ShieldAlertIcon,
+} from '../components/icons/index.ts';
 import { CATEGORY_TEMPLATES } from '../data/categoryTemplates/index.ts';
 import type { AdvisoryNarrative, Language } from '../data/types.ts';
 import type { LoanCalculationResult } from '../domain/financialEngine.ts';
@@ -79,20 +88,20 @@ export function VerdictHubScreen({
           label: strings.verdictProceed,
           stripe: 'border-l-[#14532D]',
           text: 'text-[#14532D]',
-          icon: <CheckCircle2 className="h-6 w-6 text-[#14532D]" />,
+          icon: <CheckCircleIcon size={24} color="#174C3C" animation="draw" />,
         }
       : verdict.verdict === 'MODIFY'
         ? {
             label: strings.verdictModify,
             stripe: 'border-l-[#B45309]',
             text: 'text-[#9A3412]',
-            icon: <AlertTriangle className="h-6 w-6 text-[#B45309]" />,
+            icon: <AlertTriangleIcon size={24} color="#9A6316" animation="draw" />,
           }
         : {
             label: strings.verdictReconsider,
             stripe: 'border-l-[#991B1B]',
             text: 'text-[#991B1B]',
-            icon: <ShieldAlert className="h-6 w-6 text-[#991B1B]" />,
+            icon: <ShieldAlertIcon size={24} color="#992B2B" animation="draw" />,
           };
 
   const monthlyIn = Math.round(economics.estimatedMonthlyRevenue);
@@ -138,7 +147,7 @@ export function VerdictHubScreen({
               onClick={onOpenVerify}
               className="gs-btn-secondary min-h-[38px] px-3 py-1.5 text-xs"
             >
-              <Edit3 className="h-3.5 w-3.5" />
+              <EditIcon size={14} animation="hover" />
               <span>{strings.editBtn}</span>
             </button>
           </div>
@@ -307,31 +316,37 @@ export function VerdictHubScreen({
                 className="flex w-full items-center justify-between py-3.5 text-left text-sm font-semibold text-stone-900 transition-colors hover:text-[#14532D]"
               >
                 <span className="inline-flex items-center gap-2">
-                  <ClipboardList className="h-4 w-4 text-[#14532D]" />
+                  <BusinessPlanningIcon size={18} animation="hover" />
                   {strings.openToolsBtn}
                 </span>
-                <ArrowRight className="h-4 w-4 text-stone-400" />
+                <ArrowRightIcon size={16} className="text-stone-400" />
               </button>
               <button
                 type="button"
                 onClick={onGoFeasibility}
                 className="flex w-full items-center justify-between py-3.5 text-left text-sm font-semibold text-stone-900 transition-colors hover:text-[#14532D]"
               >
-                <span>{strings.feasibilityTitle}</span>
-                <ArrowRight className="h-4 w-4 text-stone-400" />
+                <span className="inline-flex items-center gap-2">
+                  <BusinessFeasibilityIcon size={18} animation="hover" />
+                  {strings.feasibilityTitle}
+                </span>
+                <ArrowRightIcon size={16} className="text-stone-400" />
               </button>
               <button
                 type="button"
                 onClick={onGoFinance}
                 className="flex w-full items-center justify-between py-3.5 text-left text-sm font-semibold text-stone-900 transition-colors hover:text-[#14532D]"
               >
-                <span>{strings.financeTitle}</span>
-                <ArrowRight className="h-4 w-4 text-stone-400" />
+                <span className="inline-flex items-center gap-2">
+                  <LoanCalculatorIcon size={18} animation="hover" />
+                  {strings.financeTitle}
+                </span>
+                <ArrowRightIcon size={16} className="text-stone-400" />
               </button>
             </nav>
             <button type="button" onClick={onGoExport} className="gs-btn-primary mt-4 w-full">
               <span>{strings.exportTitle}</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRightIcon size={16} animation="hover" />
             </button>
           </section>
         </div>

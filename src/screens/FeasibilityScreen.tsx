@@ -1,4 +1,4 @@
-import { Edit3 } from 'lucide-react';
+import { DataVerificationIcon, EditIcon } from '../components/icons/index.ts';
 import type { CategoryTemplate, DistrictDataSnapshot, Language, VillageRecord } from '../data/types.ts';
 import type { EffectiveCompetitorProfile } from '../domain/unitEconomics.ts';
 import { pickText, type UiStrings } from '../i18n/index.ts';
@@ -57,7 +57,8 @@ export function FeasibilityScreen({
         <div className="space-y-8 lg:col-span-5">
           {/* Village-Specific Facts */}
           <section>
-            <div className="flex items-baseline justify-between border-b border-stone-300 pb-2">
+            <div className="flex items-center gap-2 border-b border-stone-300 pb-2">
+              <DataVerificationIcon size={18} animation="draw" />
               <h2 className="text-base font-bold text-stone-900">{vName} — {strings.catchmentTitle}</h2>
             </div>
             <dl className="divide-y divide-stone-200 border-b border-stone-200">
@@ -106,7 +107,7 @@ export function FeasibilityScreen({
                     onClick={onOpenVerify}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#14532D] underline underline-offset-2"
                   >
-                    <Edit3 className="h-3 w-3" />
+                    <EditIcon size={13} animation="hover" />
                     <span>{strings.editBtn}</span>
                   </button>
                 </div>

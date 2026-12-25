@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
+import { ArrowLeftIcon, ArrowRightIcon, MapPinIcon } from '../components/icons/index.ts';
 import type { Language, LocalVerificationInput } from '../data/types.ts';
 import type { UiStrings } from '../i18n/index.ts';
 import { MicInputButton, ReadAloudButton } from '../components/VoiceButton.tsx';
@@ -37,7 +37,7 @@ export function VerifyScreen({
           onClick={onBack}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-600 hover:text-stone-900"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeftIcon size={16} animation="hover" />
           <span>{strings.backBtn}</span>
         </button>
         <ReadAloudButton
@@ -49,8 +49,8 @@ export function VerifyScreen({
       </div>
 
       <div className="mt-5 border-b border-[#E4E1D9] pb-5">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#14532D]">
-          <MapPin className="h-3.5 w-3.5" />
+        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#174C3C]">
+          <MapPinIcon size={15} color="#174C3C" animation="draw" />
           <span>{villageName}</span>
         </div>
         <h1 className="mt-1 text-2xl font-bold text-stone-900 sm:text-3xl">{strings.verifyTitle}</h1>
@@ -149,7 +149,7 @@ export function VerifyScreen({
         </button>
         <button type="button" onClick={onConfirm} className="gs-btn-primary flex-1 lg:flex-none lg:min-w-[180px]">
           <span>{strings.nextBtn}</span>
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRightIcon size={16} animation="hover" />
         </button>
       </div>
     </div>

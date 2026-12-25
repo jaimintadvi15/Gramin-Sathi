@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { ClipboardList, Calculator, Compass, FileCheck2, FileText, Sprout } from 'lucide-react';
+import {
+  BusinessFeasibilityIcon,
+  BusinessPlanningIcon,
+  DocumentsIcon,
+  GraminSaathiMark,
+  LoanCalculatorIcon,
+  NavigationIcon,
+} from './components/icons/index.ts';
 import { ANAND_DISTRICT_DATA } from './data/pilotDistrict/anand.ts';
 import { CATEGORY_TEMPLATES } from './data/categoryTemplates/index.ts';
 import type {
@@ -217,9 +224,7 @@ export default function App() {
                 onClick={() => setRoute('welcome')}
                 className="flex shrink-0 items-center gap-2 py-3.5 text-sm font-bold tracking-tight text-stone-900"
               >
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#14532D] text-white">
-                  <Sprout className="h-4 w-4" />
-                </span>
+                <GraminSaathiMark size={28} animation="draw" />
                 <span>{strings.appName}</span>
               </button>
 
@@ -227,11 +232,11 @@ export default function App() {
               <nav className="hidden h-full items-stretch gap-6 lg:flex">
                 {(
                   [
-                    { id: 'hub', label: strings.navHub, icon: Compass },
-                    { id: 'tools', label: strings.navTools, icon: ClipboardList },
-                    { id: 'feasibility', label: strings.navFeasibility, icon: FileText },
-                    { id: 'finance', label: strings.navFinance, icon: Calculator },
-                    { id: 'export', label: strings.navExport, icon: FileCheck2 },
+                    { id: 'hub', label: strings.navHub, icon: NavigationIcon },
+                    { id: 'tools', label: strings.navTools, icon: BusinessPlanningIcon },
+                    { id: 'feasibility', label: strings.navFeasibility, icon: BusinessFeasibilityIcon },
+                    { id: 'finance', label: strings.navFinance, icon: LoanCalculatorIcon },
+                    { id: 'export', label: strings.navExport, icon: DocumentsIcon },
                   ] as const
                 ).map(({ id, label, icon: Icon }) => {
                   const active = route === id;
@@ -242,11 +247,16 @@ export default function App() {
                       onClick={() => setRoute(id)}
                       className={`relative flex items-center gap-1.5 border-b-2 py-4 text-[13px] font-semibold transition-colors ${
                         active
-                          ? 'border-[#14532D] text-[#14532D]'
+                          ? 'border-[#174C3C] text-[#174C3C]'
                           : 'border-transparent text-stone-500 hover:border-stone-300 hover:text-stone-900'
                       }`}
                     >
-                      <Icon className="h-4 w-4" />
+                      <Icon
+                        size={18}
+                        animation="nav"
+                        active={active}
+                        inheritColor={!active}
+                      />
                       <span>{label}</span>
                     </button>
                   );
@@ -403,11 +413,11 @@ export default function App() {
           <div className="mx-auto grid max-w-lg grid-cols-5">
             {(
               [
-                { id: 'hub', label: strings.navHub, icon: Compass },
-                { id: 'tools', label: strings.navTools, icon: ClipboardList },
-                { id: 'feasibility', label: strings.navFeasibility, icon: FileText },
-                { id: 'finance', label: strings.navFinance, icon: Calculator },
-                { id: 'export', label: strings.navExport, icon: FileCheck2 },
+                { id: 'hub', label: strings.navHub, icon: NavigationIcon },
+                { id: 'tools', label: strings.navTools, icon: BusinessPlanningIcon },
+                { id: 'feasibility', label: strings.navFeasibility, icon: BusinessFeasibilityIcon },
+                { id: 'finance', label: strings.navFinance, icon: LoanCalculatorIcon },
+                { id: 'export', label: strings.navExport, icon: DocumentsIcon },
               ] as const
             ).map(({ id, label, icon: Icon }) => {
               const active = route === id;
@@ -416,11 +426,16 @@ export default function App() {
                   key={id}
                   type="button"
                   onClick={() => setRoute(id)}
-                  className={`relative flex flex-col items-center gap-0.5 py-2.5 text-[10px] font-semibold transition-colors ${
-                    active ? 'border-t-2 border-[#14532D] text-[#14532D] -mt-px' : 'text-stone-500 hover:text-stone-900'
+                  className={`relative flex flex-col items-center gap-1 py-2.5 text-[10px] font-semibold transition-colors ${
+                    active ? 'border-t-2 border-[#174C3C] text-[#174C3C] -mt-px' : 'text-stone-500 hover:text-stone-900'
                   }`}
                 >
-                  <Icon className="h-5 w-5" />
+                  <Icon
+                    size={20}
+                    animation="nav"
+                    active={active}
+                    inheritColor={!active}
+                  />
                   <span className="truncate">{label}</span>
                 </button>
               );

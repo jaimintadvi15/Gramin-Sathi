@@ -1,12 +1,17 @@
+import type { ComponentType } from 'react';
 import {
-  AlertTriangle,
-  ArrowRight,
-  ClipboardList,
-  Milk,
-  Scissors,
-  Sprout,
-  Store,
-} from 'lucide-react';
+  AlertTriangleIcon,
+  ArrowRightIcon,
+  BalanceSheetIcon,
+  BusinessFeasibilityIcon,
+  BusinessPlanningIcon,
+  DairyBusinessIcon,
+  GraminSaathiMark,
+  LoanCalculatorIcon,
+  LocalMarketplaceIcon,
+  ScissorsIcon,
+  type IconProps,
+} from '../components/icons/index.ts';
 import heroBg from '../assets/hero-rural-enterprise.jpg';
 import { CATEGORY_LIST } from '../data/categoryTemplates/index.ts';
 import type {
@@ -29,10 +34,10 @@ const LANG_OPTIONS: Array<{ id: Language; native: string }> = [
 
 const QUICK_MARGINS = [10_000, 14_000, 50_000, 100_000];
 
-const CATEGORY_ICONS: Record<BusinessCategoryId, typeof Milk> = {
-  dairy: Milk,
-  retail: Store,
-  textiles: Scissors,
+const CATEGORY_ICONS: Record<BusinessCategoryId, ComponentType<IconProps>> = {
+  dairy: DairyBusinessIcon,
+  retail: LocalMarketplaceIcon,
+  textiles: ScissorsIcon,
 };
 
 export function WelcomeScreen({
@@ -72,9 +77,7 @@ export function WelcomeScreen({
       <header className="border-b border-[#E4E1D9] bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#14532D] text-white">
-              <Sprout className="h-4 w-4" />
-            </span>
+            <GraminSaathiMark size={30} animation="draw" />
             <div>
               <div className="text-sm font-bold leading-none tracking-tight text-stone-900">
                 {strings.appName}
@@ -99,11 +102,10 @@ export function WelcomeScreen({
                     key={opt.id}
                     type="button"
                     onClick={() => onChangeInputs({ language: opt.id })}
-                    className={`px-3 py-1.5 text-xs font-semibold transition-colors ${
-                      active
-                        ? 'bg-[#14532D] text-white'
-                        : 'bg-white text-stone-700 hover:bg-stone-50'
-                    }`}
+                    className={`px-3 py-1.5 text-xs font-semibold transition-colors ${active
+                      ? 'bg-[#14532D] text-white'
+                      : 'bg-white text-stone-700 hover:bg-stone-50'
+                      }`}
                   >
                     {opt.native}
                   </button>
@@ -147,7 +149,7 @@ export function WelcomeScreen({
                 onClick={onOpenTools}
                 className="inline-flex min-h-[42px] items-center gap-2 rounded-md border border-white/35 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
               >
-                <ClipboardList className="h-4 w-4" />
+                <BusinessPlanningIcon size={16} inheritColor animation="hover" />
                 <span>{strings.openToolsBtn}</span>
               </button>
               {hasSavedPlan && (
@@ -245,13 +247,12 @@ export function WelcomeScreen({
                         key={cat.id}
                         type="button"
                         onClick={() => onChangeInputs({ category: cat.id })}
-                        className={`flex min-h-[44px] items-center justify-center gap-1.5 px-2 py-2 text-xs font-semibold transition-colors ${
-                          active
-                            ? 'bg-[#14532D] text-white'
-                            : 'bg-white text-stone-700 hover:bg-stone-50'
-                        }`}
+                        className={`flex min-h-[44px] items-center justify-center gap-1.5 px-2 py-2 text-xs font-semibold transition-colors ${active
+                          ? 'bg-[#14532D] text-white'
+                          : 'bg-white text-stone-700 hover:bg-stone-50'
+                          }`}
                       >
-                        <Icon className="h-3.5 w-3.5 shrink-0" />
+                        <Icon size={16} inheritColor={active} animation="hover" />
                         <span className="truncate">
                           {pickText(cat.name, inputs.language).split(' ')[0]}
                         </span>
@@ -273,11 +274,10 @@ export function WelcomeScreen({
                         key={amt}
                         type="button"
                         onClick={() => onChangeInputs({ marginMoney: amt })}
-                        className={`rounded border px-2 py-0.5 text-[11px] font-semibold tabular-nums transition-colors ${
-                          inputs.marginMoney === amt
-                            ? 'border-[#14532D] bg-[#F2F6F3] text-[#14532D]'
-                            : 'border-stone-200 bg-white text-stone-600 hover:border-stone-400'
-                        }`}
+                        className={`rounded border px-2 py-0.5 text-[11px] font-semibold tabular-nums transition-colors ${inputs.marginMoney === amt
+                          ? 'border-[#14532D] bg-[#F2F6F3] text-[#14532D]'
+                          : 'border-stone-200 bg-white text-stone-600 hover:border-stone-400'
+                          }`}
                       >
                         {amt >= 100_000 ? '₹1L' : `₹${amt / 1000}k`}
                       </button>
@@ -309,7 +309,7 @@ export function WelcomeScreen({
                 <div className="border-t border-b border-stone-200 py-3">
                   {preview.status === 'NEITHER_SCHEME_APPLIES' ? (
                     <div className="flex items-start gap-2 text-xs font-semibold text-[#991B1B]">
-                      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                      <AlertTriangleIcon size={16} className="mt-0.5 shrink-0" />
                       <span>{t.bsOver50L}</span>
                     </div>
                   ) : (
@@ -342,7 +342,7 @@ export function WelcomeScreen({
                       </div>
                       {preview.isLoanCapped && (
                         <p className="mt-2 flex items-start gap-1.5 text-[11px] font-medium text-[#9A3412]">
-                          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                          <AlertTriangleIcon size={14} className="mt-0.5 shrink-0" />
                           <span>
                             {t.bsCapGapShort} {formatInr(preview.requiredUserContribution)}
                           </span>
@@ -360,7 +360,7 @@ export function WelcomeScreen({
                 className="gs-btn-primary w-full"
               >
                 <span>{strings.startBtn}</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRightIcon size={16} animation="hover" />
               </button>
 
               <div className="flex items-center justify-between text-xs">
@@ -384,26 +384,35 @@ export function WelcomeScreen({
           {[
             {
               num: '01',
+              icon: BusinessFeasibilityIcon,
               title: strings.q1,
               desc: 'Public Census 2011 figures combined with your own village check. Missing data is never guessed.',
             },
             {
               num: '02',
+              icon: LoanCalculatorIcon,
               title: strings.q3,
               desc: 'Exact Micro Finance (6.5%) and Term Loan (8%) math converted into monthly money left for your family.',
             },
             {
               num: '03',
+              icon: BalanceSheetIcon,
               title: t.bsTitle,
               desc: 'Day-1 and Year-1 Balance Sheet plus document checklist formatted for a clean A4 bank printout.',
             },
-          ].map((step) => (
-            <div key={step.num} className="py-5 sm:px-6 sm:py-2 sm:first:pl-0 sm:last:pr-0">
-              <div className="text-xs font-bold tabular-nums text-[#14532D]">{step.num}</div>
-              <h2 className="mt-1.5 text-base font-bold text-stone-900">{step.title}</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{step.desc}</p>
-            </div>
-          ))}
+          ].map((step) => {
+            const StepIcon = step.icon;
+            return (
+              <div key={step.num} className="py-5 sm:px-6 sm:py-2 sm:first:pl-0 sm:last:pr-0">
+                <div className="flex items-center gap-2.5">
+                  <StepIcon size={24} animation="scroll" />
+                  <span className="text-xs font-bold tabular-nums text-[#174C3C]">{step.num}</span>
+                </div>
+                <h2 className="mt-2.5 text-base font-bold text-stone-900">{step.title}</h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{step.desc}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>

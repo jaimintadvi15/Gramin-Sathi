@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { AlertTriangle, ArrowRight } from 'lucide-react';
+import {
+  AlertTriangleIcon,
+  ArrowRightIcon,
+  BusinessFeasibilityIcon,
+  BusinessPlanningIcon,
+  InvestmentIcon,
+  RiskAnalysisIcon,
+} from '../components/icons/index.ts';
 import { CATEGORY_LIST, CATEGORY_TEMPLATES } from '../data/categoryTemplates/index.ts';
 import type {
   BusinessCategoryId,
@@ -205,25 +212,26 @@ export function ToolsScreen({
       <div className="flex overflow-x-auto border-b border-stone-300">
         {(
           [
-            { id: 'ideas', label: strings.toolIdeasTab },
-            { id: 'feasibility', label: strings.toolFeasibilityTab },
-            { id: 'capital', label: strings.toolCapitalTab },
-            { id: 'risk', label: strings.toolRiskTab },
+            { id: 'ideas', label: strings.toolIdeasTab, icon: BusinessPlanningIcon },
+            { id: 'feasibility', label: strings.toolFeasibilityTab, icon: BusinessFeasibilityIcon },
+            { id: 'capital', label: strings.toolCapitalTab, icon: InvestmentIcon },
+            { id: 'risk', label: strings.toolRiskTab, icon: RiskAnalysisIcon },
           ] as const
-        ).map(({ id, label }) => {
+        ).map(({ id, label, icon: Icon }) => {
           const active = tab === id;
           return (
             <button
               key={id}
               type="button"
               onClick={() => setTab(id)}
-              className={`-mb-px whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors sm:px-5 ${
+              className={`-mb-px inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors sm:px-5 ${
                 active
-                  ? 'border-[#14532D] text-[#14532D]'
+                  ? 'border-[#174C3C] text-[#174C3C]'
                   : 'border-transparent text-stone-500 hover:border-stone-300 hover:text-stone-900'
               }`}
             >
-              {label}
+              <Icon size={16} animation="nav" active={active} inheritColor={!active} />
+              <span>{label}</span>
             </button>
           );
         })}
@@ -335,7 +343,7 @@ export function ToolsScreen({
                           className="gs-btn-secondary min-h-[38px] w-full px-3 py-1.5 text-xs md:w-auto"
                         >
                           <span>{strings.ideasCheckThis}</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
+                          <ArrowRightIcon size={14} animation="hover" />
                         </button>
                       </div>
                     </div>
@@ -636,7 +644,7 @@ export function ToolsScreen({
 
                 {startupResult.cashGapVsAvailable > 0 && (
                   <p className="flex items-start gap-2 border-l-2 border-[#B45309] bg-[#FDF6EE] px-4 py-2.5 text-xs font-semibold text-[#9A3412]">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                    <AlertTriangleIcon size={16} className="mt-0.5 shrink-0" />
                     <span>
                       {strings.capitalCashGap}: {formatInr(startupResult.cashGapVsAvailable)}
                     </span>
@@ -649,7 +657,7 @@ export function ToolsScreen({
                   className="gs-btn-primary w-full"
                 >
                   <span>{strings.capitalApplyPlan}</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRightIcon size={16} animation="hover" />
                 </button>
               </div>
             </div>

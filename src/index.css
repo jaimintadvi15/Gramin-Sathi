@@ -25,7 +25,9 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     letter-spacing: -0.02em;
   }
 
@@ -134,18 +136,22 @@
   .no-print {
     display: none !important;
   }
-  body, html {
+
+  body,
+  html {
     background: #ffffff !important;
     color: #1c1917 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+
   .print-sheet {
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
     max-width: 100% !important;
   }
+
   .print-break-inside-avoid {
     break-inside: avoid;
     page-break-inside: avoid;

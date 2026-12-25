@@ -1,4 +1,10 @@
-import { CheckSquare, Download, Printer, Square } from 'lucide-react';
+import {
+  BalanceSheetIcon,
+  CheckSquareIcon,
+  DownloadIcon,
+  PrinterIcon,
+  SquareIcon,
+} from '../components/icons/index.ts';
 import type { CategoryTemplate, Language } from '../data/types.ts';
 import type { LoanCalculationResult } from '../domain/financialEngine.ts';
 import type { StressTestReport } from '../domain/stressTest.ts';
@@ -160,7 +166,10 @@ export function SummaryExportScreen({
       <div className="no-print flex flex-wrap items-end justify-between gap-3 border-b border-[#E4E1D9] pb-4">
         <div>
           <div className="gs-section-eyebrow">Bank Printout</div>
-          <h1 className="mt-1 text-2xl font-bold text-stone-900 sm:text-3xl">{t.bsTitle}</h1>
+          <h1 className="mt-1 inline-flex items-center gap-2.5 text-2xl font-bold text-stone-900 sm:text-3xl">
+            <BalanceSheetIcon size={26} animation="draw" />
+            <span>{t.bsTitle}</span>
+          </h1>
         </div>
         <ReadAloudButton
           text={`${t.bsTitle}. ${t.ownMoney}: ${formatInr(loan.requiredUserContribution)}. ${t.bankLoan}: ${formatInr(loan.loanAmount)}. ${t.emiEvery3Months}: ${formatInr(Math.round(loan.quarterlyInstalment))}.`}
@@ -187,11 +196,11 @@ export function SummaryExportScreen({
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:col-span-7">
           <button type="button" onClick={() => window.print()} className="gs-btn-primary text-xs">
-            <Printer className="h-4 w-4" />
+            <PrinterIcon size={16} animation="hover" />
             <span>{t.bsDownloadPdf}</span>
           </button>
           <button type="button" onClick={handleBalanceSheetCsv} className="gs-btn-secondary text-xs">
-            <Download className="h-3.5 w-3.5" />
+            <DownloadIcon size={15} animation="hover" />
             <span>{t.bsDownloadCsv}</span>
           </button>
           <button
@@ -200,7 +209,7 @@ export function SummaryExportScreen({
             onClick={handleScheduleCsv}
             className="gs-btn-secondary text-xs disabled:opacity-40"
           >
-            <Download className="h-3.5 w-3.5" />
+            <DownloadIcon size={15} animation="hover" />
             <span>{t.bsLoanScheduleCsv}</span>
           </button>
         </div>
@@ -316,9 +325,9 @@ export function SummaryExportScreen({
                   className="flex w-full items-start gap-2.5 border-b border-stone-200 py-2.5 text-left text-xs"
                 >
                   {checked ? (
-                    <CheckSquare className="mt-0.5 h-4 w-4 shrink-0 text-[#14532D]" />
+                    <CheckSquareIcon size={16} color="#174C3C" className="mt-0.5 shrink-0" />
                   ) : (
-                    <Square className="mt-0.5 h-4 w-4 shrink-0 text-stone-400" />
+                    <SquareIcon size={16} className="mt-0.5 shrink-0 text-stone-400" />
                   )}
                   <div className="flex-1">
                     <div className="font-semibold text-stone-900">

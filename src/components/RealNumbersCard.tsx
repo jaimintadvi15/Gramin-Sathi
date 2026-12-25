@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
+import { ChevronDownIcon, ChevronUpIcon, RotateCcwIcon } from './icons/index.ts';
 import type { BusinessCategoryId, Language, RealNumbersInput } from '../data/types.ts';
 import type { OperatingEconomics } from '../domain/unitEconomics.ts';
 import { DEFAULT_DAYS_OPEN, EMPTY_REAL_NUMBERS } from '../domain/realNumbers.ts';
@@ -64,9 +64,9 @@ export function RealNumbersCard({
           <p className="mt-0.5 text-xs text-stone-500">{t.cardSubtitle}</p>
         </div>
         {open ? (
-          <ChevronUp className="h-4 w-4 shrink-0 text-stone-500" />
+          <ChevronUpIcon size={16} className="shrink-0 text-stone-500" />
         ) : (
-          <ChevronDown className="h-4 w-4 shrink-0 text-stone-500" />
+          <ChevronDownIcon size={16} className="shrink-0 text-stone-500" />
         )}
       </button>
 
@@ -94,7 +94,7 @@ export function RealNumbersCard({
                 onClick={() => onChange(EMPTY_REAL_NUMBERS)}
                 className="gs-btn-secondary min-h-[36px] px-3 py-1 text-xs"
               >
-                <RotateCcw className="h-3 w-3" />
+                <RotateCcwIcon size={14} animation="hover" />
                 <span>{t.resetBtn}</span>
               </button>
             </div>

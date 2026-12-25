@@ -1,4 +1,13 @@
-import { AlertTriangle, ArrowLeft, ArrowRight, Milk, Scissors, Store } from 'lucide-react';
+import type { ComponentType } from 'react';
+import {
+  AlertTriangleIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  DairyBusinessIcon,
+  LocalMarketplaceIcon,
+  ScissorsIcon,
+  type IconProps,
+} from '../components/icons/index.ts';
 import { CATEGORY_LIST } from '../data/categoryTemplates/index.ts';
 import type { BusinessCategoryId, DistrictDataSnapshot, ExperienceLevel, UserInputs } from '../data/types.ts';
 import { calculateLoan } from '../domain/financialEngine.ts';
@@ -7,10 +16,10 @@ import { MicInputButton, ReadAloudButton } from '../components/VoiceButton.tsx';
 import { formatInr } from '../utils/format.ts';
 
 const QUICK_MARGINS = [10_000, 14_000, 50_000, 100_000];
-const CATEGORY_ICONS: Record<BusinessCategoryId, typeof Milk> = {
-  dairy: Milk,
-  retail: Store,
-  textiles: Scissors,
+const CATEGORY_ICONS: Record<BusinessCategoryId, ComponentType<IconProps>> = {
+  dairy: DairyBusinessIcon,
+  retail: LocalMarketplaceIcon,
+  textiles: ScissorsIcon,
 };
 
 export function IntakeScreen({
@@ -42,7 +51,7 @@ export function IntakeScreen({
           onClick={onBack}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-600 hover:text-stone-900"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeftIcon size={16} animation="hover" />
           <span>{strings.backBtn}</span>
         </button>
         <ReadAloudButton
@@ -190,7 +199,7 @@ export function IntakeScreen({
                 </div>
                 {preview.status === 'NEITHER_SCHEME_APPLIES' ? (
                   <p className="mt-2 flex items-start gap-1.5 font-semibold text-[#991B1B]">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                    <AlertTriangleIcon size={16} className="mt-0.5 shrink-0" />
                     <span>{strings.neitherSchemeShort}</span>
                   </p>
                 ) : (
@@ -203,7 +212,7 @@ export function IntakeScreen({
                     </div>
                     {preview.isLoanCapped && (
                       <p className="mt-2 flex items-start gap-1.5 font-semibold text-[#9A3412]">
-                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                        <AlertTriangleIcon size={16} className="mt-0.5 shrink-0" />
                         <span>
                           {strings.capGapWarning} {formatInr(preview.requiredUserContribution)}
                         </span>
@@ -241,7 +250,7 @@ export function IntakeScreen({
                         : 'border-stone-200 bg-stone-50 text-stone-700'
                     }`}
                   >
-                    <Icon className="h-4 w-4" />
+                    <Icon size={18} inheritColor={active} animation="hover" />
                   </span>
                   <div className="flex-1">
                     <div className="text-sm font-bold text-stone-900">
@@ -322,7 +331,7 @@ export function IntakeScreen({
           className="gs-btn-primary w-full lg:w-auto lg:min-w-[200px]"
         >
           <span>{strings.nextBtn}</span>
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRightIcon size={16} animation="hover" />
         </button>
       </div>
     </div>
