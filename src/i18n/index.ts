@@ -198,7 +198,7 @@ export interface UiStrings {
 
 const en: UiStrings = {
   appName: 'GraminSaathi',
-  pilotBadge: 'Pilot: Anand District, Gujarat',
+  pilotBadge: 'Rural Business & Loan Advisory',
   tagline: 'Check if your village business makes sense before taking a loan.',
   q1: 'Is this business viable in my village?',
   q2: 'How big should it be?',
@@ -221,7 +221,7 @@ const en: UiStrings = {
   confidenceLow: 'Low',
   intakeTitle: 'Tell us about your plan',
   intakeSubtitle: 'Simple details only — works offline on slow connections.',
-  districtLabel: 'Pilot District',
+  districtLabel: 'District',
   blockLabel: 'Block / Taluka',
   villageLabel: 'Village',
   customVillageLabel: 'Or type your village name',
@@ -326,7 +326,7 @@ const en: UiStrings = {
   riskSeasonality: 'Seasonality',
   riskSingleBuyer: 'Single-buyer dependence',
   pricingTitle: 'Suggested pricing guidance',
-  sourceCoverageTitle: 'Public data coverage audit (Anand)',
+  sourceCoverageTitle: 'Public data coverage audit',
   financeTitle: 'Module 2: Loan & Repayment Calculator',
   schemeLabel: 'Matched scheme',
   projectCostLabel: 'Project cost',
@@ -394,7 +394,7 @@ const en: UiStrings = {
 
 const hi: UiStrings = {
   ...en,
-  pilotBadge: 'पायलट: आणंद जिला, गुजरात',
+  pilotBadge: 'ग्रामीण व्यवसाय और ऋण सलाहकार',
   tagline: 'लोन लेने से पहले जानें कि आपके गांव में यह धंधा चलेगा या नहीं।',
   q1: 'क्या यह व्यवसाय मेरे गांव में चलेगा?',
   q2: 'इसका आकार कितना होना चाहिए?',
@@ -417,7 +417,7 @@ const hi: UiStrings = {
   confidenceLow: 'कम',
   intakeTitle: 'अपनी योजना के बारे में बताएं',
   intakeSubtitle: 'सरल जानकारी — धीमे इंटरनेट पर भी काम करता है।',
-  districtLabel: 'पायलट जिला',
+  districtLabel: 'जिला',
   blockLabel: 'ब्लॉक / तालुका',
   villageLabel: 'गांव',
   customVillageLabel: 'या गांव का नाम लिखें',
@@ -511,7 +511,7 @@ const hi: UiStrings = {
 
 const gu: UiStrings = {
   ...en,
-  pilotBadge: 'પાયલોટ: આણંદ જિલ્લો, ગુજરાત',
+  pilotBadge: 'ગ્રામીણ વ્યવસાય અને લોન સલાહકાર',
   tagline: 'લોન લેતા પહેલા જાણો કે તમારા ગામમાં આ ધંધો ચાલશે કે નહીં.',
   q1: 'શું આ ધંધો મારા ગામમાં ચાલશે?',
   q2: 'તેનું કદ કેટલું હોવું જોઈએ?',
@@ -534,7 +534,7 @@ const gu: UiStrings = {
   confidenceLow: 'ઓછું',
   intakeTitle: 'તમારી યોજના વિશે જણાવો',
   intakeSubtitle: 'સરળ માહિતી — ધીમા ઇન્ટરનેટ પર પણ ચાલે છે.',
-  districtLabel: 'પાયલોટ જિલ્લો',
+  districtLabel: 'જિલ્લો',
   blockLabel: 'તાલુકો / બ્લોક',
   villageLabel: 'ગામ',
   customVillageLabel: 'અથવા ગામનું નામ લખો',

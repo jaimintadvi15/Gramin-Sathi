@@ -95,9 +95,9 @@ export const IDEA_CATALOG: IdeaCatalogItem[] = [
     preferredResources: ['own_shed_or_land', 'milk_cooperative_nearby', 'reliable_water_power', 'family_helper'],
     experienceFriendly: ['beginner', 'some', 'experienced'],
     demandNote: {
-      en: 'Daily cash flow via cooperative network in Anand district.',
-      hi: 'आणंद के सहकारी नेटवर्क से नियमित नकद आय।',
-      gu: 'આણંદના સહકારી નેટવર્કથી નિયમિત રોકડ આવક.',
+      en: 'Daily cash flow via local dairy cooperative network.',
+      hi: 'स्थानीय सहकारी नेटवर्क से नियमित नकद आय।',
+      gu: 'સ્થાનિક સહકારી નેટવર્કથી નિયમિત રોકડ આવક.',
     },
     firstStep: {
       en: 'Check local cooperative fat/SNF rate and arrange dry fodder source.',
@@ -158,9 +158,9 @@ export const IDEA_CATALOG: IdeaCatalogItem[] = [
       gu: 'પશુપાલકો તરફથી દર અઠવાડિયે નિયમિત ખરીદી.',
     },
     firstStep: {
-      en: 'Compare wholesale feed prices from 2 local suppliers & Anand APMC maize/bajra trends.',
-      hi: '2 थोक सप्लायर और आणंद APMC अनाज भाव की तुलना करें।',
-      gu: '2 જથ્થાબંધ સપ્લાયર અને આણંદ APMC ભાવની તુલના કરો.',
+      en: 'Compare wholesale feed prices from 2 local suppliers & nearby APMC maize/bajra trends.',
+      hi: '2 थोक सप्लायर और नजदीकी APMC अनाज भाव की तुलना करें।',
+      gu: '2 જથ્થાબંધ સપ્લાયર અને નજીકના APMC ભાવની તુલના કરો.',
     },
   },
   {
@@ -230,9 +230,9 @@ export const IDEA_CATALOG: IdeaCatalogItem[] = [
       gu: 'સૂકા મસાલા અને દાળ પેકિંગ રિટેલ',
     },
     summary: {
-      en: 'Cleanly packed loose spices, pulses & grains sourced from Anand APMC for local sale.',
-      hi: 'आणंद APMC से लाए साफ मसाले, दाल व अनाज की छोटे पैक में बिक्री।',
-      gu: 'આણંદ APMC માંથી લાવેલા સાફ મસાલા, દાળ અને અનાજનું નાના પેકમાં વેચાણ.',
+      en: 'Cleanly packed loose spices, pulses & grains sourced from nearby APMC mandi for local sale.',
+      hi: 'नजदीकी APMC मंडी से लाए साफ मसाले, दाल व अनाज की छोटे पैक में बिक्री।',
+      gu: 'નજીકના APMC માંથી લાવેલા સાફ મસાલા, દાળ અને અનાજનું નાના પેકમાં વેચાણ.',
     },
     minProjectCost: 90_000,
     maxStarterProjectCost: 300_000,
@@ -245,9 +245,9 @@ export const IDEA_CATALOG: IdeaCatalogItem[] = [
       gu: 'બ્રાન્ડેડ પેક્ડ માલ કરતાં વધુ માર્જિન.',
     },
     firstStep: {
-      en: 'Check Anand APMC wholesale rates and test 100g/250g pack demand in weekly haat.',
-      hi: 'आणंद APMC के थोक भाव जांचें और साप्ताहिक बाजार में 100g/250g पैक परखें।',
-      gu: 'આણંદ APMC ના જથ્થાબંધ ભાવ તપાસો અને બજારમાં નાના પેકની માંગ જુઓ.',
+      en: 'Check nearby APMC wholesale rates and test 100g/250g pack demand in weekly haat.',
+      hi: 'नजदीकी APMC के थोक भाव जांचें और साप्ताहिक बाजार में 100g/250g पैक परखें।',
+      gu: 'નજીકના APMC ના જથ્થાબંધ ભાવ તપાસો અને બજારમાં નાના પેકની માંગ જુઓ.',
     },
   },
   {

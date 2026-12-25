@@ -43,7 +43,7 @@ export const CATEGORY_TEMPLATES: Record<BusinessCategoryId, CategoryTemplate> = 
             singleBuyer: { en: 'Keep cooperative backup instead of relying on one private buyer.', hi: 'सिर्फ एक निजी खरीदार पर निर्भर न रहें।', gu: 'ફક્ત એક ખાનગી ખરીદદાર પર નિર્ભર ન રહો.' },
         },
         swotHints: {
-            strengths: [{ en: 'Daily cash flow and strong cooperative network in Anand.', hi: 'रोज़ाना नकद आय और आणंद का सहकारी नेटवर्क।', gu: 'રોજિંદી રોકડ આવક અને આણંદનું સહકારી નેટવર્ક.' }],
+            strengths: [{ en: 'Daily cash flow and steady local cooperative demand.', hi: 'रोज़ाना नकद आय और स्थानीय सहकारी नेटवर्क।', gu: 'રોજિંદી રોકડ આવક અને સ્થાનિક સહકારી નેટવર્ક.' }],
             weaknesses: [{ en: 'Perishable milk requires quick sales or cooling.', hi: 'दूध जल्द खराब होता है।', gu: 'દૂધ ઝડપથી બગડે છે.' }],
             opportunities: [{ en: 'Value-added paneer, curd & ghee lift margins.', hi: 'पनीर, दही व घी से अधिक कमाई।', gu: 'પનીર, દહીં અને ઘીથી વધુ કમાણી.' }],
             threats: [{ en: 'Cattle illness & fodder inflation.', hi: 'पशु बीमारी व चारा महंगाई।', gu: 'પશુ રોગ અને ચારાની મોંઘવારી.' }],

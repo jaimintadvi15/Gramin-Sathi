@@ -124,7 +124,7 @@ export function WelcomeScreen({
         {!heroFailed && (
           <img
             src={heroBg}
-            alt="Sunlit agricultural fields and quiet village skyline in rural Anand District, Gujarat at morning golden hour"
+            alt="Sunlit agricultural fields and quiet village skyline in rural India at morning golden hour"
             fetchPriority="high"
             decoding="async"
             onLoad={() => setHeroLoaded(true)}
