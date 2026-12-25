@@ -62,7 +62,6 @@ export function WelcomeScreen({
   onOpenTools: () => void;
 }) {
   const t = SIMPLE_FINANCE_TERMS[inputs.language];
-  const [heroLoaded, setHeroLoaded] = useState(false);
   const [heroFailed, setHeroFailed] = useState(false);
   const blockVillages = district.villages.filter((v) => v.blockId === inputs.blockId);
   const preview = calculateLoan(inputs.marginMoney);
@@ -127,21 +126,18 @@ export function WelcomeScreen({
             alt="Sunlit agricultural fields and quiet village skyline in rural India at morning golden hour"
             fetchPriority="high"
             decoding="async"
-            onLoad={() => setHeroLoaded(true)}
             onError={() => setHeroFailed(true)}
-            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[58%_54%] transition-opacity duration-500 motion-reduce:transition-none sm:object-[60%_50%] ${
-              heroLoaded ? 'opacity-100' : 'opacity-0'
-            }`}
+            className="pointer-events-none absolute inset-0 h-full w-full scale-[1.01] object-cover object-[58%_54%] sm:object-[60%_50%]"
           />
         )}
 
-        {/* Layer 1: Forest-green atmospheric gradient (mobile stack vs desktop split) */}
+        {/* Layer 1: Soft, eye-pleasant forest-green atmospheric gradient (mobile vs desktop) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 lg:hidden"
           style={{
             background:
-              'linear-gradient(180deg, rgba(23, 76, 60, 0.80) 0%, rgba(23, 76, 60, 0.60) 44%, rgba(29, 101, 72, 0.28) 72%, rgba(248, 247, 241, 0.24) 100%)',
+              'linear-gradient(180deg, rgba(23, 76, 60, 0.76) 0%, rgba(23, 76, 60, 0.52) 44%, rgba(29, 101, 72, 0.22) 72%, rgba(248, 247, 241, 0.28) 100%)',
           }}
         />
         <div
@@ -149,17 +145,17 @@ export function WelcomeScreen({
           className="pointer-events-none absolute inset-0 hidden lg:block"
           style={{
             background:
-              'linear-gradient(100deg, rgba(23, 76, 60, 0.86) 0%, rgba(23, 76, 60, 0.68) 38%, rgba(29, 101, 72, 0.30) 64%, rgba(220, 233, 223, 0.12) 86%, rgba(248, 247, 241, 0.08) 100%)',
+              'linear-gradient(102deg, rgba(23, 76, 60, 0.78) 0%, rgba(23, 76, 60, 0.58) 36%, rgba(29, 101, 72, 0.24) 60%, rgba(220, 233, 223, 0.14) 84%, rgba(248, 247, 241, 0.12) 100%)',
           }}
         />
 
-        {/* Layer 2: Soft horizon light & seamless ivory transition */}
+        {/* Layer 2: Soft morning horizon light & gentle atmospheric separation behind headline */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 52% 48% at 84% 16%, rgba(238, 233, 220, 0.24) 0%, rgba(197, 164, 109, 0.08) 45%, transparent 72%), linear-gradient(180deg, rgba(23, 76, 60, 0.14) 0%, rgba(23, 76, 60, 0) 24%, rgba(23, 76, 60, 0) 78%, rgba(248, 247, 241, 0.34) 100%)',
+              'radial-gradient(ellipse 56% 52% at 82% 16%, rgba(238, 233, 220, 0.28) 0%, rgba(197, 164, 109, 0.10) 44%, transparent 72%), linear-gradient(180deg, rgba(23, 76, 60, 0.10) 0%, rgba(23, 76, 60, 0) 24%, rgba(23, 76, 60, 0) 76%, rgba(248, 247, 241, 0.36) 100%)',
           }}
         />
 
@@ -284,7 +280,7 @@ export function WelcomeScreen({
               {/* Category segmented row */}
               <div>
                 <div className="gs-label">{strings.categoryLabel}</div>
-                <div className="grid grid-cols-3 divide-x divide-stone-200 overflow-hidden rounded-md border border-stone-300">
+                <div className="grid grid-cols-3 divide-x divide-[#E5E5DE] overflow-hidden rounded-lg border border-[#D4D4CA] bg-white">
                   {CATEGORY_LIST.map((cat) => {
                     const Icon = CATEGORY_ICONS[cat.id];
                     const active = inputs.category === cat.id;
@@ -311,7 +307,7 @@ export function WelcomeScreen({
               {/* Margin Money */}
               <div>
                 <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <label className="text-xs font-semibold text-stone-600" htmlFor="hero-margin">
+                  <label className="text-xs font-semibold text-[#505B55]" htmlFor="hero-margin">
                     {t.ownMoney} (₹)
                   </label>
                   <div className="flex gap-1">
@@ -353,9 +349,9 @@ export function WelcomeScreen({
                 </div>
               </div>
 
-              {/* Hairline Preview Ledger */}
+              {/* Calculated Preview Ledger (soft sage distinction) */}
               {inputs.marginMoney > 0 && (
-                <div className="border-t border-b border-stone-200 py-3">
+                <div className="rounded-xl border border-[#D5E2D7] bg-[#F2F6F1]/75 px-3 py-3">
                   {preview.status === 'NEITHER_SCHEME_APPLIES' ? (
                     <div className="flex items-start gap-2 text-xs font-semibold text-[#8E2A2A]">
                       <AlertTriangleIcon size={16} className="mt-0.5 shrink-0" />
@@ -363,9 +359,9 @@ export function WelcomeScreen({
                     </div>
                   ) : (
                     <>
-                      <div className="grid grid-cols-3 divide-x divide-stone-200 text-center tabular-nums">
+                      <div className="grid grid-cols-3 divide-x divide-[#D5E2D7] text-center tabular-nums">
                         <div className="px-1">
-                          <div className="text-[10px] font-medium uppercase tracking-wide text-stone-500">
+                          <div className="text-[10px] font-medium uppercase tracking-wide text-[#505B55]">
                             {t.bankLoan}
                           </div>
                           <div className="mt-0.5 text-sm font-bold text-[#174C3C]">
@@ -373,18 +369,18 @@ export function WelcomeScreen({
                           </div>
                         </div>
                         <div className="px-1">
-                          <div className="text-[10px] font-medium uppercase tracking-wide text-stone-500">
+                          <div className="text-[10px] font-medium uppercase tracking-wide text-[#505B55]">
                             EMI / 3 mo
                           </div>
-                          <div className="mt-0.5 text-sm font-bold text-stone-900">
+                          <div className="mt-0.5 text-sm font-bold text-[#26332D]">
                             {formatInr(Math.round(preview.quarterlyInstalment))}
                           </div>
                         </div>
                         <div className="px-1">
-                          <div className="text-[10px] font-medium uppercase tracking-wide text-stone-500">
+                          <div className="text-[10px] font-medium uppercase tracking-wide text-[#505B55]">
                             Save / mo
                           </div>
-                          <div className="mt-0.5 text-sm font-bold text-stone-900">
+                          <div className="mt-0.5 text-sm font-bold text-[#26332D]">
                             {formatInr(monthlySave)}
                           </div>
                         </div>
@@ -416,11 +412,11 @@ export function WelcomeScreen({
                 <button
                   type="button"
                   onClick={onOpenFullIntake}
-                  className="font-medium text-stone-600 underline underline-offset-2 hover:text-stone-900"
+                  className="font-medium text-[#505B55] underline decoration-[#C5A46D] underline-offset-2 hover:text-[#174C3C]"
                 >
                   Add skills &amp; experience
                 </button>
-                <span className="text-[11px] text-stone-400">Free · Offline ready</span>
+                <span className="text-[11px] text-[#777F79]">Free · Offline ready</span>
               </div>
             </div>
           </div>
