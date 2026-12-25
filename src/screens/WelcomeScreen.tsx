@@ -285,7 +285,10 @@ export function WelcomeScreen({
                   </div>
                 </div>
                 <div className="relative">
-                  <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-stone-400">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[#174C3C]"
+                  >
                     ₹
                   </span>
                   <input
@@ -299,7 +302,7 @@ export function WelcomeScreen({
                       onChangeInputs({ marginMoney: Math.max(0, Number(e.target.value) || 0) })
                     }
                     placeholder="10000"
-                    className="gs-input pl-7 font-bold tabular-nums"
+                    className="gs-input pl-9 font-bold tabular-nums"
                   />
                 </div>
               </div>

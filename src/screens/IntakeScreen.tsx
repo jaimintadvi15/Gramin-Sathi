@@ -157,7 +157,10 @@ export function IntakeScreen({
           </div>
           <div className="space-y-3 lg:col-span-8">
             <div className="relative max-w-sm">
-              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-base font-semibold text-stone-400">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-base font-bold text-[#174C3C]"
+              >
                 ₹
               </span>
               <input
@@ -169,7 +172,7 @@ export function IntakeScreen({
                 value={inputs.marginMoney || ''}
                 onChange={(e) => onChange({ marginMoney: Math.max(0, Number(e.target.value) || 0) })}
                 placeholder="10000"
-                className="gs-input pl-8 text-lg font-bold tabular-nums"
+                className="gs-input pl-9 text-lg font-bold tabular-nums"
               />
             </div>
             <div className="flex flex-wrap gap-1.5">

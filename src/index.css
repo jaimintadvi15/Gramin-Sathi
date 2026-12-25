@@ -42,6 +42,7 @@
   font-variant-numeric: tabular-nums;
 }
 
+@layer components {
 .gs-btn-primary {
   display: inline-flex;
   align-items: center;
@@ -119,6 +120,7 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--color-ink-subtle);
+}
 }
 
 @media (prefers-reduced-motion: reduce) {
