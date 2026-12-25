@@ -146,6 +146,8 @@ export interface UserInputs {
     customVillageName: string;
     marginMoney: number;
     category: BusinessCategoryId;
+    categoryPreset?: string;
+    customBusinessName?: string;
     skills: string;
     experience: ExperienceLevel;
 }

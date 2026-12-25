@@ -89,7 +89,18 @@ export default function App() {
 
   const strings = UI_STRINGS[inputs.language];
   const district = ANAND_DISTRICT_DATA;
-  const template = CATEGORY_TEMPLATES[inputs.category];
+  const baseTemplate = CATEGORY_TEMPLATES[inputs.category];
+  const customLabel = inputs.customBusinessName?.trim();
+  const template = useMemo(
+    () =>
+      customLabel
+        ? {
+            ...baseTemplate,
+            name: { en: customLabel, hi: customLabel, gu: customLabel },
+          }
+        : baseTemplate,
+    [baseTemplate, customLabel],
+  );
   const village = useMemo(() => district.villages.find((v) => v.id === inputs.villageId), [district.villages, inputs.villageId]);
   const block = useMemo(() => district.blocks.find((b) => b.id === inputs.blockId) ?? district.blocks[0], [district.blocks, inputs.blockId]);
   const displayVillageName = village?.name ?? (inputs.customVillageName.trim() || `${block.name} (Village)`);

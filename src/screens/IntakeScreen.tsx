@@ -1,26 +1,16 @@
-import type { ComponentType } from 'react';
 import {
   AlertTriangleIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
-  DairyBusinessIcon,
-  LocalMarketplaceIcon,
-  ScissorsIcon,
-  type IconProps,
 } from '../components/icons/index.ts';
-import { CATEGORY_LIST } from '../data/categoryTemplates/index.ts';
-import type { BusinessCategoryId, DistrictDataSnapshot, ExperienceLevel, UserInputs } from '../data/types.ts';
+import type { DistrictDataSnapshot, ExperienceLevel, UserInputs } from '../data/types.ts';
 import { calculateLoan } from '../domain/financialEngine.ts';
-import { pickText, type UiStrings } from '../i18n/index.ts';
+import type { UiStrings } from '../i18n/index.ts';
+import { CategorySlider } from '../components/CategorySlider.tsx';
 import { MicInputButton, ReadAloudButton } from '../components/VoiceButton.tsx';
 import { formatInr } from '../utils/format.ts';
 
 const QUICK_MARGINS = [10_000, 14_000, 50_000, 100_000];
-const CATEGORY_ICONS: Record<BusinessCategoryId, ComponentType<IconProps>> = {
-  dairy: DairyBusinessIcon,
-  retail: LocalMarketplaceIcon,
-  textiles: ScissorsIcon,
-};
 
 export function IntakeScreen({
   inputs,
@@ -233,39 +223,19 @@ export function IntakeScreen({
           <div className="lg:col-span-4">
             <h2 className="text-sm font-bold text-stone-900">{strings.categoryLabel}</h2>
           </div>
-          <div className="divide-y divide-stone-200 overflow-hidden rounded-md border border-stone-300 bg-white lg:col-span-8">
-            {CATEGORY_LIST.map((cat) => {
-              const Icon = CATEGORY_ICONS[cat.id];
-              const active = inputs.category === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => onChange({ category: cat.id })}
-                  className={`flex w-full items-start gap-3.5 p-4 text-left transition-colors ${
-                    active ? 'bg-[#E8F0E9]/70' : 'hover:bg-[#FAF9F5]'
-                  }`}
-                >
-                  <span
-                    className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
-                      active
-                        ? 'border-[#174C3C] bg-[#174C3C] text-white'
-                        : 'border-[#E5E5DE] bg-[#F2F6F1] text-[#174C3C]'
-                    }`}
-                  >
-                    <Icon size={18} inheritColor={active} animation="hover" />
-                  </span>
-                  <div className="flex-1">
-                    <div className="text-sm font-bold text-stone-900">
-                      {pickText(cat.name, inputs.language)}
-                    </div>
-                    <div className="mt-0.5 text-xs text-stone-600">
-                      {pickText(cat.shortDesc, inputs.language)}
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
+          <div className="min-w-0 lg:col-span-8">
+            <CategorySlider
+              language={inputs.language}
+              selectedCategory={inputs.category}
+              selectedPreset={inputs.categoryPreset}
+              customBusinessName={inputs.customBusinessName}
+              showDescriptions={true}
+              onSelect={(patch) => onChange(patch)}
+              onChangeCustomName={(name) =>
+                onChange({ customBusinessName: name, categoryPreset: 'custom' })
+              }
+              onChangeBaseCategory={(base) => onChange({ category: base })}
+            />
           </div>
         </section>
 

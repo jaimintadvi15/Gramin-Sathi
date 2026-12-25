@@ -6,11 +6,14 @@ import {
   CheckCircle2,
   CheckSquare,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ChevronUp,
   Download,
   Edit3,
   MapPin,
   MicOff,
+  Plus,
   Printer,
   RotateCcw,
   Scissors,
@@ -79,7 +82,10 @@ function wrapLucide(icon: LucideIcon) {
 export const ArrowLeftIcon = wrapLucide(ArrowLeft);
 export const ArrowRightIcon = wrapLucide(ArrowRight);
 export const ChevronDownIcon = wrapLucide(ChevronDown);
+export const ChevronLeftIcon = wrapLucide(ChevronLeft);
+export const ChevronRightIcon = wrapLucide(ChevronRight);
 export const ChevronUpIcon = wrapLucide(ChevronUp);
+export const PlusIcon = wrapLucide(Plus);
 export const AlertTriangleIcon = wrapLucide(AlertTriangle);
 export const CheckCircleIcon = wrapLucide(CheckCircle2);
 export const ShieldAlertIcon = wrapLucide(ShieldAlert);

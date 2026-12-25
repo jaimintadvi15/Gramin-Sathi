@@ -1,28 +1,23 @@
-import { useState, type ComponentType } from 'react';
+import { useState } from 'react';
 import {
   AlertTriangleIcon,
   ArrowRightIcon,
   BalanceSheetIcon,
   BusinessFeasibilityIcon,
   BusinessPlanningIcon,
-  DairyBusinessIcon,
   GraminSaathiMark,
   LoanCalculatorIcon,
-  LocalMarketplaceIcon,
-  ScissorsIcon,
-  type IconProps,
 } from '../components/icons/index.ts';
 import heroBg from '../assets/hero-gujarat-morning.jpg';
-import { CATEGORY_LIST } from '../data/categoryTemplates/index.ts';
 import type {
-  BusinessCategoryId,
   DistrictDataSnapshot,
   Language,
   UserInputs,
 } from '../data/types.ts';
 import { calculateLoan } from '../domain/financialEngine.ts';
-import { pickText, type UiStrings } from '../i18n/index.ts';
+import type { UiStrings } from '../i18n/index.ts';
 import { SIMPLE_FINANCE_TERMS } from '../i18n/simpleTerms.ts';
+import { CategorySlider } from '../components/CategorySlider.tsx';
 import { MicInputButton, ReadAloudButton } from '../components/VoiceButton.tsx';
 import { formatInr } from '../utils/format.ts';
 
@@ -33,12 +28,6 @@ const LANG_OPTIONS: Array<{ id: Language; native: string }> = [
 ];
 
 const QUICK_MARGINS = [10_000, 14_000, 50_000, 100_000];
-
-const CATEGORY_ICONS: Record<BusinessCategoryId, ComponentType<IconProps>> = {
-  dairy: DairyBusinessIcon,
-  retail: LocalMarketplaceIcon,
-  textiles: ScissorsIcon,
-};
 
 export function WelcomeScreen({
   inputs,
@@ -277,31 +266,20 @@ export function WelcomeScreen({
                 </div>
               )}
 
-              {/* Category segmented row */}
+              {/* Horizontal Category Slider Menu (incl. Custom) */}
               <div>
                 <div className="gs-label">{strings.categoryLabel}</div>
-                <div className="grid grid-cols-3 divide-x divide-[#E5E5DE] overflow-hidden rounded-lg border border-[#D4D4CA] bg-white">
-                  {CATEGORY_LIST.map((cat) => {
-                    const Icon = CATEGORY_ICONS[cat.id];
-                    const active = inputs.category === cat.id;
-                    return (
-                      <button
-                        key={cat.id}
-                        type="button"
-                        onClick={() => onChangeInputs({ category: cat.id })}
-                        className={`flex min-h-[44px] items-center justify-center gap-1.5 px-2 py-2 text-xs font-semibold transition-colors ${active
-                          ? 'bg-[#174C3C] text-white'
-                          : 'bg-white text-[#26332D] hover:bg-[#F8F7F1]'
-                          }`}
-                      >
-                        <Icon size={16} inheritColor={active} animation="hover" />
-                        <span className="truncate">
-                          {pickText(cat.name, inputs.language).split(' ')[0].replace(/[,&]+$/g, '')}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                <CategorySlider
+                  language={inputs.language}
+                  selectedCategory={inputs.category}
+                  selectedPreset={inputs.categoryPreset}
+                  customBusinessName={inputs.customBusinessName}
+                  onSelect={(patch) => onChangeInputs(patch)}
+                  onChangeCustomName={(name) =>
+                    onChangeInputs({ customBusinessName: name, categoryPreset: 'custom' })
+                  }
+                  onChangeBaseCategory={(base) => onChangeInputs({ category: base })}
+                />
               </div>
 
               {/* Margin Money */}
