@@ -202,14 +202,14 @@ export function ToolsScreen({
 
   return (
     <div className="mx-auto max-w-lg space-y-6 px-4 py-6 pb-24 lg:max-w-6xl lg:px-8 lg:py-10 lg:pb-16">
-      <div className="border-b border-[#E4E1D9] pb-4">
+      <div className="gs-page-header pb-4">
         <div className="gs-section-eyebrow">Workbook</div>
-        <h1 className="mt-1 text-2xl font-bold text-stone-900 sm:text-3xl">{strings.toolsTitle}</h1>
-        <p className="mt-1 text-sm text-stone-600">{strings.toolsSubtitle}</p>
+        <h1 className="mt-1 text-2xl font-extrabold text-[#26332D] sm:text-3xl">{strings.toolsTitle}</h1>
+        <p className="mt-1 text-sm text-[#505B55]">{strings.toolsSubtitle}</p>
       </div>
 
-      {/* Crisp Underline Tabs (no grey-box-in-box pill soup) */}
-      <div className="flex overflow-x-auto border-b border-stone-300">
+      {/* Crisp Underline Tabs */}
+      <div className="flex overflow-x-auto border-b border-[#D4D4CA]">
         {(
           [
             { id: 'ideas', label: strings.toolIdeasTab, icon: BusinessPlanningIcon },
@@ -227,7 +227,7 @@ export function ToolsScreen({
               className={`-mb-px inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors sm:px-5 ${
                 active
                   ? 'border-[#174C3C] text-[#174C3C]'
-                  : 'border-transparent text-stone-500 hover:border-stone-300 hover:text-stone-900'
+                  : 'border-transparent text-[#777F79] hover:border-[#D4D4CA] hover:text-[#26332D]'
               }`}
             >
               <Icon size={16} animation="nav" active={active} inheritColor={!active} />
@@ -239,10 +239,10 @@ export function ToolsScreen({
 
       {/* Brief Note Strip */}
       {aiNote && (
-        <div className="flex flex-wrap items-start justify-between gap-3 border-l-2 border-[#14532D] bg-white px-4 py-3 text-sm">
+        <div className="gs-surface-sage flex flex-wrap items-start justify-between gap-3 border-l-4 border-l-[#174C3C] px-4 py-3.5 text-sm">
           <div>
-            <div className="font-bold text-stone-900">{aiNote.headline}</div>
-            <p className="mt-0.5 text-xs text-stone-600">{aiNote.explanation}</p>
+            <div className="font-bold text-[#26332D]">{aiNote.headline}</div>
+            <p className="mt-0.5 text-xs text-[#505B55]">{aiNote.explanation}</p>
           </div>
           <ReadAloudButton
             text={`${aiNote.headline}. ${aiNote.explanation} ${aiNote.tips.join(' ')}`}
@@ -261,10 +261,10 @@ export function ToolsScreen({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15, ease: 'easeOut' }}
         >
-          {/* TAB 1: Find a Suitable Business (Clean Table / Ledger List) */}
+          {/* TAB 1: Find a Suitable Business */}
           {tab === 'ideas' && (
             <div className="space-y-6">
-              <div>
+              <div className="gs-surface-beige p-4 sm:p-5">
                 <div className="gs-label">{strings.ideasResourcesLabel}</div>
                 <div className="flex flex-wrap gap-2">
                   {VILLAGE_RESOURCES.map((res) => {
@@ -274,10 +274,10 @@ export function ToolsScreen({
                         key={res.id}
                         type="button"
                         onClick={() => toggleResource(res.id)}
-                        className={`min-h-[36px] rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                        className={`min-h-[36px] rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                           active
-                            ? 'border-[#14532D] bg-[#14532D] text-white'
-                            : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-50'
+                            ? 'border-[#174C3C] bg-[#174C3C] text-white'
+                            : 'border-[#D4D4CA] bg-white text-[#505B55] hover:bg-[#F2F6F1]'
                         }`}
                       >
                         {pickText(res.label, inputs.language)}
@@ -287,14 +287,14 @@ export function ToolsScreen({
                 </div>
               </div>
 
-              <div className="divide-y divide-stone-200 border-t border-b border-stone-300 bg-white">
+              <div className="gs-table-shell divide-y divide-[#E5E5DE]">
                 {ideaResults.map((rec) => {
                   const fitColor =
                     rec.capitalFit === 'fits_now'
-                      ? 'text-[#14532D]'
+                      ? 'bg-[#E8F0E9] text-[#174C3C]'
                       : rec.capitalFit === 'tight_fit'
-                        ? 'text-[#9A3412]'
-                        : 'text-stone-500';
+                        ? 'bg-[#FAF3E6] text-[#8F5A12]'
+                        : 'bg-[#F2EFE6] text-[#505B55]';
                   const fitLabel =
                     rec.capitalFit === 'fits_now'
                       ? strings.ideasFitNow
@@ -304,31 +304,31 @@ export function ToolsScreen({
                   return (
                     <div
                       key={rec.idea.id}
-                      className="grid grid-cols-1 items-center gap-3 px-4 py-4 md:grid-cols-12"
+                      className="grid grid-cols-1 items-center gap-3 px-4 py-4 transition-colors hover:bg-[#F2F6F1]/45 md:grid-cols-12"
                     >
                       <div className="md:col-span-6">
-                        <div className="flex items-baseline gap-2">
-                          <h3 className="text-sm font-bold text-stone-900">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-sm font-bold text-[#26332D]">
                             {pickText(rec.idea.title, inputs.language)}
                           </h3>
-                          <span className={`text-[11px] font-semibold ${fitColor}`}>
-                            · {fitLabel}
+                          <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${fitColor}`}>
+                            {fitLabel}
                           </span>
                         </div>
-                        <p className="mt-1 text-xs text-stone-600">
+                        <p className="mt-1 text-xs text-[#505B55]">
                           {pickText(rec.idea.summary, inputs.language)}
                         </p>
                       </div>
                       <div className="flex items-center gap-4 text-xs tabular-nums md:col-span-3 md:justify-end">
                         <div>
-                          <div className="text-[10px] uppercase tracking-wide text-stone-400">Range</div>
-                          <div className="font-semibold text-stone-800">
+                          <div className="text-[10px] uppercase tracking-wide text-[#777F79]">Range</div>
+                          <div className="font-semibold text-[#26332D]">
                             {formatInr(rec.idea.minProjectCost)}–{formatInr(rec.idea.maxStarterProjectCost)}
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className="text-[10px] uppercase tracking-wide text-stone-400">Match</div>
-                          <div className="font-bold text-[#14532D]">{rec.matchScore}%</div>
+                          <div className="text-[10px] uppercase tracking-wide text-[#777F79]">Match</div>
+                          <div className="font-bold text-[#174C3C]">{rec.matchScore}%</div>
                         </div>
                       </div>
                       <div className="md:col-span-3 md:text-right">
@@ -353,11 +353,11 @@ export function ToolsScreen({
             </div>
           )}
 
-          {/* TAB 2: Will This Work Here? (2-column Controls | Score Ledger) */}
+          {/* TAB 2: Will This Work Here? (Editable Inputs | Calculated Score Panel) */}
           {tab === 'feasibility' && (
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-              <div className="space-y-4 lg:col-span-5">
-                <h2 className="border-b border-stone-300 pb-2 text-base font-bold text-stone-900">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <div className="gs-surface space-y-4 p-5 lg:col-span-5">
+                <h2 className="border-b border-[#E5E5DE] pb-2.5 text-base font-bold text-[#26332D]">
                   {strings.feasCheckTitle}
                 </h2>
                 <div>
@@ -372,16 +372,16 @@ export function ToolsScreen({
                 </div>
                 <div>
                   <div className="gs-label">{strings.feasDemandLabel}</div>
-                  <div className="grid grid-cols-3 divide-x divide-stone-200 overflow-hidden rounded-md border border-stone-300">
+                  <div className="grid grid-cols-3 divide-x divide-[#E5E5DE] overflow-hidden rounded-lg border border-[#D4D4CA] bg-white">
                     {(['low', 'medium', 'high'] as const).map((lvl) => (
                       <button
                         key={lvl}
                         type="button"
                         onClick={() => setDemandLevel(lvl)}
-                        className={`min-h-[42px] text-xs font-semibold uppercase ${
+                        className={`min-h-[42px] text-xs font-semibold uppercase transition-colors ${
                           demandLevel === lvl
-                            ? 'bg-[#14532D] text-white'
-                            : 'bg-white text-stone-700 hover:bg-stone-50'
+                            ? 'bg-[#174C3C] text-white'
+                            : 'bg-white text-[#505B55] hover:bg-[#F2F6F1]'
                         }`}
                       >
                         {lvl}
@@ -405,17 +405,17 @@ export function ToolsScreen({
 
               <div className="space-y-5 lg:col-span-7">
                 <div
-                  className={`flex items-baseline justify-between border-l-4 bg-white p-5 border border-[#E4E1D9] ${
+                  className={`flex items-baseline justify-between rounded-xl border-l-4 p-5 ${
                     feasibilityResult.verdict === 'PRACTICAL'
-                      ? 'border-l-[#14532D]'
+                      ? 'gs-surface-positive border-l-[#174C3C]'
                       : feasibilityResult.verdict === 'CAUTION'
-                        ? 'border-l-[#B45309]'
-                        : 'border-l-[#991B1B]'
+                        ? 'gs-surface-warning border-l-[#C5A46D]'
+                        : 'gs-surface-negative border-l-[#8E2A2A]'
                   }`}
                 >
                   <div>
                     <div className="gs-section-eyebrow">Assessment</div>
-                    <div className="mt-1 text-2xl font-bold text-stone-900">
+                    <div className="mt-1 text-2xl font-extrabold text-[#26332D]">
                       {feasibilityResult.verdict === 'PRACTICAL'
                         ? strings.feasPractical
                         : feasibilityResult.verdict === 'CAUTION'
@@ -424,39 +424,39 @@ export function ToolsScreen({
                     </div>
                   </div>
                   <div className="text-right tabular-nums">
-                    <span className="text-3xl font-bold text-stone-900">
+                    <span className="text-3xl font-extrabold text-[#26332D]">
                       {feasibilityResult.overallScore}
                     </span>
-                    <span className="text-sm text-stone-400"> / 100</span>
+                    <span className="text-sm text-[#777F79]"> / 100</span>
                   </div>
                 </div>
 
-                <div className="divide-y divide-stone-200 border-t border-b border-stone-200 bg-white px-4">
+                <div className="gs-surface divide-y divide-[#E5E5DE] px-5">
                   {feasibilityResult.pillars.map((p) => (
                     <div key={p.id} className="space-y-1.5 py-3.5">
-                      <div className="flex justify-between text-sm font-semibold">
+                      <div className="flex justify-between text-sm font-semibold text-[#26332D]">
                         <span>{pickText(p.label, inputs.language)}</span>
                         <span className="tabular-nums">{p.score}/100</span>
                       </div>
-                      <div className="h-1.5 w-full overflow-hidden bg-stone-200">
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E5E5DE]">
                         <div
-                          className={`h-full ${
+                          className={`h-full rounded-full ${
                             p.status === 'strong'
-                              ? 'bg-[#14532D]'
+                              ? 'bg-[#174C3C]'
                               : p.status === 'moderate'
-                                ? 'bg-[#B45309]'
-                                : 'bg-[#991B1B]'
+                                ? 'bg-[#C5A46D]'
+                                : 'bg-[#8E2A2A]'
                           }`}
                           style={{ width: `${p.score}%` }}
                         />
                       </div>
-                      <p className="text-xs text-stone-600">{pickText(p.detail, inputs.language)}</p>
+                      <p className="text-xs text-[#505B55]">{pickText(p.detail, inputs.language)}</p>
                     </div>
                   ))}
                 </div>
 
                 {feasibilityResult.missingDataFlags.length > 0 && (
-                  <div className="border-l-2 border-[#B45309] bg-[#FDF6EE] px-4 py-3 text-xs text-[#9A3412]">
+                  <div className="gs-surface-warning rounded-xl border-l-4 border-l-[#C5A46D] px-4 py-3 text-xs text-[#8F5A12]">
                     <div className="font-bold">{strings.feasMissingNote}</div>
                     <ul className="mt-1 list-inside list-disc space-y-0.5">
                       {feasibilityResult.missingDataFlags.map((m, i) => (
@@ -469,16 +469,16 @@ export function ToolsScreen({
             </div>
           )}
 
-          {/* TAB 3: Starting Cost Sheet (2-column Controls | Editable Cost Table) */}
+          {/* TAB 3: Starting Cost Sheet (Editable Controls | Editable Cost Table + Sage Totals) */}
           {tab === 'capital' && (
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-              <div className="space-y-4 lg:col-span-5">
-                <h2 className="border-b border-stone-300 pb-2 text-base font-bold text-stone-900">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <div className="gs-surface space-y-4 p-5 lg:col-span-5">
+                <h2 className="border-b border-[#E5E5DE] pb-2.5 text-base font-bold text-[#26332D]">
                   {strings.capitalTitle}
                 </h2>
                 <div>
                   <div className="gs-label">{strings.categoryLabel}</div>
-                  <div className="grid grid-cols-3 divide-x divide-stone-200 overflow-hidden rounded-md border border-stone-300">
+                  <div className="grid grid-cols-3 divide-x divide-[#E5E5DE] overflow-hidden rounded-lg border border-[#D4D4CA] bg-white">
                     {CATEGORY_LIST.map((cat) => (
                       <button
                         key={cat.id}
@@ -487,13 +487,13 @@ export function ToolsScreen({
                           setCalcCategory(cat.id);
                           setItemOverrides({});
                         }}
-                        className={`min-h-[42px] px-2 text-xs font-semibold ${
+                        className={`min-h-[42px] px-2 text-xs font-semibold transition-colors ${
                           calcCategory === cat.id
-                            ? 'bg-[#14532D] text-white'
-                            : 'bg-white text-stone-700 hover:bg-stone-50'
+                            ? 'bg-[#174C3C] text-white'
+                            : 'bg-white text-[#505B55] hover:bg-[#F2F6F1]'
                         }`}
                       >
-                        {pickText(cat.name, inputs.language).split(' ')[0]}
+                        {pickText(cat.name, inputs.language).split(' ')[0].replace(/[,&]+$/g, '')}
                       </button>
                     ))}
                   </div>
@@ -501,7 +501,7 @@ export function ToolsScreen({
 
                 <div>
                   <div className="gs-label">{strings.capitalScaleLabel}</div>
-                  <div className="grid grid-cols-3 divide-x divide-stone-200 overflow-hidden rounded-md border border-stone-300">
+                  <div className="grid grid-cols-3 divide-x divide-[#E5E5DE] overflow-hidden rounded-lg border border-[#D4D4CA] bg-white">
                     {(
                       [
                         { id: 'mini', label: strings.scaleMini },
@@ -516,10 +516,10 @@ export function ToolsScreen({
                           setCalcScale(s.id);
                           setItemOverrides({});
                         }}
-                        className={`min-h-[42px] text-xs font-semibold ${
+                        className={`min-h-[42px] text-xs font-semibold transition-colors ${
                           calcScale === s.id
-                            ? 'bg-[#14532D] text-white'
-                            : 'bg-white text-stone-700 hover:bg-stone-50'
+                            ? 'bg-[#174C3C] text-white'
+                            : 'bg-white text-[#505B55] hover:bg-[#F2F6F1]'
                         }`}
                       >
                         {s.label}
@@ -530,12 +530,12 @@ export function ToolsScreen({
 
                 <div>
                   <div className="gs-label">{strings.premisesLabel}</div>
-                  <div className="grid grid-cols-2 divide-x divide-stone-200 overflow-hidden rounded-md border border-stone-300">
+                  <div className="grid grid-cols-2 divide-x divide-[#E5E5DE] overflow-hidden rounded-lg border border-[#D4D4CA] bg-white">
                     <button
                       type="button"
                       onClick={() => setCalcPremises('own_home')}
-                      className={`min-h-[42px] text-xs font-semibold ${
-                        calcPremises === 'own_home' ? 'bg-[#14532D] text-white' : 'bg-white text-stone-700'
+                      className={`min-h-[42px] text-xs font-semibold transition-colors ${
+                        calcPremises === 'own_home' ? 'bg-[#174C3C] text-white' : 'bg-white text-[#505B55] hover:bg-[#F2F6F1]'
                       }`}
                     >
                       {strings.premisesOwn}
@@ -543,8 +543,8 @@ export function ToolsScreen({
                     <button
                       type="button"
                       onClick={() => setCalcPremises('rented')}
-                      className={`min-h-[42px] text-xs font-semibold ${
-                        calcPremises === 'rented' ? 'bg-[#14532D] text-white' : 'bg-white text-stone-700'
+                      className={`min-h-[42px] text-xs font-semibold transition-colors ${
+                        calcPremises === 'rented' ? 'bg-[#174C3C] text-white' : 'bg-white text-[#505B55] hover:bg-[#F2F6F1]'
                       }`}
                     >
                       {strings.premisesRented}
@@ -552,11 +552,11 @@ export function ToolsScreen({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 text-xs">
+                <div className="grid grid-cols-2 gap-4 pt-1 text-xs text-[#505B55]">
                   <div>
                     <div className="flex justify-between">
                       <span>{strings.wcMonthsLabel}</span>
-                      <strong className="tabular-nums">{wcMonths}</strong>
+                      <strong className="tabular-nums text-[#26332D]">{wcMonths}</strong>
                     </div>
                     <input
                       type="range"
@@ -565,13 +565,13 @@ export function ToolsScreen({
                       step={1}
                       value={wcMonths}
                       onChange={(e) => setWcMonths(Number(e.target.value))}
-                      className="mt-1.5 w-full accent-[#14532D]"
+                      className="mt-1.5 w-full accent-[#174C3C]"
                     />
                   </div>
                   <div>
                     <div className="flex justify-between">
                       <span>{strings.contingencyPctLabel}</span>
-                      <strong className="tabular-nums">{contingencyPct}%</strong>
+                      <strong className="tabular-nums text-[#26332D]">{contingencyPct}%</strong>
                     </div>
                     <input
                       type="range"
@@ -580,17 +580,17 @@ export function ToolsScreen({
                       step={5}
                       value={contingencyPct}
                       onChange={(e) => setContingencyPct(Number(e.target.value))}
-                      className="mt-1.5 w-full accent-[#14532D]"
+                      className="mt-1.5 w-full accent-[#174C3C]"
                     />
                   </div>
                 </div>
               </div>
 
               <div className="space-y-4 lg:col-span-7">
-                <div className="divide-y divide-stone-200 border border-stone-300 bg-white px-4">
+                <div className="gs-table-shell divide-y divide-[#E5E5DE]">
                   {startupResult.items.map((item) => (
-                    <div key={item.id} className="flex items-center justify-between gap-4 py-3 text-sm">
-                      <span className="text-stone-700">{pickText(item.label, inputs.language)}</span>
+                    <div key={item.id} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
+                      <span className="text-[#26332D]">{pickText(item.label, inputs.language)}</span>
                       <input
                         type="number"
                         inputMode="numeric"
@@ -607,43 +607,43 @@ export function ToolsScreen({
                       />
                     </div>
                   ))}
-                  <div className="flex justify-between py-2.5 text-xs text-stone-600 tabular-nums">
+                  <div className="flex justify-between bg-[#FAF9F5] px-4 py-2.5 text-xs text-[#505B55] tabular-nums">
                     <span>{strings.workingCapital} ({wcMonths} mo)</span>
-                    <strong className="text-stone-900">{formatInr(startupResult.workingCapitalReserve)}</strong>
+                    <strong className="text-[#26332D]">{formatInr(startupResult.workingCapitalReserve)}</strong>
                   </div>
-                  <div className="flex justify-between py-2.5 text-xs text-stone-600 tabular-nums">
+                  <div className="flex justify-between bg-[#FAF9F5] px-4 py-2.5 text-xs text-[#505B55] tabular-nums">
                     <span>{strings.contingency} ({contingencyPct}%)</span>
-                    <strong className="text-stone-900">{formatInr(startupResult.contingencyAmount)}</strong>
+                    <strong className="text-[#26332D]">{formatInr(startupResult.contingencyAmount)}</strong>
                   </div>
-                  <div className="flex justify-between bg-[#F2F6F3] -mx-4 px-4 py-3.5 text-base font-bold text-[#14532D] tabular-nums">
+                  <div className="flex justify-between bg-[#E8F0E9] px-4 py-3.5 text-base font-extrabold text-[#174C3C] tabular-nums">
                     <span>{strings.capitalTotalLabel}</span>
                     <span>{formatInr(startupResult.totalStartupRequired)}</span>
                   </div>
                 </div>
 
-                <dl className="grid grid-cols-3 divide-x divide-stone-200 border border-stone-200 bg-white text-center text-xs tabular-nums">
-                  <div className="p-3">
-                    <dt className="text-stone-500">{strings.loanAmountLabel}</dt>
-                    <dd className="mt-0.5 text-sm font-bold text-[#14532D]">
+                <dl className="gs-surface-sage grid grid-cols-3 divide-x divide-[#D5E2D7] text-center text-xs tabular-nums">
+                  <div className="p-3.5">
+                    <dt className="text-[#505B55]">{strings.loanAmountLabel}</dt>
+                    <dd className="mt-0.5 text-sm font-bold text-[#174C3C]">
                       {formatInr(startupResult.loanFit.loanAmount)}
                     </dd>
                   </div>
-                  <div className="p-3">
-                    <dt className="text-stone-500">{strings.contributionLabel}</dt>
-                    <dd className="mt-0.5 text-sm font-bold text-stone-900">
+                  <div className="p-3.5">
+                    <dt className="text-[#505B55]">{strings.contributionLabel}</dt>
+                    <dd className="mt-0.5 text-sm font-bold text-[#26332D]">
                       {formatInr(startupResult.loanFit.requiredUserContribution)}
                     </dd>
                   </div>
-                  <div className="p-3">
-                    <dt className="text-stone-500">EMI / 3 mo</dt>
-                    <dd className="mt-0.5 text-sm font-bold text-stone-900">
+                  <div className="p-3.5">
+                    <dt className="text-[#505B55]">EMI / 3 mo</dt>
+                    <dd className="mt-0.5 text-sm font-bold text-[#26332D]">
                       {formatInrExact(startupResult.loanFit.quarterlyInstalment)}
                     </dd>
                   </div>
                 </dl>
 
                 {startupResult.cashGapVsAvailable > 0 && (
-                  <p className="flex items-start gap-2 border-l-2 border-[#B45309] bg-[#FDF6EE] px-4 py-2.5 text-xs font-semibold text-[#9A3412]">
+                  <p className="gs-surface-warning flex items-start gap-2 rounded-xl border-l-4 border-l-[#C5A46D] px-4 py-2.5 text-xs font-semibold text-[#8F5A12]">
                     <AlertTriangleIcon size={16} className="mt-0.5 shrink-0" />
                     <span>
                       {strings.capitalCashGap}: {formatInr(startupResult.cashGapVsAvailable)}
@@ -667,17 +667,17 @@ export function ToolsScreen({
           {tab === 'risk' && (
             <div className="space-y-6">
               <div
-                className={`flex flex-wrap items-center justify-between gap-4 border border-[#E4E1D9] border-l-4 bg-white p-5 ${
+                className={`flex flex-wrap items-center justify-between gap-4 rounded-xl border-l-4 p-5 ${
                   riskReport.overallLevel === 'low'
-                    ? 'border-l-[#14532D]'
+                    ? 'gs-surface-positive border-l-[#174C3C]'
                     : riskReport.overallLevel === 'medium'
-                      ? 'border-l-[#B45309]'
-                      : 'border-l-[#991B1B]'
+                      ? 'gs-surface-warning border-l-[#C5A46D]'
+                      : 'gs-surface-negative border-l-[#8E2A2A]'
                 }`}
               >
                 <div>
                   <div className="gs-section-eyebrow">{strings.riskOverall}</div>
-                  <div className="mt-1 text-2xl font-bold text-stone-900">
+                  <div className="mt-1 text-2xl font-extrabold text-[#26332D]">
                     {riskReport.overallLevel === 'low'
                       ? strings.riskLow
                       : riskReport.overallLevel === 'medium'
@@ -687,43 +687,45 @@ export function ToolsScreen({
                 </div>
                 <div className="flex items-center gap-6 text-xs tabular-nums">
                   <div>
-                    <div className="text-stone-500">{strings.riskFinancial}</div>
-                    <div className="text-lg font-bold text-stone-900">{riskReport.financialScore}/100</div>
+                    <div className="text-[#505B55]">{strings.riskFinancial}</div>
+                    <div className="text-lg font-bold text-[#26332D]">{riskReport.financialScore}/100</div>
                   </div>
                   <div>
-                    <div className="text-stone-500">{strings.riskOperational}</div>
-                    <div className="text-lg font-bold text-stone-900">{riskReport.operationalScore}/100</div>
+                    <div className="text-[#505B55]">{strings.riskOperational}</div>
+                    <div className="text-lg font-bold text-[#26332D]">{riskReport.operationalScore}/100</div>
                   </div>
                 </div>
               </div>
 
-              <div className="divide-y divide-stone-200 border-t border-b border-stone-300 bg-white">
+              <div className="gs-table-shell divide-y divide-[#E5E5DE]">
                 {riskReport.risks.map((risk) => {
                   const sevText =
                     risk.severity === 'high'
-                      ? 'text-[#991B1B]'
+                      ? 'bg-[#FBF0EE] text-[#8E2A2A]'
                       : risk.severity === 'medium'
-                        ? 'text-[#9A3412]'
-                        : 'text-[#14532D]';
+                        ? 'bg-[#FAF3E6] text-[#8F5A12]'
+                        : 'bg-[#E8F0E9] text-[#174C3C]';
                   return (
                     <div
                       key={risk.id}
-                      className="grid grid-cols-1 gap-2 px-4 py-4 md:grid-cols-12 md:items-start md:gap-4"
+                      className="grid grid-cols-1 gap-2 px-4 py-4 transition-colors hover:bg-[#F2F6F1]/40 md:grid-cols-12 md:items-start md:gap-4"
                     >
                       <div className="md:col-span-3">
-                        <div className="text-sm font-bold text-stone-900">
+                        <div className="text-sm font-bold text-[#26332D]">
                           {pickText(risk.title, inputs.language)}
                         </div>
-                        <div className="mt-0.5 text-[11px] text-stone-500">
-                          {risk.domain === 'financial' ? strings.riskFinancial : strings.riskOperational}{' '}
-                          · <span className={`font-bold uppercase ${sevText}`}>{risk.severity}</span>
+                        <div className="mt-1 flex items-center gap-2 text-[11px] text-[#777F79]">
+                          <span>{risk.domain === 'financial' ? strings.riskFinancial : strings.riskOperational}</span>
+                          <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${sevText}`}>
+                            {risk.severity}
+                          </span>
                         </div>
                       </div>
-                      <p className="text-xs leading-relaxed text-stone-600 md:col-span-4">
+                      <p className="text-xs leading-relaxed text-[#505B55] md:col-span-4">
                         {pickText(risk.trigger, inputs.language)}
                       </p>
-                      <p className="text-xs leading-relaxed text-stone-800 md:col-span-5">
-                        <strong className="text-stone-900">{strings.riskMitigationLabel} </strong>
+                      <p className="text-xs leading-relaxed text-[#26332D] md:col-span-5">
+                        <strong className="text-[#174C3C]">{strings.riskMitigationLabel} </strong>
                         {pickText(risk.mitigation, inputs.language)}
                       </p>
                     </div>

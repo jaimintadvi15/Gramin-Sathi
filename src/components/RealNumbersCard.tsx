@@ -44,41 +44,43 @@ export function RealNumbersCard({
   );
 
   return (
-    <section className="border border-stone-300 bg-white">
+    <section className="gs-surface overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-stone-50"
+        className="flex min-h-[56px] w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors hover:bg-[#F2F6F1]/50"
       >
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-sm font-bold text-stone-900">{t.cardTitle}</h2>
+            <h2 className="text-sm font-bold text-[#26332D]">{t.cardTitle}</h2>
             <span
-              className={`text-[11px] font-semibold ${
-                activeSource === 'user_numbers' ? 'text-[#14532D]' : 'text-stone-500'
+              className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                activeSource === 'user_numbers'
+                  ? 'bg-[#E8F0E9] text-[#174C3C]'
+                  : 'bg-[#F2EFE6] text-[#505B55]'
               }`}
             >
-              · {activeSource === 'user_numbers' ? t.badgeUser : t.badgeEstimate}
+              {activeSource === 'user_numbers' ? t.badgeUser : t.badgeEstimate}
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-stone-500">{t.cardSubtitle}</p>
+          <p className="mt-0.5 text-xs text-[#777F79]">{t.cardSubtitle}</p>
         </div>
         {open ? (
-          <ChevronUpIcon size={16} className="shrink-0 text-stone-500" />
+          <ChevronUpIcon size={16} className="shrink-0 text-[#777F79]" />
         ) : (
-          <ChevronDownIcon size={16} className="shrink-0 text-stone-500" />
+          <ChevronDownIcon size={16} className="shrink-0 text-[#777F79]" />
         )}
       </button>
 
       {open && (
-        <div className="space-y-4 border-t border-stone-200 px-4 py-4">
+        <div className="space-y-4 border-t border-[#E5E5DE] bg-[#FAF9F5]/60 px-5 py-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label className="inline-flex min-h-[38px] cursor-pointer items-center gap-2 text-xs font-semibold text-stone-800">
+            <label className="inline-flex min-h-[38px] cursor-pointer items-center gap-2 text-xs font-semibold text-[#26332D]">
               <input
                 type="checkbox"
                 checked={realNumbers.enabled}
                 onChange={(e) => onChange({ ...realNumbers, enabled: e.target.checked })}
-                className="h-4 w-4 accent-[#14532D]"
+                className="h-4 w-4 accent-[#174C3C]"
               />
               <span>{t.toggleUseMine}</span>
             </label>
@@ -188,29 +190,29 @@ export function RealNumbersCard({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 divide-x divide-stone-200 border border-stone-200 bg-[#FAF9F6] text-center tabular-nums">
+          <div className="grid grid-cols-3 divide-x divide-[#E5E5DE] overflow-hidden rounded-lg border border-[#D4D4CA] bg-white text-center tabular-nums">
             <div className="p-2.5">
-              <div className="text-[10px] font-medium text-stone-500">{t.previewMonthlyIn}</div>
-              <div className="text-sm font-bold text-stone-900">
+              <div className="text-[10px] font-medium text-[#777F79]">{t.previewMonthlyIn}</div>
+              <div className="text-sm font-bold text-[#26332D]">
                 {formatInr(Math.round(effectiveEconomics.estimatedMonthlyRevenue))}
               </div>
             </div>
             <div className="p-2.5">
-              <div className="text-[10px] font-medium text-stone-500">{t.previewMonthlyOut}</div>
-              <div className="text-sm font-bold text-stone-900">
+              <div className="text-[10px] font-medium text-[#777F79]">{t.previewMonthlyOut}</div>
+              <div className="text-sm font-bold text-[#26332D]">
                 {formatInr(Math.round(effectiveEconomics.monthlyTotalOpex))}
               </div>
             </div>
-            <div className="p-2.5">
-              <div className="text-[10px] font-medium text-stone-500">{t.previewMonthlyLeft}</div>
-              <div className={`text-sm font-bold ${monthlyLeft >= 0 ? 'text-[#14532D]' : 'text-[#991B1B]'}`}>
+            <div className={`p-2.5 ${monthlyLeft >= 0 ? 'bg-[#E8F0E9]/70' : 'bg-[#FBF0EE]'}`}>
+              <div className="text-[10px] font-medium text-[#505B55]">{t.previewMonthlyLeft}</div>
+              <div className={`text-sm font-bold ${monthlyLeft >= 0 ? 'text-[#174C3C]' : 'text-[#8E2A2A]'}`}>
                 {formatInr(monthlyLeft)}
               </div>
             </div>
           </div>
 
           {activeSource === 'user_numbers' && (
-            <p className="text-xs font-medium text-[#14532D]">{t.updatedNotice}</p>
+            <p className="text-xs font-medium text-[#174C3C]">{t.updatedNotice}</p>
           )}
         </div>
       )}

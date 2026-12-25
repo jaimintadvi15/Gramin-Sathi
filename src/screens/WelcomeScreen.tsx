@@ -74,9 +74,9 @@ export function WelcomeScreen({
   const readText = `${strings.appName}. ${strings.tagline} ${strings.q1} ${strings.q2} ${strings.q3}`;
 
   return (
-    <div className="min-h-screen bg-[#F8F7F1] text-[#26332D]">
+    <div className="min-h-screen bg-[#FAF9F5] text-[#26332D]">
       {/* Top Masthead */}
-      <header className="sticky top-0 z-20 border-b border-[#E0DCD0] bg-[#F8F7F1]/95 backdrop-blur-sm">
+      <header className="gs-nav-shell sticky top-0 z-20 border-b">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5">
             <GraminSaathiMark size={30} animation="draw" />
@@ -170,7 +170,7 @@ export function WelcomeScreen({
           preserveAspectRatio="none"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-5 w-full sm:h-7 lg:h-9"
         >
-          <path d="M0 44V20C320 2 760 36 1120 16C1260 8 1360 10 1440 16V44H0Z" fill="#F8F7F1" />
+          <path d="M0 44V20C320 2 760 36 1120 16C1260 8 1360 10 1440 16V44H0Z" fill="#FAF9F5" />
         </svg>
 
         <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 px-4 pb-14 pt-10 sm:px-6 sm:pb-16 sm:pt-12 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-8 lg:pb-20 lg:pt-16">
@@ -357,7 +357,7 @@ export function WelcomeScreen({
               {inputs.marginMoney > 0 && (
                 <div className="border-t border-b border-stone-200 py-3">
                   {preview.status === 'NEITHER_SCHEME_APPLIES' ? (
-                    <div className="flex items-start gap-2 text-xs font-semibold text-[#991B1B]">
+                    <div className="flex items-start gap-2 text-xs font-semibold text-[#8E2A2A]">
                       <AlertTriangleIcon size={16} className="mt-0.5 shrink-0" />
                       <span>{t.bsOver50L}</span>
                     </div>
@@ -368,7 +368,7 @@ export function WelcomeScreen({
                           <div className="text-[10px] font-medium uppercase tracking-wide text-stone-500">
                             {t.bankLoan}
                           </div>
-                          <div className="mt-0.5 text-sm font-bold text-[#14532D]">
+                          <div className="mt-0.5 text-sm font-bold text-[#174C3C]">
                             {formatInr(preview.loanAmount)}
                           </div>
                         </div>
@@ -390,7 +390,7 @@ export function WelcomeScreen({
                         </div>
                       </div>
                       {preview.isLoanCapped && (
-                        <p className="mt-2 flex items-start gap-1.5 text-[11px] font-medium text-[#9A3412]">
+                        <p className="mt-2 flex items-start gap-1.5 text-[11px] font-medium text-[#8F5A12]">
                           <AlertTriangleIcon size={14} className="mt-0.5 shrink-0" />
                           <span>
                             {t.bsCapGapShort} {formatInr(preview.requiredUserContribution)}
@@ -427,9 +427,9 @@ export function WelcomeScreen({
         </div>
       </section>
 
-      {/* Open Editorial 3-Step Strip (no boxed card clutter) */}
+      {/* Open Editorial 3-Step Strip */}
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <div className="grid grid-cols-1 divide-y divide-[#E0DCD0] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="gs-surface grid grid-cols-1 divide-y divide-[#E5E5DE] p-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {[
             {
               num: '01',
@@ -452,7 +452,7 @@ export function WelcomeScreen({
           ].map((step) => {
             const StepIcon = step.icon;
             return (
-              <div key={step.num} className="py-5 sm:px-6 sm:py-2 sm:first:pl-0 sm:last:pr-0">
+              <div key={step.num} className="p-5 sm:p-6">
                 <div className="flex items-center gap-2.5">
                   <StepIcon size={24} animation="scroll" />
                   <span className="text-xs font-bold tabular-nums text-[#174C3C]">{step.num}</span>

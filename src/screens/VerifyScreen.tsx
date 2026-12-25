@@ -35,7 +35,7 @@ export function VerifyScreen({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-600 hover:text-stone-900"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#505B55] hover:text-[#174C3C]"
         >
           <ArrowLeftIcon size={16} animation="hover" />
           <span>{strings.backBtn}</span>
@@ -48,19 +48,19 @@ export function VerifyScreen({
         />
       </div>
 
-      <div className="mt-5 border-b border-[#E4E1D9] pb-5">
+      <div className="gs-page-header mt-5 pb-5">
         <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#174C3C]">
           <MapPinIcon size={15} color="#174C3C" animation="draw" />
           <span>{villageName}</span>
         </div>
-        <h1 className="mt-1 text-2xl font-bold text-stone-900 sm:text-3xl">{strings.verifyTitle}</h1>
-        <p className="mt-1 text-sm text-stone-600">{strings.verifySubtitle}</p>
+        <h1 className="mt-1 text-2xl font-extrabold text-[#26332D] sm:text-3xl">{strings.verifyTitle}</h1>
+        <p className="mt-1 text-sm text-[#505B55]">{strings.verifySubtitle}</p>
       </div>
 
-      <div className="divide-y divide-[#E4E1D9]">
+      <div className="gs-surface mt-6 divide-y divide-[#E5E5DE] px-5 sm:px-7">
         <section className="py-6">
-          <div className="text-sm font-bold text-stone-900">{strings.verifyCompetitorsQ}</div>
-          <div className="mt-3 grid max-w-md grid-cols-4 divide-x divide-stone-200 overflow-hidden rounded-md border border-stone-300">
+          <div className="text-sm font-bold text-[#26332D]">{strings.verifyCompetitorsQ}</div>
+          <div className="mt-3 grid max-w-md grid-cols-4 divide-x divide-[#E5E5DE] overflow-hidden rounded-lg border border-[#D4D4CA] bg-white">
             {COMPETITOR_BUCKETS.map((b) => (
               <button
                 key={b.label}
@@ -68,8 +68,8 @@ export function VerifyScreen({
                 onClick={() => onChange({ nearbyCompetitors: b.value, skipped: false })}
                 className={`min-h-[46px] text-sm font-bold tabular-nums transition-colors ${
                   verification.nearbyCompetitors === b.value
-                    ? 'bg-[#14532D] text-white'
-                    : 'bg-white text-stone-800 hover:bg-stone-50'
+                    ? 'bg-[#174C3C] text-white'
+                    : 'bg-white text-[#26332D] hover:bg-[#F2F6F1]'
                 }`}
               >
                 {b.label}
@@ -91,8 +91,8 @@ export function VerifyScreen({
           },
         ].map((block) => (
           <section key={block.q} className="py-6">
-            <div className="text-sm font-bold text-stone-900">{block.q}</div>
-            <div className="mt-3 grid max-w-md grid-cols-3 divide-x divide-stone-200 overflow-hidden rounded-md border border-stone-300">
+            <div className="text-sm font-bold text-[#26332D]">{block.q}</div>
+            <div className="mt-3 grid max-w-md grid-cols-3 divide-x divide-[#E5E5DE] overflow-hidden rounded-lg border border-[#D4D4CA] bg-white">
               {[
                 { label: strings.yes, val: true },
                 { label: strings.no, val: false },
@@ -104,8 +104,8 @@ export function VerifyScreen({
                   onClick={() => block.set(opt.val)}
                   className={`min-h-[44px] text-xs font-semibold transition-colors ${
                     block.val === opt.val
-                      ? 'bg-[#14532D] text-white'
-                      : 'bg-white text-stone-700 hover:bg-stone-50'
+                      ? 'bg-[#174C3C] text-white'
+                      : 'bg-white text-[#505B55] hover:bg-[#F2F6F1]'
                   }`}
                 >
                   {opt.label}
@@ -143,7 +143,7 @@ export function VerifyScreen({
         </section>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 flex gap-2.5 border-t border-[#E4E1D9] bg-white p-3 lg:static lg:mt-4 lg:justify-end lg:border-t lg:bg-transparent lg:px-0 lg:pt-6">
+      <div className="gs-nav-shell fixed inset-x-0 bottom-0 flex gap-2.5 border-t p-3 lg:static lg:mt-6 lg:justify-end lg:border-0 lg:bg-transparent lg:px-0 lg:shadow-none lg:backdrop-blur-none">
         <button type="button" onClick={onSkip} className="gs-btn-secondary">
           {strings.skipBtn}
         </button>

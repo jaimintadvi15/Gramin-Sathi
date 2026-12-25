@@ -49,7 +49,7 @@ export function IntakeScreen({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-600 hover:text-stone-900"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#505B55] hover:text-[#174C3C]"
         >
           <ArrowLeftIcon size={16} animation="hover" />
           <span>{strings.backBtn}</span>
@@ -62,14 +62,14 @@ export function IntakeScreen({
         />
       </div>
 
-      <div className="mt-5 border-b border-[#E4E1D9] pb-5">
+      <div className="gs-page-header mt-5 pb-5">
         <div className="gs-section-eyebrow">Step 1 of 2</div>
-        <h1 className="mt-1 text-2xl font-bold text-stone-900 sm:text-3xl">{strings.intakeTitle}</h1>
-        <p className="mt-1 text-sm text-stone-600">{strings.intakeSubtitle}</p>
+        <h1 className="mt-1 text-2xl font-extrabold text-[#26332D] sm:text-3xl">{strings.intakeTitle}</h1>
+        <p className="mt-1 text-sm text-[#505B55]">{strings.intakeSubtitle}</p>
       </div>
 
-      {/* Form Sections separated by hairlines (Left label / Right controls on desktop) */}
-      <div className="divide-y divide-[#E4E1D9]">
+      {/* Form Sections grouped on calm white surface */}
+      <div className="gs-surface mt-6 divide-y divide-[#E5E5DE] px-5 sm:px-7">
         {/* Location */}
         <section className="grid grid-cols-1 gap-4 py-7 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -181,10 +181,10 @@ export function IntakeScreen({
                   key={amt}
                   type="button"
                   onClick={() => onChange({ marginMoney: amt })}
-                  className={`rounded-md border px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors ${
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors ${
                     inputs.marginMoney === amt
-                      ? 'border-[#14532D] bg-[#F2F6F3] text-[#14532D]'
-                      : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-50'
+                      ? 'border-[#174C3C] bg-[#E8F0E9] text-[#174C3C]'
+                      : 'border-[#D4D4CA] bg-white text-[#505B55] hover:bg-[#F2F6F1]'
                   }`}
                 >
                   {formatInr(amt)}
@@ -193,28 +193,28 @@ export function IntakeScreen({
             </div>
 
             {inputs.marginMoney > 0 && (
-              <div className="max-w-md border-l-2 border-[#14532D] bg-white px-4 py-3 text-xs">
+              <div className="gs-surface-sage max-w-md border-l-4 border-l-[#174C3C] px-4 py-3 text-xs">
                 <div className="flex justify-between gap-4 py-0.5">
-                  <span className="text-stone-600">{strings.maxProjectPreview}</span>
-                  <strong className="tabular-nums text-stone-900">
+                  <span className="text-[#505B55]">{strings.maxProjectPreview}</span>
+                  <strong className="tabular-nums text-[#26332D]">
                     {formatInr(preview.maxProjectCostFromMargin)}
                   </strong>
                 </div>
                 {preview.status === 'NEITHER_SCHEME_APPLIES' ? (
-                  <p className="mt-2 flex items-start gap-1.5 font-semibold text-[#991B1B]">
+                  <p className="mt-2 flex items-start gap-1.5 font-semibold text-[#8E2A2A]">
                     <AlertTriangleIcon size={16} className="mt-0.5 shrink-0" />
                     <span>{strings.neitherSchemeShort}</span>
                   </p>
                 ) : (
                   <>
-                    <div className="flex justify-between gap-4 py-0.5 text-stone-600">
+                    <div className="flex justify-between gap-4 py-0.5 text-[#505B55]">
                       <span>{preview.scheme?.name}</span>
-                      <span className="font-semibold tabular-nums text-[#14532D]">
+                      <span className="font-semibold tabular-nums text-[#174C3C]">
                         {strings.loanAmountLabel}: {formatInr(preview.loanAmount)}
                       </span>
                     </div>
                     {preview.isLoanCapped && (
-                      <p className="mt-2 flex items-start gap-1.5 font-semibold text-[#9A3412]">
+                      <p className="mt-2 flex items-start gap-1.5 font-semibold text-[#8F5A12]">
                         <AlertTriangleIcon size={16} className="mt-0.5 shrink-0" />
                         <span>
                           {strings.capGapWarning} {formatInr(preview.requiredUserContribution)}
@@ -243,14 +243,14 @@ export function IntakeScreen({
                   type="button"
                   onClick={() => onChange({ category: cat.id })}
                   className={`flex w-full items-start gap-3.5 p-4 text-left transition-colors ${
-                    active ? 'bg-[#F2F6F3]' : 'hover:bg-stone-50'
+                    active ? 'bg-[#E8F0E9]/70' : 'hover:bg-[#FAF9F5]'
                   }`}
                 >
                   <span
-                    className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md border ${
+                    className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
                       active
-                        ? 'border-[#14532D] bg-[#14532D] text-white'
-                        : 'border-stone-200 bg-stone-50 text-stone-700'
+                        ? 'border-[#174C3C] bg-[#174C3C] text-white'
+                        : 'border-[#E5E5DE] bg-[#F2F6F1] text-[#174C3C]'
                     }`}
                   >
                     <Icon size={18} inheritColor={active} animation="hover" />
@@ -290,8 +290,8 @@ export function IntakeScreen({
                   onClick={() => onChange({ experience: opt.id })}
                   className={`min-h-[44px] px-2 py-2 text-xs font-semibold transition-colors ${
                     inputs.experience === opt.id
-                      ? 'bg-[#14532D] text-white'
-                      : 'bg-white text-stone-700 hover:bg-stone-50'
+                      ? 'bg-[#174C3C] text-white'
+                      : 'bg-white text-[#505B55] hover:bg-[#F2F6F1]'
                   }`}
                 >
                   {opt.label}
@@ -326,7 +326,7 @@ export function IntakeScreen({
       </div>
 
       {/* Footer Submit Bar */}
-      <div className="fixed inset-x-0 bottom-0 border-t border-[#E4E1D9] bg-white p-3 lg:static lg:mt-4 lg:flex lg:justify-end lg:border-t lg:bg-transparent lg:px-0 lg:pt-6">
+      <div className="gs-nav-shell fixed inset-x-0 bottom-0 border-t p-3 lg:static lg:mt-6 lg:flex lg:justify-end lg:border-0 lg:bg-transparent lg:px-0 lg:shadow-none lg:backdrop-blur-none">
         <button
           type="button"
           disabled={!canContinue}

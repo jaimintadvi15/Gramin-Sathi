@@ -45,6 +45,7 @@ import { ToolsScreen } from './screens/ToolsScreen.tsx';
 import { FeasibilityScreen } from './screens/FeasibilityScreen.tsx';
 import { FinancialScreen } from './screens/FinancialScreen.tsx';
 import { SummaryExportScreen } from './screens/SummaryExportScreen.tsx';
+import { AppBackdrop, type BackdropVariant } from './components/AppBackdrop.tsx';
 
 type AppRoute = 'welcome' | 'intake' | 'verify' | 'hub' | 'tools' | 'feasibility' | 'finance' | 'export';
 
@@ -193,6 +194,21 @@ export default function App() {
   const narrative = remoteNarrative ?? instantNarrative;
   const isReportView = route === 'hub' || route === 'tools' || route === 'feasibility' || route === 'finance' || route === 'export';
 
+  const backdropVariant: BackdropVariant =
+    route === 'hub'
+      ? 'verdict'
+      : route === 'tools'
+        ? 'planner'
+        : route === 'feasibility'
+          ? 'local'
+          : route === 'finance'
+            ? 'loan'
+            : route === 'export'
+              ? 'summary'
+              : route === 'intake' || route === 'verify'
+                ? 'form'
+                : 'default';
+
   const updateInputs = (patch: Partial<UserInputs>) => {
     setInputs((prev) => {
       const next = { ...prev, ...patch };
@@ -215,14 +231,14 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#FAF9F6] text-stone-900 overflow-x-clip">
+      <AppBackdrop variant={backdropVariant} showContours={route !== 'welcome'}>
         {isReportView && (
-          <header className="no-print sticky top-0 z-20 border-b border-[#E4E1D9] bg-white">
+          <header className="no-print gs-nav-shell sticky top-0 z-20 border-b">
             <div className="mx-auto flex max-w-lg items-center justify-between gap-4 px-4 lg:max-w-6xl lg:px-8">
               <button
                 type="button"
                 onClick={() => setRoute('welcome')}
-                className="flex shrink-0 items-center gap-2 py-3.5 text-sm font-bold tracking-tight text-stone-900"
+                className="flex shrink-0 items-center gap-2 py-3.5 text-sm font-extrabold tracking-tight text-[#26332D]"
               >
                 <GraminSaathiMark size={28} animation="draw" />
                 <span>{strings.appName}</span>
@@ -248,7 +264,7 @@ export default function App() {
                       className={`relative flex items-center gap-1.5 border-b-2 py-4 text-[13px] font-semibold transition-colors ${
                         active
                           ? 'border-[#174C3C] text-[#174C3C]'
-                          : 'border-transparent text-stone-500 hover:border-stone-300 hover:text-stone-900'
+                          : 'border-transparent text-[#777F79] hover:border-[#D4D4CA] hover:text-[#26332D]'
                       }`}
                     >
                       <Icon
@@ -263,7 +279,7 @@ export default function App() {
                 })}
               </nav>
 
-              <div className="flex shrink-0 items-center divide-x divide-stone-200 overflow-hidden rounded-md border border-stone-300">
+              <div className="flex shrink-0 items-center divide-x divide-[#E5E5DE] overflow-hidden rounded-lg border border-[#D4D4CA] bg-white">
                 {(['gu', 'hi', 'en'] as Language[]).map((lang) => (
                   <button
                     key={lang}
@@ -271,8 +287,8 @@ export default function App() {
                     onClick={() => updateInputs({ language: lang })}
                     className={`px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                       inputs.language === lang
-                        ? 'bg-[#14532D] text-white'
-                        : 'bg-white text-stone-600 hover:bg-stone-50'
+                        ? 'bg-[#174C3C] text-white'
+                        : 'bg-white text-[#505B55] hover:bg-[#F2F6F1]'
                     }`}
                   >
                     {lang === 'gu' ? 'ગુ' : lang === 'hi' ? 'हि' : 'EN'}
@@ -409,7 +425,7 @@ export default function App() {
       </main>
 
       {isReportView && (
-        <nav className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-[#E4E1D9] bg-white lg:hidden">
+        <nav className="no-print gs-nav-shell fixed inset-x-0 bottom-0 z-20 border-t lg:hidden">
           <div className="mx-auto grid max-w-lg grid-cols-5">
             {(
               [
@@ -427,7 +443,7 @@ export default function App() {
                   type="button"
                   onClick={() => setRoute(id)}
                   className={`relative flex flex-col items-center gap-1 py-2.5 text-[10px] font-semibold transition-colors ${
-                    active ? 'border-t-2 border-[#174C3C] text-[#174C3C] -mt-px' : 'text-stone-500 hover:text-stone-900'
+                    active ? '-mt-px border-t-2 border-[#174C3C] bg-[#F2F6F1]/70 text-[#174C3C]' : 'text-[#777F79] hover:text-[#26332D]'
                   }`}
                 >
                   <Icon
@@ -443,7 +459,7 @@ export default function App() {
           </div>
         </nav>
       )}
-      </div>
+      </AppBackdrop>
     </MotionConfig>
   );
 }

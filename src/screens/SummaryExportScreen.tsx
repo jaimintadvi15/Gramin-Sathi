@@ -28,66 +28,68 @@ function BalanceSheetSection({
 }) {
   return (
     <div className="print-break-inside-avoid">
-      <div className="mb-2 flex items-baseline justify-between border-b border-stone-400 pb-1">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900">{title}</h3>
+      <div className="mb-2 flex items-baseline justify-between border-b border-[#D4D4CA] pb-1.5">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-[#26332D]">{title}</h3>
         {snapshot.isBalanced && (
-          <span className="text-[11px] font-semibold text-[#14532D]">✓ {labels.bsBalancedOk}</span>
+          <span className="rounded-full bg-[#E8F0E9] px-2 py-0.5 text-[10px] font-semibold text-[#174C3C]">
+            ✓ {labels.bsBalancedOk}
+          </span>
         )}
       </div>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 text-xs tabular-nums">
         <table className="w-full border-collapse">
           <thead>
-            <tr className="border-b border-stone-300 text-left text-[10px] uppercase tracking-wider text-stone-500">
-              <th className="py-1 font-semibold">{labels.bsAssetsHeading}</th>
-              <th className="py-1 text-right font-semibold">₹</th>
+            <tr className="border-b border-[#E5E5DE] bg-[#F2EFE6]/70 text-left text-[10px] uppercase tracking-wider text-[#505B55]">
+              <th className="px-2 py-1.5 font-semibold">{labels.bsAssetsHeading}</th>
+              <th className="px-2 py-1.5 text-right font-semibold">₹</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-stone-200">
+          <tbody className="divide-y divide-[#E5E5DE]">
             <tr>
-              <td className="py-1.5 text-stone-700">{labels.bsFixedAssets}</td>
-              <td className="py-1.5 text-right">{formatInrExact(snapshot.assets.fixedAssets)}</td>
+              <td className="px-2 py-1.5 text-[#505B55]">{labels.bsFixedAssets}</td>
+              <td className="px-2 py-1.5 text-right text-[#26332D]">{formatInrExact(snapshot.assets.fixedAssets)}</td>
             </tr>
             <tr>
-              <td className="py-1.5 text-stone-700">{labels.bsStockGoods}</td>
-              <td className="py-1.5 text-right">{formatInrExact(snapshot.assets.openingOrClosingStock)}</td>
+              <td className="px-2 py-1.5 text-[#505B55]">{labels.bsStockGoods}</td>
+              <td className="px-2 py-1.5 text-right text-[#26332D]">{formatInrExact(snapshot.assets.openingOrClosingStock)}</td>
             </tr>
             <tr>
-              <td className="py-1.5 text-stone-700">{labels.bsCashInHand}</td>
-              <td className="py-1.5 text-right">{formatInrExact(snapshot.assets.cashInHand)}</td>
+              <td className="px-2 py-1.5 text-[#505B55]">{labels.bsCashInHand}</td>
+              <td className="px-2 py-1.5 text-right text-[#26332D]">{formatInrExact(snapshot.assets.cashInHand)}</td>
             </tr>
-            <tr className="border-t border-stone-400 font-bold text-stone-900">
-              <td className="py-2">{labels.bsTotalAssets}</td>
-              <td className="py-2 text-right">{formatInrExact(snapshot.assets.totalAssets)}</td>
+            <tr className="border-t border-[#D4D4CA] bg-[#F2F6F1] font-bold text-[#26332D]">
+              <td className="px-2 py-2">{labels.bsTotalAssets}</td>
+              <td className="px-2 py-2 text-right">{formatInrExact(snapshot.assets.totalAssets)}</td>
             </tr>
           </tbody>
         </table>
 
         <table className="w-full border-collapse">
           <thead>
-            <tr className="border-b border-stone-300 text-left text-[10px] uppercase tracking-wider text-stone-500">
-              <th className="py-1 font-semibold">{labels.bsSourcesHeading}</th>
-              <th className="py-1 text-right font-semibold">₹</th>
+            <tr className="border-b border-[#E5E5DE] bg-[#F2EFE6]/70 text-left text-[10px] uppercase tracking-wider text-[#505B55]">
+              <th className="px-2 py-1.5 font-semibold">{labels.bsSourcesHeading}</th>
+              <th className="px-2 py-1.5 text-right font-semibold">₹</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-stone-200">
+          <tbody className="divide-y divide-[#E5E5DE]">
             <tr>
-              <td className="py-1.5 text-stone-700">{labels.bsBankLoanOwed}</td>
-              <td className="py-1.5 text-right">{formatInrExact(snapshot.liabilitiesAndEquity.remainingBankLoan)}</td>
+              <td className="px-2 py-1.5 text-[#505B55]">{labels.bsBankLoanOwed}</td>
+              <td className="px-2 py-1.5 text-right text-[#26332D]">{formatInrExact(snapshot.liabilitiesAndEquity.remainingBankLoan)}</td>
             </tr>
             <tr>
-              <td className="py-1.5 text-stone-700">{labels.bsYourOwnMoney}</td>
-              <td className="py-1.5 text-right">{formatInrExact(snapshot.liabilitiesAndEquity.ownerOwnMoney)}</td>
+              <td className="px-2 py-1.5 text-[#505B55]">{labels.bsYourOwnMoney}</td>
+              <td className="px-2 py-1.5 text-right text-[#26332D]">{formatInrExact(snapshot.liabilitiesAndEquity.ownerOwnMoney)}</td>
             </tr>
             {showRetainedProfit && (
               <tr>
-                <td className="py-1.5 text-stone-700">{labels.bsSavedProfit}</td>
-                <td className="py-1.5 text-right">{formatInrExact(snapshot.liabilitiesAndEquity.retainedProfit)}</td>
+                <td className="px-2 py-1.5 text-[#505B55]">{labels.bsSavedProfit}</td>
+                <td className="px-2 py-1.5 text-right text-[#26332D]">{formatInrExact(snapshot.liabilitiesAndEquity.retainedProfit)}</td>
               </tr>
             )}
-            <tr className="border-t border-stone-400 font-bold text-[#14532D]">
-              <td className="py-2">{labels.bsTotalSources}</td>
-              <td className="py-2 text-right">
+            <tr className="border-t border-[#D4D4CA] bg-[#E8F0E9] font-bold text-[#174C3C]">
+              <td className="px-2 py-2">{labels.bsTotalSources}</td>
+              <td className="px-2 py-2 text-right">
                 {formatInrExact(snapshot.liabilitiesAndEquity.totalLiabilitiesAndEquity)}
               </td>
             </tr>
@@ -163,10 +165,10 @@ export function SummaryExportScreen({
 
   return (
     <div className="mx-auto max-w-2xl space-y-6 px-4 py-6 pb-24 lg:max-w-5xl lg:px-8 lg:py-10 lg:pb-16">
-      <div className="no-print flex flex-wrap items-end justify-between gap-3 border-b border-[#E4E1D9] pb-4">
+      <div className="no-print gs-page-header flex flex-wrap items-end justify-between gap-3 pb-4">
         <div>
           <div className="gs-section-eyebrow">Bank Printout</div>
-          <h1 className="mt-1 inline-flex items-center gap-2.5 text-2xl font-bold text-stone-900 sm:text-3xl">
+          <h1 className="mt-1 inline-flex items-center gap-2.5 text-2xl font-extrabold text-[#26332D] sm:text-3xl">
             <BalanceSheetIcon size={26} animation="draw" />
             <span>{t.bsTitle}</span>
           </h1>
@@ -180,7 +182,7 @@ export function SummaryExportScreen({
       </div>
 
       {/* Action Toolbar */}
-      <div className="no-print grid grid-cols-1 gap-3 border-b border-stone-200 pb-6 lg:grid-cols-12 lg:items-end">
+      <div className="no-print gs-surface-beige grid grid-cols-1 gap-3 p-4 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-5">
           <label className="gs-label" htmlFor="applicant-name">
             {strings.applicantNameLabel}
@@ -213,26 +215,26 @@ export function SummaryExportScreen({
             <span>{t.bsLoanScheduleCsv}</span>
           </button>
         </div>
-        <p className="text-[11px] text-stone-500 lg:col-span-12">{t.bsPdfTip}</p>
+        <p className="text-[11px] text-[#505B55] lg:col-span-12">{t.bsPdfTip}</p>
       </div>
 
       {/* Formal A4 Project Report & Balance Sheet Stationery */}
-      <article className="print-sheet space-y-6 border border-stone-300 bg-white p-6 sm:p-8">
-        <header className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#14532D] pb-4">
+      <article className="print-sheet gs-surface space-y-6 p-6 shadow-[0_8px_28px_-12px_rgba(23,76,60,0.12)] sm:p-8">
+        <header className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#174C3C] pb-4">
           <div>
-            <div className="text-lg font-bold tracking-tight text-[#14532D]">
+            <div className="text-lg font-extrabold tracking-tight text-[#174C3C]">
               GraminSaathi · Rural Enterprise Project Report
             </div>
-            <div className="mt-1 text-sm text-stone-800">
+            <div className="mt-1 text-sm text-[#26332D]">
               {applicantName ? <strong>{applicantName} · </strong> : null}
               {villageName}, {blockName}, {districtName}
             </div>
-            <div className="mt-0.5 text-xs font-medium text-stone-600">
+            <div className="mt-0.5 text-xs font-medium text-[#505B55]">
               {pickText(template.name, language)} · {loan.scheme?.name ?? t.bsOver50L} · Verdict:{' '}
-              <strong className="text-stone-900">{verdict.verdict}</strong>
+              <strong className="text-[#174C3C]">{verdict.verdict}</strong>
             </div>
           </div>
-          <div className="text-right text-xs tabular-nums text-stone-500">
+          <div className="text-right text-xs tabular-nums text-[#777F79]">
             <div>Date: {new Date().toISOString().slice(0, 10)}</div>
             <div>
               {t.saveEveryMonth}: ~{formatInr(Math.round(loan.quarterlyInstalment / 3))}
@@ -241,26 +243,26 @@ export function SummaryExportScreen({
         </header>
 
         {/* Summary Strip */}
-        <dl className="print-break-inside-avoid grid grid-cols-2 divide-y divide-stone-200 border border-stone-300 text-xs tabular-nums sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        <dl className="print-break-inside-avoid grid grid-cols-2 divide-y divide-[#E5E5DE] overflow-hidden rounded-lg border border-[#E5E5DE] bg-[#FAF9F5] text-xs tabular-nums sm:grid-cols-4 sm:divide-x sm:divide-y-0">
           <div className="p-3">
-            <dt className="text-stone-500">{t.ownMoney}</dt>
-            <dd className="mt-0.5 text-base font-bold text-stone-900">
+            <dt className="text-[#777F79]">{t.ownMoney}</dt>
+            <dd className="mt-0.5 text-base font-bold text-[#26332D]">
               {formatInr(loan.requiredUserContribution)}
             </dd>
           </div>
-          <div className="p-3">
-            <dt className="text-stone-500">{t.bankLoan}</dt>
-            <dd className="mt-0.5 text-base font-bold text-[#14532D]">{formatInr(loan.loanAmount)}</dd>
+          <div className="bg-[#F2F6F1] p-3">
+            <dt className="text-[#174C3C]">{t.bankLoan}</dt>
+            <dd className="mt-0.5 text-base font-bold text-[#174C3C]">{formatInr(loan.loanAmount)}</dd>
           </div>
           <div className="p-3">
-            <dt className="text-stone-500">{t.emiEvery3Months}</dt>
-            <dd className="mt-0.5 text-base font-bold text-stone-900">
+            <dt className="text-[#777F79]">{t.emiEvery3Months}</dt>
+            <dd className="mt-0.5 text-base font-bold text-[#26332D]">
               {formatInrExact(loan.quarterlyInstalment)}
             </dd>
           </div>
           <div className="p-3">
-            <dt className="text-stone-500">{strings.reserveLabel}</dt>
-            <dd className="mt-0.5 text-base font-bold text-stone-900">
+            <dt className="text-[#777F79]">{strings.reserveLabel}</dt>
+            <dd className="mt-0.5 text-base font-bold text-[#26332D]">
               {formatInr(stress.recommendedCashReserve)}
             </dd>
           </div>
@@ -281,28 +283,28 @@ export function SummaryExportScreen({
         />
 
         {/* Profit Summary */}
-        <section className="print-break-inside-avoid border-t border-stone-300 pt-4 text-xs tabular-nums">
-          <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-stone-900">
+        <section className="print-break-inside-avoid rounded-lg border border-[#E5E5DE] bg-[#FAF9F5] p-4 text-xs tabular-nums">
+          <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-[#26332D]">
             {t.bsYear1ProfitTitle}
           </h3>
           <div className="grid grid-cols-2 gap-x-8 gap-y-1.5 sm:grid-cols-3">
             <div className="flex justify-between">
-              <span className="text-stone-600">{t.bsTotalSales}</span>
-              <strong>{formatInr(balanceSheet.year1Summary.annualSales)}</strong>
+              <span className="text-[#505B55]">{t.bsTotalSales}</span>
+              <strong className="text-[#26332D]">{formatInr(balanceSheet.year1Summary.annualSales)}</strong>
             </div>
             <div className="flex justify-between">
-              <span className="text-stone-600">{t.bsTotalExpenses}</span>
-              <strong>{formatInr(balanceSheet.year1Summary.annualCosts)}</strong>
+              <span className="text-[#505B55]">{t.bsTotalExpenses}</span>
+              <strong className="text-[#26332D]">{formatInr(balanceSheet.year1Summary.annualCosts)}</strong>
             </div>
             <div className="flex justify-between">
-              <span className="text-stone-600">{t.bsLoanInterest}</span>
-              <strong>{formatInr(balanceSheet.year1Summary.year1InterestPaid)}</strong>
+              <span className="text-[#505B55]">{t.bsLoanInterest}</span>
+              <strong className="text-[#26332D]">{formatInr(balanceSheet.year1Summary.year1InterestPaid)}</strong>
             </div>
             <div className="flex justify-between">
-              <span className="text-stone-600">{t.bsWearTear}</span>
-              <strong>{formatInr(balanceSheet.year1Summary.year1Depreciation)}</strong>
+              <span className="text-[#505B55]">{t.bsWearTear}</span>
+              <strong className="text-[#26332D]">{formatInr(balanceSheet.year1Summary.year1Depreciation)}</strong>
             </div>
-            <div className="flex justify-between font-bold text-[#14532D] sm:col-span-2">
+            <div className="flex justify-between font-bold text-[#174C3C] sm:col-span-2">
               <span>{t.bsNetProfit}</span>
               <span>{formatInr(balanceSheet.year1Summary.year1NetProfit)}</span>
             </div>
@@ -310,11 +312,11 @@ export function SummaryExportScreen({
         </section>
 
         {/* Document Checklist */}
-        <section className="print-break-inside-avoid border-t border-stone-300 pt-4">
-          <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-stone-900">
+        <section className="print-break-inside-avoid border-t border-[#E5E5DE] pt-4">
+          <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-[#26332D]">
             {strings.checklistTitle}
           </h3>
-          <div className="grid grid-cols-1 divide-y divide-stone-200 sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0">
+          <div className="grid grid-cols-1 divide-y divide-[#E5E5DE] sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0">
             {template.documents.map((doc) => {
               const checked = checkedDocIds.includes(doc.id);
               return (
@@ -322,20 +324,20 @@ export function SummaryExportScreen({
                   key={doc.id}
                   type="button"
                   onClick={() => onToggleDoc(doc.id)}
-                  className="flex w-full items-start gap-2.5 border-b border-stone-200 py-2.5 text-left text-xs"
+                  className="flex w-full items-start gap-2.5 border-b border-[#E5E5DE] py-2.5 text-left text-xs transition-colors hover:bg-[#F2F6F1]/50"
                 >
                   {checked ? (
                     <CheckSquareIcon size={16} color="#174C3C" className="mt-0.5 shrink-0" />
                   ) : (
-                    <SquareIcon size={16} className="mt-0.5 shrink-0 text-stone-400" />
+                    <SquareIcon size={16} className="mt-0.5 shrink-0 text-[#777F79]" />
                   )}
                   <div className="flex-1">
-                    <div className="font-semibold text-stone-900">
-                      <span className={checked ? 'line-through text-stone-400' : ''}>
+                    <div className="font-semibold text-[#26332D]">
+                      <span className={checked ? 'text-[#777F79] line-through' : ''}>
                         {pickText(doc.title, language)}
                       </span>
                     </div>
-                    <p className="text-[11px] text-stone-500">{pickText(doc.description, language)}</p>
+                    <p className="text-[11px] text-[#777F79]">{pickText(doc.description, language)}</p>
                   </div>
                 </button>
               );
@@ -343,7 +345,7 @@ export function SummaryExportScreen({
           </div>
         </section>
 
-        <footer className="border-t border-stone-200 pt-3 text-[10px] text-stone-500">
+        <footer className="border-t border-[#E5E5DE] pt-3 text-[10px] text-[#777F79]">
           {strings.disclaimerNote}
         </footer>
       </article>

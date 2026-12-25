@@ -42,7 +42,7 @@ export function ReadAloudButton({
     <button
       type="button"
       onClick={toggle}
-      className={`no-print inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-800 transition-colors hover:bg-stone-50 ${className}`}
+      className={`no-print inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#D4D4CA] bg-white px-3 py-1.5 text-xs font-semibold text-[#26332D] transition-colors hover:border-[#B7C9BA] hover:bg-[#F2F6F1] ${className}`}
     >
       {speaking ? (
         <VolumeOffIcon size={16} color="#174C3C" animation="hover" />
@@ -104,10 +104,10 @@ export function MicInputButton({
       <button
         type="button"
         onClick={handleClick}
-        className={`no-print inline-flex min-h-[32px] items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${
+        className={`no-print inline-flex min-h-[32px] items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${
           listening
-            ? 'border-red-300 bg-red-50 text-red-800'
-            : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-50'
+            ? 'border-[#E4BFBA] bg-[#FBF0EE] text-[#8E2A2A]'
+            : 'border-[#D4D4CA] bg-white text-[#505B55] hover:bg-[#F2F6F1]'
         }`}
       >
         {listening ? (
@@ -117,7 +117,7 @@ export function MicInputButton({
         )}
         <span>{listening ? 'Listening…' : labelSpeak}</span>
       </button>
-      {errorMsg && <span className="mt-1 text-[11px] text-[#9A3412]">{errorMsg}</span>}
+      {errorMsg && <span className="mt-1 text-[11px] text-[#8F5A12]">{errorMsg}</span>}
     </div>
   );
 }

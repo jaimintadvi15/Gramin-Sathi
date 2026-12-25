@@ -2,23 +2,38 @@
 
 @theme {
   --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", "Noto Sans Gujarati", "Noto Sans Devanagari", Roboto, sans-serif;
-  --color-paper: #f8f7f1;
+
+  /* Core Brand & Neutral Palette */
+  --color-paper: #faf9f5;
   --color-surface: #ffffff;
-  --color-beige: #eee9dc;
-  --color-sage: #dce9df;
+  --color-beige: #f2efe6;
+  --color-sage: #e8f0e9;
+  --color-sage-soft: #f2f6f1;
   --color-ink: #26332d;
-  --color-ink-muted: #4b5a53;
-  --color-ink-subtle: #66756e;
-  --color-rule: #e0dcd0;
+  --color-ink-muted: #505b55;
+  --color-ink-subtle: #777f79;
+  --color-rule: #e5e5de;
+  --color-rule-strong: #d4d4ca;
+
+  /* Brand Forest Green & Muted Gold */
   --color-brand: #174c3c;
   --color-brand-primary: #1d6548;
   --color-brand-hover: #123c2f;
-  --color-brand-tint: #eef4ef;
+  --color-brand-tint: #e8f0e9;
   --color-gold: #c5a46d;
-  --color-ochre: #9a5416;
-  --color-ochre-tint: #fdf6ec;
-  --color-danger: #992b2b;
-  --color-danger-tint: #fef2f2;
+
+  /* Semantic Muted Surfaces */
+  --color-positive-bg: #e8f0e9;
+  --color-positive-border: #bdd1bf;
+  --color-positive-ink: #174c3c;
+
+  --color-warning-bg: #faf3e6;
+  --color-warning-border: #dfc492;
+  --color-warning-ink: #8f5a12;
+
+  --color-negative-bg: #fbf0ee;
+  --color-negative-border: #e4bfba;
+  --color-negative-ink: #8e2a2a;
 }
 
 @layer base {
@@ -29,6 +44,11 @@
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
   }
 
   h1,
@@ -49,6 +69,73 @@
 }
 
 @layer components {
+  /* Navigation Chrome */
+  .gs-nav-shell {
+    background-color: rgba(255, 255, 255, 0.96);
+    border-color: var(--color-rule);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 1px 2px rgba(38, 51, 45, 0.04);
+  }
+
+  /* Surface Elevation Hierarchy */
+  .gs-surface {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-rule);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(38, 51, 45, 0.04), 0 1px 2px rgba(38, 51, 45, 0.02);
+  }
+
+  .gs-surface-flat {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-rule);
+    border-radius: 0.625rem;
+  }
+
+  .gs-surface-sage {
+    background-color: var(--color-sage-soft);
+    border: 1px solid #d5e2d7;
+    border-radius: 0.75rem;
+  }
+
+  .gs-surface-beige {
+    background-color: var(--color-beige);
+    border: 1px solid #e2ded2;
+    border-radius: 0.75rem;
+  }
+
+  .gs-surface-positive {
+    background-color: var(--color-positive-bg);
+    border: 1px solid var(--color-positive-border);
+  }
+
+  .gs-surface-warning {
+    background-color: var(--color-warning-bg);
+    border: 1px solid var(--color-warning-border);
+  }
+
+  .gs-surface-negative {
+    background-color: var(--color-negative-bg);
+    border: 1px solid var(--color-negative-border);
+  }
+
+  .gs-table-shell {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-rule);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(38, 51, 45, 0.03);
+  }
+
+  .gs-table-head {
+    background-color: #f4f2ea;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .gs-page-header {
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  /* Controls & Buttons */
   .gs-btn-primary {
     display: inline-flex;
     align-items: center;
@@ -62,7 +149,7 @@
     font-size: 0.875rem;
     padding: 0.625rem 1.25rem;
     box-shadow: 0 1px 2px rgba(23, 76, 60, 0.14);
-    transition: background-color 160ms ease, transform 140ms ease, box-shadow 160ms ease;
+    transition: background-color 160ms ease, box-shadow 160ms ease;
   }
 
   .gs-btn-primary:hover:not(:disabled) {
@@ -71,8 +158,8 @@
   }
 
   .gs-btn-primary:disabled {
-    background-color: #d6d3cb;
-    color: #78756d;
+    background-color: #d6d6ce;
+    color: #777f79;
     box-shadow: none;
     cursor: not-allowed;
   }
@@ -84,8 +171,8 @@
     gap: 0.5rem;
     min-height: 44px;
     border-radius: 0.5rem;
-    border: 1px solid #d5d0c3;
-    background-color: #ffffff;
+    border: 1px solid var(--color-rule-strong);
+    background-color: var(--color-surface);
     color: var(--color-ink);
     font-weight: 600;
     font-size: 0.875rem;
@@ -94,25 +181,29 @@
   }
 
   .gs-btn-secondary:hover:not(:disabled) {
-    background-color: #f4f2eb;
-    border-color: #a9a495;
+    background-color: var(--color-sage-soft);
+    border-color: #b7c9ba;
   }
 
   .gs-input {
     width: 100%;
     min-height: 44px;
     border-radius: 0.5rem;
-    border: 1px solid #d5d0c3;
-    background-color: #ffffff;
+    border: 1px solid var(--color-rule-strong);
+    background-color: var(--color-surface);
     padding: 0.5rem 0.75rem;
     color: var(--color-ink);
-    transition: border-color 150ms ease, box-shadow 150ms ease;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .gs-input:hover:not(:focus) {
+    border-color: #b9bdb5;
   }
 
   .gs-input:focus {
     outline: none;
     border-color: var(--color-brand-primary);
-    box-shadow: 0 0 0 3px rgba(29, 101, 72, 0.14);
+    box-shadow: 0 0 0 3px rgba(29, 101, 72, 0.12);
   }
 
   .gs-label {
@@ -135,7 +226,7 @@
   .gs-hero-backdrop {
     background-color: #174c3c;
     background-image:
-      radial-gradient(ellipse 75% 65% at 78% 18%, rgba(220, 233, 223, 0.34) 0%, transparent 62%),
+      radial-gradient(ellipse 75% 65% at 78% 18%, rgba(232, 240, 233, 0.32) 0%, transparent 62%),
       radial-gradient(ellipse 65% 55% at 15% 85%, rgba(197, 164, 109, 0.16) 0%, transparent 60%),
       linear-gradient(118deg, #174c3c 0%, #1d6548 52%, #2f6f52 100%);
   }
@@ -168,16 +259,18 @@
   body,
   html {
     background: #ffffff !important;
-    color: #1c1917 !important;
+    color: #26332d !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
   .print-sheet {
     border: none !important;
+    border-radius: 0 !important;
     box-shadow: none !important;
     padding: 0 !important;
     max-width: 100% !important;
+    background: #ffffff !important;
   }
 
   .print-break-inside-avoid {
