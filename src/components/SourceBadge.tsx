@@ -1,41 +1,42 @@
 import type { SourceMeta } from '../data/types.ts';
 import type { UiStrings } from '../i18n/index.ts';
 
-interface SourceBadgeProps {
-    meta: SourceMeta;
-    strings: UiStrings;
-    updatedByUser?: boolean;
+export function SourceBadge({
+  meta,
+  strings,
+  updatedByUser,
+}: {
+  meta: SourceMeta;
+  strings: UiStrings;
+  updatedByUser?: boolean;
+}) {
+  const confLabel =
+    meta.confidence === 'high'
+      ? strings.confidenceHigh
+      : meta.confidence === 'medium'
+        ? strings.confidenceMedium
+        : strings.confidenceLow;
+
+  const dotColor =
+    meta.confidence === 'high'
+      ? 'bg-[#14532D]'
+      : meta.confidence === 'medium'
+        ? 'bg-[#B45309]'
+        : 'bg-stone-400';
+
+  return (
+    <span
+      className="inline-flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-stone-600"
+      title={meta.note || undefined}
+    >
+      <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${dotColor}`} aria-hidden="true" />
+      {updatedByUser && (
+        <span className="font-semibold text-[#14532D]">{strings.updatedByYou} ·</span>
+      )}
+      <span>{meta.source}</span>
+      {meta.year !== null && <span className="tabular-nums text-stone-500">({meta.year})</span>}
+      <span className="text-stone-400">·</span>
+      <span className="text-stone-500">{confLabel}</span>
+    </span>
+  );
 }
-
-export function SourceBadge({ meta, strings, updatedByUser }: SourceBadgeProps) {
-    const confStyle =
-        meta.confidence === 'high'
-            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-            : meta.confidence === 'medium'
-                ? 'bg-amber-50 text-amber-800 border-amber-200'
-                : 'bg-stone-100 text-stone-700 border-stone-300';
-
-    const confLabel =
-        meta.confidence === 'high'
-            ? strings.confidenceHigh
-            : meta.confidence === 'medium'
-                ? strings.confidenceMedium
-                : strings.confidenceLow;
-
-    return (
-        <span
-            className={`inline-flex flex-wrap items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium leading-tight ${confStyle}`}
-            title={meta.note || undefined}
-        >
-            {updatedByUser && (
-                <span className="rounded bg-emerald-700 px-1 text-[10px] font-semibold text-white">
-                    {strings.updatedByYou}
-                </span>
-            )}
-            <span>{meta.source}</span>
-            {meta.year !== null && <span>• {meta.year}</span>}
-            <span>• {confLabel}</span>
-        </span>
-    );
-}
-

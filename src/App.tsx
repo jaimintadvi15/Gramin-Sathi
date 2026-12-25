@@ -208,17 +208,23 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#f6f4ee] text-stone-900 overflow-x-clip">
+      <div className="min-h-screen bg-[#FAF9F6] text-stone-900 overflow-x-clip">
         {isReportView && (
-          <header className="no-print sticky top-0 z-20 border-b border-stone-200 bg-white/95 backdrop-blur">
-            <div className="mx-auto flex max-w-lg items-center justify-between gap-4 px-4 py-2.5 lg:max-w-6xl lg:px-6">
-              <button type="button" onClick={() => setRoute('welcome')} className="flex shrink-0 items-center gap-1.5 text-sm font-extrabold text-emerald-900">
-                <Sprout className="h-4 w-4 text-emerald-600" />
+          <header className="no-print sticky top-0 z-20 border-b border-[#E4E1D9] bg-white">
+            <div className="mx-auto flex max-w-lg items-center justify-between gap-4 px-4 lg:max-w-6xl lg:px-8">
+              <button
+                type="button"
+                onClick={() => setRoute('welcome')}
+                className="flex shrink-0 items-center gap-2 py-3.5 text-sm font-bold tracking-tight text-stone-900"
+              >
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#14532D] text-white">
+                  <Sprout className="h-4 w-4" />
+                </span>
                 <span>{strings.appName}</span>
               </button>
 
-              {/* Desktop inline navigation tabs */}
-              <nav className="hidden items-center gap-1 lg:flex">
+              {/* Desktop inline editorial tabs */}
+              <nav className="hidden h-full items-stretch gap-6 lg:flex">
                 {(
                   [
                     { id: 'hub', label: strings.navHub, icon: Compass },
@@ -234,17 +240,12 @@ export default function App() {
                       key={id}
                       type="button"
                       onClick={() => setRoute(id)}
-                      className={`relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
-                        active ? 'text-emerald-800' : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
+                      className={`relative flex items-center gap-1.5 border-b-2 py-4 text-[13px] font-semibold transition-colors ${
+                        active
+                          ? 'border-[#14532D] text-[#14532D]'
+                          : 'border-transparent text-stone-500 hover:border-stone-300 hover:text-stone-900'
                       }`}
                     >
-                      {active && (
-                        <motion.span
-                          layoutId="desktop-nav-indicator"
-                          transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                          className="absolute inset-0 -z-10 rounded-lg bg-emerald-50 ring-1 ring-emerald-200"
-                        />
-                      )}
                       <Icon className="h-4 w-4" />
                       <span>{label}</span>
                     </button>
@@ -252,13 +253,17 @@ export default function App() {
                 })}
               </nav>
 
-              <div className="flex shrink-0 items-center gap-1">
+              <div className="flex shrink-0 items-center divide-x divide-stone-200 overflow-hidden rounded-md border border-stone-300">
                 {(['gu', 'hi', 'en'] as Language[]).map((lang) => (
                   <button
                     key={lang}
                     type="button"
                     onClick={() => updateInputs({ language: lang })}
-                    className={`rounded-md px-2 py-1 text-[11px] font-bold transition ${inputs.language === lang ? 'bg-emerald-700 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'}`}
+                    className={`px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                      inputs.language === lang
+                        ? 'bg-[#14532D] text-white'
+                        : 'bg-white text-stone-600 hover:bg-stone-50'
+                    }`}
                   >
                     {lang === 'gu' ? 'ગુ' : lang === 'hi' ? 'हि' : 'EN'}
                   </button>
@@ -272,10 +277,10 @@ export default function App() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={route}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
           >
             {route === 'welcome' && (
               <WelcomeScreen
@@ -394,7 +399,7 @@ export default function App() {
       </main>
 
       {isReportView && (
-        <nav className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-stone-200 bg-white/95 backdrop-blur lg:hidden">
+        <nav className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-[#E4E1D9] bg-white lg:hidden">
           <div className="mx-auto grid max-w-lg grid-cols-5">
             {(
               [
@@ -411,16 +416,11 @@ export default function App() {
                   key={id}
                   type="button"
                   onClick={() => setRoute(id)}
-                  className={`relative flex flex-col items-center gap-0.5 py-2.5 text-[10px] font-semibold transition-colors ${active ? 'text-emerald-700' : 'text-stone-500 hover:text-stone-800'}`}
+                  className={`relative flex flex-col items-center gap-0.5 py-2.5 text-[10px] font-semibold transition-colors ${
+                    active ? 'border-t-2 border-[#14532D] text-[#14532D] -mt-px' : 'text-stone-500 hover:text-stone-900'
+                  }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="bottom-nav-indicator"
-                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                      className="absolute inset-x-2 top-0 h-0.5 rounded-full bg-emerald-600"
-                    />
-                  )}
-                  <Icon className={`h-5 w-5 transition-transform ${active ? 'scale-105 stroke-[2.5]' : ''}`} />
+                  <Icon className="h-5 w-5" />
                   <span className="truncate">{label}</span>
                 </button>
               );

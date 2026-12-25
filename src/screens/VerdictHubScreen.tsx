@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowRight, CheckCircle2, ClipboardList, Compass, Edit3, ShieldAlert } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CheckCircle2, ClipboardList, Edit3, ShieldAlert } from 'lucide-react';
 import { CATEGORY_TEMPLATES } from '../data/categoryTemplates/index.ts';
 import type { AdvisoryNarrative, Language } from '../data/types.ts';
 import type { LoanCalculationResult } from '../domain/financialEngine.ts';
@@ -77,19 +77,22 @@ export function VerdictHubScreen({
     verdict.verdict === 'PROCEED'
       ? {
           label: strings.verdictProceed,
-          box: 'border-emerald-700/30 bg-emerald-50 text-emerald-950',
-          icon: <CheckCircle2 className="h-7 w-7 text-emerald-800" />,
+          stripe: 'border-l-[#14532D]',
+          text: 'text-[#14532D]',
+          icon: <CheckCircle2 className="h-6 w-6 text-[#14532D]" />,
         }
       : verdict.verdict === 'MODIFY'
         ? {
             label: strings.verdictModify,
-            box: 'border-amber-700/30 bg-amber-50 text-amber-950',
-            icon: <AlertTriangle className="h-7 w-7 text-amber-700" />,
+            stripe: 'border-l-[#B45309]',
+            text: 'text-[#9A3412]',
+            icon: <AlertTriangle className="h-6 w-6 text-[#B45309]" />,
           }
         : {
             label: strings.verdictReconsider,
-            box: 'border-red-700/30 bg-red-50 text-red-950',
-            icon: <ShieldAlert className="h-7 w-7 text-red-700" />,
+            stripe: 'border-l-[#991B1B]',
+            text: 'text-[#991B1B]',
+            icon: <ShieldAlert className="h-6 w-6 text-[#991B1B]" />,
           };
 
   const monthlyIn = Math.round(economics.estimatedMonthlyRevenue);
@@ -101,192 +104,189 @@ export function VerdictHubScreen({
 
   const labels =
     language === 'gu'
-      ? { in: 'માસિક આવક', out: 'માસિક ખર્ચ', emi: 'હપ્તો / માસ', left: 'પરિવાર માટે બચત', passbook: 'દર મહિનાનો સાદો હિસાબ', editNumbers: 'સાચા ભાવ નાખો' }
+      ? { in: 'માસિક આવક', out: 'માસિક ખર્ચ', emi: 'હપ્તો / માસ', left: 'પરિવાર માટે બચત', passbook: 'દર મહિનાનો સાદો હિસાબ', editNumbers: 'સાચા ભાવ નાખો', nextLabel: 'વિસ્તૃત વિભાગો' }
       : language === 'hi'
-        ? { in: 'मासिक आमदनी', out: 'मासिक खर्च', emi: 'किश्त / माह', left: 'परिवार हेतु बचत', passbook: 'हर महीने का सीधा हिसाब', editNumbers: 'असली भाव डालें' }
-        : { in: 'Money in', out: 'Money out', emi: 'Loan / month', left: 'Money left', passbook: 'Every month, plain and simple', editNumbers: 'Enter my prices' };
+        ? { in: 'मासिक आमदनी', out: 'मासिक खर्च', emi: 'किश्त / माह', left: 'परिवार हेतु बचत', passbook: 'हर महीने का सीधा हिसाब', editNumbers: 'असली भाव डालें', nextLabel: 'विस्तृत रिपोर्ट' }
+        : { in: 'Money in', out: 'Money out', emi: 'Loan / month', left: 'Money left', passbook: 'Monthly Cash Summary', editNumbers: 'Enter my prices', nextLabel: 'Detailed Sections' };
 
   const audioText = `${verdictMeta.label}. ${headlineSentence} ${labels.in} ${formatInr(monthlyIn)}, ${labels.out} ${formatInr(monthlyOut)}, ${labels.emi} ${formatInr(monthlyEmi)}, ${labels.left} ${formatInr(monthlyLeft)}.`;
 
   return (
-    <div className="mx-auto max-w-lg space-y-4 px-4 py-4 pb-24 lg:max-w-6xl lg:px-6 lg:py-6 lg:pb-12">
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
-        <div className="space-y-4 lg:col-span-7">
-          {/* Plain-language Verdict Card */}
-          <div className={`rounded-xl border-2 p-4 shadow-sm ${verdictMeta.box}`}>
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                {verdictMeta.icon}
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wide opacity-75">{villageName}</div>
-                  <div className="text-2xl font-extrabold">{verdictMeta.label}</div>
-                </div>
-              </div>
-              <ReadAloudButton
-                text={audioText}
-                language={language}
-                labelListen={strings.listenBtn}
-                labelStop={strings.stopListenBtn}
-              />
+    <div className="mx-auto max-w-lg px-4 py-6 pb-24 lg:max-w-6xl lg:px-8 lg:py-10 lg:pb-16">
+      {/* Executive Verdict Header (single border-l accent, open white sheet) */}
+      <section className={`border border-[#E4E1D9] border-l-4 ${verdictMeta.stripe} bg-white p-5 sm:p-6`}>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="gs-section-eyebrow">{villageName}</div>
+            <div className={`mt-1 flex items-center gap-2 text-2xl font-bold sm:text-3xl ${verdictMeta.text}`}>
+              {verdictMeta.icon}
+              <span>{verdictMeta.label}</span>
             </div>
+            <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-stone-800 sm:text-base">
+              {headlineSentence}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <ReadAloudButton
+              text={audioText}
+              language={language}
+              labelListen={strings.listenBtn}
+              labelStop={strings.stopListenBtn}
+            />
+            <button
+              type="button"
+              onClick={onOpenVerify}
+              className="gs-btn-secondary min-h-[38px] px-3 py-1.5 text-xs"
+            >
+              <Edit3 className="h-3.5 w-3.5" />
+              <span>{strings.editBtn}</span>
+            </button>
+          </div>
+        </div>
 
-            <p className="mt-2.5 text-sm font-bold leading-snug">{headlineSentence}</p>
-
-            {/* Real-life Monthly Kitchen-Table Passbook Strip */}
-            {!isOverLimit && (
-              <div className="mt-3.5 rounded-lg border border-stone-300/80 bg-white p-3">
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wide text-stone-500">
-                    {labels.passbook}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={onGoFinance}
-                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
-                      dataSource === 'user_numbers'
-                        ? 'bg-emerald-800 text-white'
-                        : 'bg-stone-200 text-stone-800 hover:bg-stone-300'
-                    }`}
-                  >
-                    {dataSource === 'user_numbers'
-                      ? REAL_NUMBERS_TERMS[language].badgeUser
-                      : `${REAL_NUMBERS_TERMS[language].badgeEstimate} • ${labels.editNumbers}`}
-                  </button>
-                </div>
-                <div className="grid grid-cols-2 gap-2 tabular-nums sm:grid-cols-4">
-                  <div className="rounded-lg bg-stone-50 p-2.5">
-                    <div className="text-[10px] font-semibold text-stone-500">{labels.in}</div>
-                    <div className="text-base font-extrabold text-stone-900">{formatInr(monthlyIn)}</div>
-                  </div>
-                  <div className="rounded-lg bg-stone-50 p-2.5">
-                    <div className="text-[10px] font-semibold text-stone-500">{labels.out}</div>
-                    <div className="text-base font-extrabold text-stone-900">−{formatInr(monthlyOut)}</div>
-                  </div>
-                  <div className="rounded-lg bg-amber-50 p-2.5">
-                    <div className="text-[10px] font-semibold text-amber-800">{labels.emi}</div>
-                    <div className="text-base font-extrabold text-amber-950">−{formatInr(monthlyEmi)}</div>
-                  </div>
-                  <div className={`rounded-lg p-2.5 ${monthlyLeft >= 0 ? 'bg-emerald-50' : 'bg-red-50'}`}>
-                    <div className={`text-[10px] font-semibold ${monthlyLeft >= 0 ? 'text-emerald-800' : 'text-red-800'}`}>
-                      {labels.left}
-                    </div>
-                    <div className={`text-base font-extrabold ${monthlyLeft >= 0 ? 'text-emerald-900' : 'text-red-800'}`}>
-                      {monthlyLeft >= 0 ? '+' : '−'}
-                      {formatInr(Math.abs(monthlyLeft))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+        {/* Clean Horizontal Monthly Ledger */}
+        {!isOverLimit && (
+          <div className="mt-6 border-t border-stone-200 pt-5">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <span className="gs-section-eyebrow">{labels.passbook}</span>
               <button
                 type="button"
-                onClick={onOpenVerify}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-stone-400/50 bg-white px-3 py-1.5 text-xs font-bold text-stone-800 hover:bg-stone-50"
+                onClick={onGoFinance}
+                className="text-xs font-semibold text-[#14532D] underline underline-offset-4 hover:text-[#0F3F22]"
               >
-                <Edit3 className="h-3.5 w-3.5" />
-                <span>{strings.editBtn}</span>
+                {dataSource === 'user_numbers'
+                  ? REAL_NUMBERS_TERMS[language].badgeUser
+                  : `${REAL_NUMBERS_TERMS[language].badgeEstimate} — ${labels.editNumbers}`}
               </button>
-              <span className="text-xs text-stone-700">{narrative.viabilityExplanation}</span>
+            </div>
+            <div className="grid grid-cols-2 divide-y divide-stone-200 border border-stone-200 tabular-nums sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+              <div className="p-3.5 sm:p-4">
+                <div className="text-[11px] font-medium text-stone-500">{labels.in}</div>
+                <div className="mt-1 text-xl font-bold text-stone-900">{formatInr(monthlyIn)}</div>
+              </div>
+              <div className="p-3.5 sm:p-4">
+                <div className="text-[11px] font-medium text-stone-500">{labels.out}</div>
+                <div className="mt-1 text-xl font-bold text-stone-900">−{formatInr(monthlyOut)}</div>
+              </div>
+              <div className="p-3.5 sm:p-4">
+                <div className="text-[11px] font-medium text-stone-500">{labels.emi}</div>
+                <div className="mt-1 text-xl font-bold text-[#9A3412]">−{formatInr(monthlyEmi)}</div>
+              </div>
+              <div className={`p-3.5 sm:p-4 ${monthlyLeft >= 0 ? 'bg-[#F2F6F3]' : 'bg-[#FEF2F2]'}`}>
+                <div className={`text-[11px] font-semibold ${monthlyLeft >= 0 ? 'text-[#14532D]' : 'text-[#991B1B]'}`}>
+                  {labels.left}
+                </div>
+                <div className={`mt-1 text-xl font-bold ${monthlyLeft >= 0 ? 'text-[#14532D]' : 'text-[#991B1B]'}`}>
+                  {monthlyLeft >= 0 ? '+' : '−'}
+                  {formatInr(Math.abs(monthlyLeft))}
+                </div>
+              </div>
             </div>
           </div>
+        )}
+      </section>
 
-          {/* Sizing Toggle */}
+      {/* Main 2-Column Body (open paper sections, zero redundant box clutter) */}
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="space-y-8 lg:col-span-7">
+          {/* Loan Sizing Comparison */}
           {maxLoan.status === 'ELIGIBLE' && (
-            <section className="rounded-xl border border-stone-300 bg-white p-4 shadow-sm">
-              <div className="grid grid-cols-2 gap-2">
+            <section>
+              <div className="mb-3 flex items-baseline justify-between border-b border-stone-300 pb-2">
+                <h2 className="text-base font-bold text-stone-900">{strings.recommendedSizeLabel}</h2>
+                <span className="text-xs text-stone-500">{activeLoan.scheme?.name}</span>
+              </div>
+              <div className="grid grid-cols-2 divide-x divide-stone-200 overflow-hidden rounded-md border border-stone-300 bg-white">
                 <button
                   type="button"
                   onClick={() => onToggleSize(true)}
-                  className={`rounded-lg border p-3 text-left ${
-                    useRecommendedSize
-                      ? 'border-emerald-700 bg-emerald-50 ring-1 ring-emerald-700'
-                      : 'border-stone-200 bg-stone-50'
+                  className={`p-4 text-left transition-colors ${
+                    useRecommendedSize ? 'bg-[#F2F6F3]' : 'hover:bg-stone-50'
                   }`}
                 >
-                  <div className="text-[11px] font-semibold text-stone-600">{strings.recommendedSizeLabel}</div>
-                  <div className="mt-0.5 text-lg font-extrabold tabular-nums text-stone-900">
+                  <div className="text-xs font-medium text-stone-600">{strings.useRecommended}</div>
+                  <div className="mt-1 text-xl font-bold tabular-nums text-stone-900">
                     {formatInr(rightSized.recommendedProjectCost)}
                   </div>
-                  <div className="text-[11px] font-bold text-emerald-800">{strings.useRecommended}</div>
                 </button>
                 <button
                   type="button"
                   onClick={() => onToggleSize(false)}
-                  className={`rounded-lg border p-3 text-left ${
-                    !useRecommendedSize
-                      ? 'border-emerald-700 bg-emerald-50 ring-1 ring-emerald-700'
-                      : 'border-stone-200 bg-stone-50'
+                  className={`p-4 text-left transition-colors ${
+                    !useRecommendedSize ? 'bg-[#F2F6F3]' : 'hover:bg-stone-50'
                   }`}
                 >
-                  <div className="text-[11px] font-semibold text-stone-600">{strings.maxEligibleLabel}</div>
-                  <div className="mt-0.5 text-lg font-extrabold tabular-nums text-stone-900">
+                  <div className="text-xs font-medium text-stone-600">{strings.useMaxEligible}</div>
+                  <div className="mt-1 text-xl font-bold tabular-nums text-stone-900">
                     {formatInr(maxLoan.maxProjectCostFromMargin)}
                   </div>
-                  <div className="text-[11px] font-semibold text-stone-600">{strings.useMaxEligible}</div>
                 </button>
               </div>
-              <div className="mt-3 grid grid-cols-3 gap-2 rounded-lg bg-stone-50 p-3 text-center tabular-nums">
-                <div>
-                  <div className="text-[10px] font-semibold text-stone-500">{strings.loanAmountLabel}</div>
-                  <div className="text-sm font-extrabold">{formatInr(activeLoan.loanAmount)}</div>
+              <dl className="mt-3 grid grid-cols-3 divide-x divide-stone-200 border-b border-stone-200 pb-3 text-sm tabular-nums">
+                <div className="pr-3">
+                  <dt className="text-[11px] text-stone-500">{strings.loanAmountLabel}</dt>
+                  <dd className="mt-0.5 font-bold text-stone-900">{formatInr(activeLoan.loanAmount)}</dd>
                 </div>
-                <div>
-                  <div className="text-[10px] font-semibold text-stone-500">{strings.contributionLabel}</div>
-                  <div className="text-sm font-extrabold">{formatInr(activeLoan.requiredUserContribution)}</div>
+                <div className="px-3">
+                  <dt className="text-[11px] text-stone-500">{strings.contributionLabel}</dt>
+                  <dd className="mt-0.5 font-bold text-stone-900">{formatInr(activeLoan.requiredUserContribution)}</dd>
                 </div>
-                <div>
-                  <div className="text-[10px] font-semibold text-stone-500">{strings.quarterlyInstalmentLabel}</div>
-                  <div className="text-sm font-extrabold text-emerald-800">
-                    {formatInr(Math.round(activeLoan.quarterlyInstalment))}
-                  </div>
-                  <div className="text-[10px] text-stone-500">~{formatInr(monthlyEmi)}/mo</div>
+                <div className="pl-3">
+                  <dt className="text-[11px] text-stone-500">{strings.quarterlyInstalmentLabel}</dt>
+                  <dd className="mt-0.5 font-bold text-[#14532D]">{formatInr(Math.round(activeLoan.quarterlyInstalment))}</dd>
                 </div>
-              </div>
+              </dl>
             </section>
           )}
 
-          {/* Reasons */}
-          <section className="rounded-xl border border-stone-300 bg-white p-4 shadow-sm">
-            <h3 className="text-sm font-extrabold text-stone-900">{strings.reasonsTitle}</h3>
-            <ul className="mt-2.5 space-y-2">
+          {/* Reasons List (hairline ledger rows) */}
+          <section>
+            <h2 className="border-b border-stone-300 pb-2 text-base font-bold text-stone-900">
+              {strings.reasonsTitle}
+            </h2>
+            <ul className="divide-y divide-stone-200">
               {verdict.reasons.map((r) => (
-                <li key={r.code} className="flex items-start gap-2 rounded-lg bg-stone-50 px-3 py-2 text-xs text-stone-800">
+                <li key={r.code} className="flex items-start gap-3 py-3 text-sm text-stone-800">
                   <span
-                    className={`mt-1 h-2 w-2 shrink-0 rounded-full ${
-                      r.severity === 'ok' ? 'bg-emerald-700' : r.severity === 'warn' ? 'bg-amber-600' : 'bg-red-700'
+                    className={`mt-2 h-2 w-2 shrink-0 rounded-full ${
+                      r.severity === 'ok'
+                        ? 'bg-[#14532D]'
+                        : r.severity === 'warn'
+                          ? 'bg-[#B45309]'
+                          : 'bg-[#991B1B]'
                     }`}
                   />
-                  <span>{strings.reasonLabels[r.code] || r.code}</span>
+                  <span className="leading-relaxed">{strings.reasonLabels[r.code] || r.code}</span>
                 </li>
               ))}
             </ul>
+            <p className="mt-2 text-xs text-stone-500">{narrative.viabilityExplanation}</p>
           </section>
         </div>
 
-        <div className="space-y-4 lg:col-span-5">
-          {/* Two Safer Alternatives */}
-          <section className="rounded-xl border border-stone-300 bg-white p-4 shadow-sm">
-            <div className="flex items-center gap-1.5 text-sm font-extrabold text-stone-900">
-              <Compass className="h-4 w-4 text-emerald-800" />
-              <span>{strings.alternativesTitle}</span>
-            </div>
-            <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="space-y-8 lg:col-span-5">
+          {/* Alternatives Table */}
+          <section>
+            <h2 className="border-b border-stone-300 pb-2 text-base font-bold text-stone-900">
+              {strings.alternativesTitle}
+            </h2>
+            <div className="divide-y divide-stone-200">
               {verdict.alternatives.map((alt) => (
-                <div key={alt.id} className="rounded-lg border border-stone-200 bg-stone-50 p-3">
-                  <div className="text-xs font-bold text-stone-900">
-                    {alt.kind === 'smaller_scale'
-                      ? strings.altSmallerTitle
-                      : alt.kind === 'niche_pivot'
-                        ? strings.altNicheTitle
-                        : strings.altAdjacentTitle}
-                  </div>
-                  <div className="mt-1 text-xs text-stone-600">
-                    {pickText(CATEGORY_TEMPLATES[alt.suggestedCategory].name, language)}
+                <div key={alt.id} className="flex items-baseline justify-between gap-4 py-3">
+                  <div>
+                    <div className="text-sm font-semibold text-stone-900">
+                      {alt.kind === 'smaller_scale'
+                        ? strings.altSmallerTitle
+                        : alt.kind === 'niche_pivot'
+                          ? strings.altNicheTitle
+                          : strings.altAdjacentTitle}
+                    </div>
+                    <div className="text-xs text-stone-500">
+                      {pickText(CATEGORY_TEMPLATES[alt.suggestedCategory].name, language)}
+                    </div>
                   </div>
                   {alt.suggestedProjectCost !== null && (
-                    <div className="mt-1 text-xs font-bold tabular-nums text-emerald-800">
+                    <div className="shrink-0 text-sm font-bold tabular-nums text-stone-900">
                       {formatInr(alt.suggestedProjectCost)}
                     </div>
                   )}
@@ -295,44 +295,45 @@ export function VerdictHubScreen({
             </div>
           </section>
 
-          {/* Practical Next Steps / Navigation */}
-          <div className="grid grid-cols-1 gap-2">
-            <button
-              type="button"
-              onClick={onOpenTools}
-              className="flex min-h-[48px] items-center justify-between rounded-xl border border-emerald-700/30 bg-emerald-50 px-4 py-3 text-left text-sm font-bold text-emerald-950 shadow-sm hover:bg-emerald-100"
-            >
-              <span className="inline-flex items-center gap-2">
-                <ClipboardList className="h-4 w-4 text-emerald-800" />
-                {strings.openToolsBtn}
-              </span>
-              <ArrowRight className="h-4 w-4 text-emerald-800" />
-            </button>
-            <button
-              type="button"
-              onClick={onGoFeasibility}
-              className="flex min-h-[48px] items-center justify-between rounded-xl border border-stone-300 bg-white px-4 py-3 text-left text-sm font-bold shadow-sm hover:bg-stone-50"
-            >
-              <span>{strings.feasibilityTitle}</span>
-              <ArrowRight className="h-4 w-4 text-emerald-800" />
-            </button>
-            <button
-              type="button"
-              onClick={onGoFinance}
-              className="flex min-h-[48px] items-center justify-between rounded-xl border border-stone-300 bg-white px-4 py-3 text-left text-sm font-bold shadow-sm hover:bg-stone-50"
-            >
-              <span>{strings.financeTitle}</span>
-              <ArrowRight className="h-4 w-4 text-emerald-800" />
-            </button>
-            <button
-              type="button"
-              onClick={onGoExport}
-              className="flex min-h-[50px] items-center justify-between rounded-xl bg-emerald-800 px-4 py-3.5 text-left text-sm font-bold text-white shadow-sm hover:bg-emerald-900"
-            >
+          {/* Clean Index Menu */}
+          <section>
+            <h2 className="border-b border-stone-300 pb-2 text-base font-bold text-stone-900">
+              {labels.nextLabel}
+            </h2>
+            <nav className="divide-y divide-stone-200">
+              <button
+                type="button"
+                onClick={onOpenTools}
+                className="flex w-full items-center justify-between py-3.5 text-left text-sm font-semibold text-stone-900 transition-colors hover:text-[#14532D]"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <ClipboardList className="h-4 w-4 text-[#14532D]" />
+                  {strings.openToolsBtn}
+                </span>
+                <ArrowRight className="h-4 w-4 text-stone-400" />
+              </button>
+              <button
+                type="button"
+                onClick={onGoFeasibility}
+                className="flex w-full items-center justify-between py-3.5 text-left text-sm font-semibold text-stone-900 transition-colors hover:text-[#14532D]"
+              >
+                <span>{strings.feasibilityTitle}</span>
+                <ArrowRight className="h-4 w-4 text-stone-400" />
+              </button>
+              <button
+                type="button"
+                onClick={onGoFinance}
+                className="flex w-full items-center justify-between py-3.5 text-left text-sm font-semibold text-stone-900 transition-colors hover:text-[#14532D]"
+              >
+                <span>{strings.financeTitle}</span>
+                <ArrowRight className="h-4 w-4 text-stone-400" />
+              </button>
+            </nav>
+            <button type="button" onClick={onGoExport} className="gs-btn-primary mt-4 w-full">
               <span>{strings.exportTitle}</span>
               <ArrowRight className="h-4 w-4" />
             </button>
-          </div>
+          </section>
         </div>
       </div>
     </div>

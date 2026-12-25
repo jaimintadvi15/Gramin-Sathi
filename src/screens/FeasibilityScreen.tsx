@@ -26,10 +26,24 @@ export function FeasibilityScreen({
 }) {
   const vName = village?.name ?? (customVillageName.trim() || district.districtName);
 
+  const districtContextHeading =
+    language === 'gu'
+      ? `${district.districtName} જિલ્લાની પૃષ્ઠભૂમિ (ગામની નહીં)`
+      : language === 'hi'
+        ? `${district.districtName} जिले की पृष्ठभूमि (गांव स्तर नहीं)`
+        : `${district.districtName} District Context (Not Village-Specific)`;
+
   return (
-    <div className="mx-auto max-w-lg space-y-4 px-4 py-4 pb-24 lg:max-w-6xl lg:px-6 lg:py-6 lg:pb-12">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-lg font-extrabold text-stone-900">{strings.feasibilityTitle}</h2>
+    <div className="mx-auto max-w-lg space-y-8 px-4 py-6 pb-24 lg:max-w-6xl lg:px-8 lg:py-10 lg:pb-16">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E4E1D9] pb-4">
+        <div>
+          <div className="gs-section-eyebrow">
+            {vName} · {village?.catchmentRadiusKm ?? 8} km radius
+          </div>
+          <h1 className="mt-1 text-2xl font-bold text-stone-900 sm:text-3xl">
+            {strings.feasibilityTitle}
+          </h1>
+        </div>
         <ReadAloudButton
           text={`${strings.feasibilityTitle}. ${pickText(template.suggestedPriceRange, language)}`}
           language={language}
@@ -38,175 +52,227 @@ export function FeasibilityScreen({
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
-        <div className="space-y-4 lg:col-span-5">
-          <section className="space-y-2.5 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-stone-900">{strings.catchmentTitle}</h3>
-              <span className="text-xs text-stone-500">
-                {vName} ({village?.catchmentRadiusKm ?? 8} km)
-              </span>
+      {/* Honest Data Separation: Village-Level vs District Context */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="space-y-8 lg:col-span-5">
+          {/* Village-Specific Facts */}
+          <section>
+            <div className="flex items-baseline justify-between border-b border-stone-300 pb-2">
+              <h2 className="text-base font-bold text-stone-900">{vName} — {strings.catchmentTitle}</h2>
             </div>
-
-            <div className="rounded-xl bg-stone-50 p-3">
-              <div className="flex justify-between text-xs">
-                <span className="text-stone-600">{strings.populationLabel}</span>
-                <strong>{village?.population.value?.toLocaleString('en-IN') ?? strings.dataNotAvailable}</strong>
-              </div>
-              <div className="mt-1.5">
-                <SourceBadge
-                  meta={
-                    village?.population.meta ?? {
-                      source: 'Not in Census offline list',
-                      year: null,
-                      confidence: 'low',
+            <dl className="divide-y divide-stone-200 border-b border-stone-200">
+              <div className="py-3.5">
+                <div className="flex items-baseline justify-between gap-2 text-sm">
+                  <dt className="text-stone-600">{strings.populationLabel}</dt>
+                  <dd className="font-bold tabular-nums text-stone-900">
+                    {village?.population.value?.toLocaleString('en-IN') ?? strings.dataNotAvailable}
+                  </dd>
+                </div>
+                <div className="mt-1">
+                  <SourceBadge
+                    meta={
+                      village?.population.meta ?? {
+                        source: 'Not in Census offline list',
+                        year: null,
+                        confidence: 'low',
+                      }
                     }
-                  }
-                  strings={strings}
-                />
+                    strings={strings}
+                  />
+                </div>
               </div>
-            </div>
 
-            <div className="rounded-xl bg-stone-50 p-3">
-              <div className="flex justify-between text-xs">
-                <span className="text-stone-600">{strings.householdsLabel}</span>
-                <strong>{district.ruralHouseholds.value?.toLocaleString('en-IN') ?? strings.dataNotAvailable}</strong>
+              <div className="py-3.5">
+                <div className="flex items-baseline justify-between gap-2 text-sm">
+                  <dt className="text-stone-600">{strings.competitorsLabel}</dt>
+                  <dd className="font-bold tabular-nums text-stone-900">
+                    {competitors.count !== null
+                      ? `${competitors.count} (${competitors.density})`
+                      : strings.dataNotAvailable}
+                  </dd>
+                </div>
+                <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                  <SourceBadge
+                    meta={{
+                      source: competitors.sourceLabel,
+                      year: competitors.updatedByUser ? 2026 : null,
+                      confidence: competitors.updatedByUser ? 'high' : 'low',
+                    }}
+                    updatedByUser={competitors.updatedByUser}
+                    strings={strings}
+                  />
+                  <button
+                    type="button"
+                    onClick={onOpenVerify}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#14532D] underline underline-offset-2"
+                  >
+                    <Edit3 className="h-3 w-3" />
+                    <span>{strings.editBtn}</span>
+                  </button>
+                </div>
               </div>
-              <div className="mt-1.5">
-                <SourceBadge meta={district.ruralHouseholds.meta} strings={strings} />
-              </div>
-            </div>
+            </dl>
+          </section>
 
-            <div className="rounded-xl bg-stone-50 p-3">
-              <div className="flex justify-between text-xs">
-                <span className="text-stone-600">{strings.literacyLabel}</span>
-                <strong>
-                  {district.ruralLiteracyPct.value !== null
-                    ? `${district.ruralLiteracyPct.value}%`
-                    : strings.dataNotAvailable}
-                </strong>
+          {/* Clearly Labelled District Background */}
+          <section>
+            <h2 className="border-b border-stone-300 pb-2 text-sm font-bold text-stone-700">
+              {districtContextHeading}
+            </h2>
+            <dl className="divide-y divide-stone-200 border-b border-stone-200">
+              <div className="py-3">
+                <div className="flex items-baseline justify-between text-sm">
+                  <dt className="text-stone-600">{strings.householdsLabel}</dt>
+                  <dd className="font-bold tabular-nums text-stone-900">
+                    {district.ruralHouseholds.value?.toLocaleString('en-IN') ?? strings.dataNotAvailable}
+                  </dd>
+                </div>
+                <div className="mt-1">
+                  <SourceBadge meta={district.ruralHouseholds.meta} strings={strings} />
+                </div>
               </div>
-              <div className="mt-1.5">
-                <SourceBadge meta={district.ruralLiteracyPct.meta} strings={strings} />
+              <div className="py-3">
+                <div className="flex items-baseline justify-between text-sm">
+                  <dt className="text-stone-600">{strings.literacyLabel}</dt>
+                  <dd className="font-bold tabular-nums text-stone-900">
+                    {district.ruralLiteracyPct.value !== null
+                      ? `${district.ruralLiteracyPct.value}%`
+                      : strings.dataNotAvailable}
+                  </dd>
+                </div>
+                <div className="mt-1">
+                  <SourceBadge meta={district.ruralLiteracyPct.meta} strings={strings} />
+                </div>
               </div>
-            </div>
-
-            <div className="rounded-xl bg-stone-50 p-3">
-              <div className="flex justify-between text-xs">
-                <span className="text-stone-600">{strings.competitorsLabel}</span>
-                <strong>
-                  {competitors.count !== null
-                    ? `${competitors.count} (${competitors.density})`
-                    : strings.dataNotAvailable}
-                </strong>
-              </div>
-              <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
-                <SourceBadge
-                  meta={{
-                    source: competitors.sourceLabel,
-                    year: competitors.updatedByUser ? 2026 : null,
-                    confidence: competitors.updatedByUser ? 'high' : 'low',
-                  }}
-                  updatedByUser={competitors.updatedByUser}
-                  strings={strings}
-                />
-                <button
-                  type="button"
-                  onClick={onOpenVerify}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline"
-                >
-                  <Edit3 className="h-3 w-3" />
-                  <span>{strings.editBtn}</span>
-                </button>
-              </div>
-            </div>
+            </dl>
           </section>
         </div>
 
-        <div className="space-y-4 lg:col-span-7">
-          <section className="space-y-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+        {/* Right Column: Channels, Niches, SWOT, Risks */}
+        <div className="space-y-8 lg:col-span-7">
+          <section className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div>
-              <h3 className="text-sm font-bold text-stone-900">{strings.channelsTitle}</h3>
-              <ul className="mt-2 list-inside list-disc space-y-1 text-xs text-stone-700">
+              <h2 className="border-b border-stone-300 pb-2 text-base font-bold text-stone-900">
+                {strings.channelsTitle}
+              </h2>
+              <ul className="mt-2.5 divide-y divide-stone-200 text-sm text-stone-700">
                 {template.salesChannels.map((c, i) => (
-                  <li key={i}>{pickText(c, language)}</li>
+                  <li key={i} className="py-2">{pickText(c, language)}</li>
                 ))}
               </ul>
             </div>
-            <div className="border-t border-stone-100 pt-3">
-              <h3 className="text-sm font-bold text-stone-900">{strings.nichesTitle}</h3>
-              <ul className="mt-2 space-y-1.5">
+            <div>
+              <h2 className="border-b border-stone-300 pb-2 text-base font-bold text-stone-900">
+                {strings.nichesTitle}
+              </h2>
+              <ul className="mt-2.5 divide-y divide-stone-200 text-sm text-stone-800">
                 {template.underservedNiches.map((n, i) => (
-                  <li key={i} className="rounded-xl bg-emerald-50 px-3 py-2 text-xs text-emerald-950">
-                    {pickText(n, language)}
-                  </li>
+                  <li key={i} className="py-2">{pickText(n, language)}</li>
                 ))}
               </ul>
             </div>
           </section>
 
-          <section className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-            <h3 className="text-sm font-bold text-stone-900">{strings.swotTitle}</h3>
-            <div className="mt-2.5 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
-              <div className="rounded-xl bg-emerald-50 p-3">
-                <strong>{strings.swotS}</strong>
-                <p className="mt-1 text-emerald-900">{pickText(template.swotHints.strengths[0], language)}</p>
+          {/* Clean 2x2 Hairline SWOT Matrix (no pastel boxes) */}
+          <section>
+            <h2 className="border-b border-stone-300 pb-2 text-base font-bold text-stone-900">
+              {strings.swotTitle}
+            </h2>
+            <div className="mt-3 grid grid-cols-1 border border-stone-300 bg-white sm:grid-cols-2">
+              <div className="border-b border-stone-200 p-4 sm:border-r">
+                <div className="gs-section-eyebrow text-[#14532D]">{strings.swotS}</div>
+                <p className="mt-1.5 text-sm leading-relaxed text-stone-800">
+                  {pickText(template.swotHints.strengths[0], language)}
+                </p>
               </div>
-              <div className="rounded-xl bg-amber-50 p-3">
-                <strong>{strings.swotW}</strong>
-                <p className="mt-1 text-amber-900">{pickText(template.swotHints.weaknesses[0], language)}</p>
+              <div className="border-b border-stone-200 p-4">
+                <div className="gs-section-eyebrow text-[#9A3412]">{strings.swotW}</div>
+                <p className="mt-1.5 text-sm leading-relaxed text-stone-800">
+                  {pickText(template.swotHints.weaknesses[0], language)}
+                </p>
               </div>
-              <div className="rounded-xl bg-sky-50 p-3">
-                <strong>{strings.swotO}</strong>
-                <p className="mt-1 text-sky-900">{pickText(template.swotHints.opportunities[0], language)}</p>
+              <div className="border-b border-stone-200 p-4 sm:border-b-0 sm:border-r">
+                <div className="gs-section-eyebrow text-stone-600">{strings.swotO}</div>
+                <p className="mt-1.5 text-sm leading-relaxed text-stone-800">
+                  {pickText(template.swotHints.opportunities[0], language)}
+                </p>
               </div>
-              <div className="rounded-xl bg-rose-50 p-3">
-                <strong>{strings.swotT}</strong>
-                <p className="mt-1 text-rose-900">{pickText(template.swotHints.threats[0], language)}</p>
+              <div className="p-4">
+                <div className="gs-section-eyebrow text-[#991B1B]">{strings.swotT}</div>
+                <p className="mt-1.5 text-sm leading-relaxed text-stone-800">
+                  {pickText(template.swotHints.threats[0], language)}
+                </p>
               </div>
             </div>
           </section>
 
-          <section className="space-y-2 rounded-2xl border border-stone-200 bg-white p-4 text-xs text-stone-700 shadow-sm">
-            <h3 className="text-sm font-bold text-stone-900">{strings.risksTitle}</h3>
-            <p>
-              <strong className="text-stone-900">{strings.riskSupply}: </strong>
-              {pickText(template.localRisks.supply, language)}
-            </p>
-            <p>
-              <strong className="text-stone-900">{strings.riskSeasonality}: </strong>
-              {pickText(template.localRisks.seasonality, language)}
-            </p>
-            <p>
-              <strong className="text-stone-900">{strings.riskSingleBuyer}: </strong>
-              {pickText(template.localRisks.singleBuyer, language)}
-            </p>
-            <div className="border-t border-stone-100 pt-2">
-              <h3 className="text-sm font-bold text-stone-900">{strings.pricingTitle}</h3>
-              <p className="mt-1">{pickText(template.suggestedPriceRange, language)}</p>
-            </div>
+          {/* Local Risks & Pricing */}
+          <section>
+            <h2 className="border-b border-stone-300 pb-2 text-base font-bold text-stone-900">
+              {strings.risksTitle}
+            </h2>
+            <dl className="divide-y divide-stone-200 border-b border-stone-200 text-sm">
+              <div className="py-3">
+                <dt className="font-semibold text-stone-900">{strings.riskSupply}</dt>
+                <dd className="mt-0.5 text-stone-600">{pickText(template.localRisks.supply, language)}</dd>
+              </div>
+              <div className="py-3">
+                <dt className="font-semibold text-stone-900">{strings.riskSeasonality}</dt>
+                <dd className="mt-0.5 text-stone-600">{pickText(template.localRisks.seasonality, language)}</dd>
+              </div>
+              <div className="py-3">
+                <dt className="font-semibold text-stone-900">{strings.riskSingleBuyer}</dt>
+                <dd className="mt-0.5 text-stone-600">{pickText(template.localRisks.singleBuyer, language)}</dd>
+              </div>
+              <div className="py-3">
+                <dt className="font-semibold text-stone-900">{strings.pricingTitle}</dt>
+                <dd className="mt-0.5 text-stone-600">{pickText(template.suggestedPriceRange, language)}</dd>
+              </div>
+            </dl>
           </section>
         </div>
       </div>
 
-      <section className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-        <h3 className="text-sm font-bold text-stone-900">{strings.sourceCoverageTitle}</h3>
-        <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {district.sourceCoverage.map((src) => (
-            <div key={src.id} className="rounded-xl border border-stone-200 bg-stone-50 p-3 text-xs">
-              <div className="flex items-center justify-between">
-                <span className="font-bold">{src.name}</span>
-                <span className="rounded-full bg-stone-200 px-2 py-0.5 text-[10px] font-bold uppercase">
-                  {src.coverageStatus}
-                </span>
-              </div>
-              <div className="mt-0.5 text-[11px] text-stone-500">
-                {src.year} • {src.granularity}
-              </div>
-              <p className="mt-1 text-stone-700">{src.summary}</p>
-              <p className="mt-1 text-[11px] text-amber-800">Gap: {src.gaps}</p>
-            </div>
-          ))}
+      {/* Real Data Coverage Table */}
+      <section>
+        <h2 className="border-b border-stone-300 pb-2 text-base font-bold text-stone-900">
+          {strings.sourceCoverageTitle}
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[640px] border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b border-stone-300 text-[11px] uppercase tracking-wider text-stone-500">
+                <th className="py-2.5 pr-4 font-semibold">Source</th>
+                <th className="py-2.5 pr-4 font-semibold">Status</th>
+                <th className="py-2.5 pr-4 font-semibold">Year</th>
+                <th className="py-2.5 pr-4 font-semibold">Coverage</th>
+                <th className="py-2.5 font-semibold">Known Gap</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-stone-200 bg-white">
+              {district.sourceCoverage.map((src) => (
+                <tr key={src.id}>
+                  <td className="px-2 py-3 font-semibold text-stone-900">{src.name}</td>
+                  <td className="py-3 pr-4">
+                    <span
+                      className={`text-[11px] font-bold uppercase ${
+                        src.coverageStatus === 'available'
+                          ? 'text-[#14532D]'
+                          : src.coverageStatus === 'partial'
+                            ? 'text-[#9A3412]'
+                            : 'text-stone-500'
+                      }`}
+                    >
+                      {src.coverageStatus}
+                    </span>
+                  </td>
+                  <td className="py-3 pr-4 tabular-nums text-stone-600">{src.year}</td>
+                  <td className="py-3 pr-4 text-stone-700">{src.granularity}</td>
+                  <td className="px-2 py-3 text-stone-600">{src.gaps}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
     </div>
