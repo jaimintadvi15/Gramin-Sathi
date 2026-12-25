@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import { useState, type ComponentType } from 'react';
 import {
   AlertTriangleIcon,
   ArrowRightIcon,
@@ -12,7 +12,7 @@ import {
   ScissorsIcon,
   type IconProps,
 } from '../components/icons/index.ts';
-import heroBg from '../assets/hero-rural-enterprise.jpg';
+import heroBg from '../assets/hero-gujarat-morning.jpg';
 import { CATEGORY_LIST } from '../data/categoryTemplates/index.ts';
 import type {
   BusinessCategoryId,
@@ -62,6 +62,8 @@ export function WelcomeScreen({
   onOpenTools: () => void;
 }) {
   const t = SIMPLE_FINANCE_TERMS[inputs.language];
+  const [heroLoaded, setHeroLoaded] = useState(false);
+  const [heroFailed, setHeroFailed] = useState(false);
   const blockVillages = district.villages.filter((v) => v.blockId === inputs.blockId);
   const preview = calculateLoan(inputs.marginMoney);
   const monthlySave = Math.round(preview.quarterlyInstalment / 3);
@@ -72,17 +74,17 @@ export function WelcomeScreen({
   const readText = `${strings.appName}. ${strings.tagline} ${strings.q1} ${strings.q2} ${strings.q3}`;
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-stone-900">
+    <div className="min-h-screen bg-[#F8F7F1] text-[#26332D]">
       {/* Top Masthead */}
-      <header className="border-b border-[#E4E1D9] bg-white">
+      <header className="sticky top-0 z-20 border-b border-[#E0DCD0] bg-[#F8F7F1]/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5">
             <GraminSaathiMark size={30} animation="draw" />
             <div>
-              <div className="text-sm font-bold leading-none tracking-tight text-stone-900">
+              <div className="text-sm font-extrabold leading-none tracking-tight text-[#26332D]">
                 {strings.appName}
               </div>
-              <div className="mt-0.5 text-[11px] text-stone-500">{strings.pilotBadge}</div>
+              <div className="mt-0.5 text-[11px] font-medium text-[#66756E]">{strings.pilotBadge}</div>
             </div>
           </div>
 
@@ -94,7 +96,7 @@ export function WelcomeScreen({
               labelStop={strings.stopListenBtn}
               className="hidden sm:inline-flex"
             />
-            <div className="inline-flex divide-x divide-stone-200 overflow-hidden rounded-md border border-stone-300">
+            <div className="inline-flex divide-x divide-[#D5D0C3] overflow-hidden rounded-lg border border-[#D5D0C3] bg-white">
               {LANG_OPTIONS.map((opt) => {
                 const active = inputs.language === opt.id;
                 return (
@@ -103,8 +105,8 @@ export function WelcomeScreen({
                     type="button"
                     onClick={() => onChangeInputs({ language: opt.id })}
                     className={`px-3 py-1.5 text-xs font-semibold transition-colors ${active
-                      ? 'bg-[#14532D] text-white'
-                      : 'bg-white text-stone-700 hover:bg-stone-50'
+                      ? 'bg-[#174C3C] text-white'
+                      : 'bg-white text-[#26332D] hover:bg-[#EEE9DC]/60'
                       }`}
                   >
                     {opt.native}
@@ -116,38 +118,82 @@ export function WelcomeScreen({
         </div>
       </header>
 
-      {/* Editorial Hero with Rural Enterprise Photograph */}
-      <section className="relative overflow-hidden border-b border-[#E4E1D9]">
-        <img
-          src={heroBg}
-          alt="Rural enterprise scene in Gujarat showing village shop and dairy unit"
-          fetchPriority="high"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[78%_center]"
-        />
-        {/* Grounded charcoal neutral scrim — zero glow */}
+      {/* Luminous Fintech & Rural Gujarat Hero */}
+      <section className="gs-hero-backdrop relative overflow-hidden border-b border-[#E0DCD0]">
+        {/* Clean early-morning rural Gujarat landscape with graceful fallback */}
+        {!heroFailed && (
+          <img
+            src={heroBg}
+            alt="Sunlit agricultural fields and quiet village skyline in rural Anand District, Gujarat at morning golden hour"
+            fetchPriority="high"
+            decoding="async"
+            onLoad={() => setHeroLoaded(true)}
+            onError={() => setHeroFailed(true)}
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[58%_54%] transition-opacity duration-500 motion-reduce:transition-none sm:object-[60%_50%] ${
+              heroLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        )}
+
+        {/* Layer 1: Forest-green atmospheric gradient (mobile stack vs desktop split) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-stone-950/65 lg:bg-gradient-to-r lg:from-stone-950/88 lg:via-stone-950/58 lg:to-stone-950/20"
+          className="pointer-events-none absolute inset-0 lg:hidden"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(23, 76, 60, 0.80) 0%, rgba(23, 76, 60, 0.60) 44%, rgba(29, 101, 72, 0.28) 72%, rgba(248, 247, 241, 0.24) 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden lg:block"
+          style={{
+            background:
+              'linear-gradient(100deg, rgba(23, 76, 60, 0.86) 0%, rgba(23, 76, 60, 0.68) 38%, rgba(29, 101, 72, 0.30) 64%, rgba(220, 233, 223, 0.12) 86%, rgba(248, 247, 241, 0.08) 100%)',
+          }}
         />
 
-        <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-16">
+        {/* Layer 2: Soft horizon light & seamless ivory transition */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 52% 48% at 84% 16%, rgba(238, 233, 220, 0.24) 0%, rgba(197, 164, 109, 0.08) 45%, transparent 72%), linear-gradient(180deg, rgba(23, 76, 60, 0.14) 0%, rgba(23, 76, 60, 0) 24%, rgba(23, 76, 60, 0) 78%, rgba(248, 247, 241, 0.34) 100%)',
+          }}
+        />
+
+        {/* Subtle organic horizon curve for quiet architectural separation */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 44"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-5 w-full sm:h-7 lg:h-9"
+        >
+          <path d="M0 44V20C320 2 760 36 1120 16C1260 8 1360 10 1440 16V44H0Z" fill="#F8F7F1" />
+        </svg>
+
+        <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 px-4 pb-14 pt-10 sm:px-6 sm:pb-16 sm:pt-12 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-8 lg:pb-20 lg:pt-16">
           {/* Left: Clear Statement */}
           <div className="lg:col-span-6">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-amber-300">
-              {strings.pilotBadge}
-            </p>
-            <h1 className="mt-3 text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#DCE9DF]/30 bg-[#174C3C]/45 px-3 py-1 backdrop-blur-[2px]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#C5A46D]" aria-hidden="true" />
+              <p className="text-[11px] font-bold uppercase tracking-[0.11em] text-[#F1E2C4]">
+                {strings.pilotBadge}
+              </p>
+            </div>
+            <h1 className="mt-4 text-[30px] font-extrabold leading-[1.12] tracking-[-0.026em] text-white [text-shadow:0_2px_18px_rgba(14,43,34,0.28)] sm:text-4xl lg:text-[44px]">
               {strings.tagline}
             </h1>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-stone-200 sm:text-base">
+            <p className="mt-4 max-w-lg text-[15px] font-medium leading-relaxed text-[#EEF4EF] [text-shadow:0_1px_10px_rgba(14,43,34,0.22)] sm:text-base">
               {strings.q1} {strings.q2} {strings.q3}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
                 onClick={onOpenTools}
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-md border border-white/35 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/40 bg-[#174C3C]/55 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-[3px] transition-colors hover:border-white/65 hover:bg-[#174C3C]/75"
               >
                 <BusinessPlanningIcon size={16} inheritColor animation="hover" />
                 <span>{strings.openToolsBtn}</span>
@@ -156,7 +202,7 @@ export function WelcomeScreen({
                 <button
                   type="button"
                   onClick={onResume}
-                  className="inline-flex min-h-[42px] items-center gap-1.5 px-2 text-xs font-semibold text-amber-200 underline underline-offset-4 hover:text-white"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 px-2 text-xs font-semibold text-[#F4E6CC] underline decoration-[#C5A46D] underline-offset-4 transition-colors hover:text-white"
                 >
                   {strings.resumeBtn}
                 </button>
@@ -164,11 +210,11 @@ export function WelcomeScreen({
             </div>
           </div>
 
-          {/* Right: Crisp Application Start Sheet */}
-          <div className="w-full rounded-lg border border-stone-200 bg-white p-5 shadow-md sm:p-6 lg:col-span-6 xl:col-span-5 xl:col-start-8">
-            <div className="border-b border-stone-200 pb-3">
-              <div className="gs-section-eyebrow">{strings.intakeTitle}</div>
-              <p className="mt-0.5 text-xs text-stone-500">{strings.intakeSubtitle}</p>
+          {/* Right: Crisp Bright Assessment Sheet */}
+          <div className="w-full rounded-2xl border border-[#E0DCD0]/90 bg-white/[0.98] p-5 shadow-[0_22px_50px_-18px_rgba(23,76,60,0.28),0_4px_14px_-4px_rgba(23,76,60,0.10)] sm:p-6 lg:col-span-6 xl:col-span-5 xl:col-start-8">
+            <div className="border-b border-[#EAE6DA] pb-3.5">
+              <div className="gs-section-eyebrow text-[#174C3C]">{strings.intakeTitle}</div>
+              <p className="mt-0.5 text-xs text-[#66756E]">{strings.intakeSubtitle}</p>
             </div>
 
             <div className="mt-4 space-y-4">
@@ -248,13 +294,13 @@ export function WelcomeScreen({
                         type="button"
                         onClick={() => onChangeInputs({ category: cat.id })}
                         className={`flex min-h-[44px] items-center justify-center gap-1.5 px-2 py-2 text-xs font-semibold transition-colors ${active
-                          ? 'bg-[#14532D] text-white'
-                          : 'bg-white text-stone-700 hover:bg-stone-50'
+                          ? 'bg-[#174C3C] text-white'
+                          : 'bg-white text-[#26332D] hover:bg-[#F8F7F1]'
                           }`}
                       >
                         <Icon size={16} inheritColor={active} animation="hover" />
                         <span className="truncate">
-                          {pickText(cat.name, inputs.language).split(' ')[0]}
+                          {pickText(cat.name, inputs.language).split(' ')[0].replace(/[,&]+$/g, '')}
                         </span>
                       </button>
                     );
@@ -275,8 +321,8 @@ export function WelcomeScreen({
                         type="button"
                         onClick={() => onChangeInputs({ marginMoney: amt })}
                         className={`rounded border px-2 py-0.5 text-[11px] font-semibold tabular-nums transition-colors ${inputs.marginMoney === amt
-                          ? 'border-[#14532D] bg-[#F2F6F3] text-[#14532D]'
-                          : 'border-stone-200 bg-white text-stone-600 hover:border-stone-400'
+                          ? 'border-[#174C3C] bg-[#DCE9DF]/60 text-[#174C3C]'
+                          : 'border-[#E0DCD0] bg-white text-[#4B5A53] hover:border-[#8BAE9A]'
                           }`}
                       >
                         {amt >= 100_000 ? '₹1L' : `₹${amt / 1000}k`}
@@ -383,7 +429,7 @@ export function WelcomeScreen({
 
       {/* Open Editorial 3-Step Strip (no boxed card clutter) */}
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <div className="grid grid-cols-1 divide-y divide-[#E4E1D9] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="grid grid-cols-1 divide-y divide-[#E0DCD0] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {[
             {
               num: '01',
@@ -411,8 +457,8 @@ export function WelcomeScreen({
                   <StepIcon size={24} animation="scroll" />
                   <span className="text-xs font-bold tabular-nums text-[#174C3C]">{step.num}</span>
                 </div>
-                <h2 className="mt-2.5 text-base font-bold text-stone-900">{step.title}</h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{step.desc}</p>
+                <h2 className="mt-2.5 text-base font-bold text-[#26332D]">{step.title}</h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#4B5A53]">{step.desc}</p>
               </div>
             );
           })}
