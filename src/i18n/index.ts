@@ -8,6 +8,8 @@ export interface UiStrings {
   appName: string;
   pilotBadge: string;
   tagline: string;
+  heroSubtitle: string;
+  heroEmpowerLine: string;
   q1: string;
   q2: string;
   q3: string;
@@ -199,7 +201,9 @@ export interface UiStrings {
 const en: UiStrings = {
   appName: 'GraminSaathi',
   pilotBadge: 'Rural Business & Loan Advisory',
-  tagline: 'Check if your village business makes sense before taking a loan.',
+  tagline: 'Build Your Business. Plan Your Investment. Borrow Wisely.',
+  heroSubtitle: 'Discover business opportunities, evaluate feasibility, and plan loan repayments with confidence — all in your language.',
+  heroEmpowerLine: 'GraminSaathi — Empowering Rural Entrepreneurs',
   q1: 'Is this business viable in my village?',
   q2: 'How big should it be?',
   q3: 'Can I repay the loan safely?',
@@ -395,7 +399,9 @@ const en: UiStrings = {
 const hi: UiStrings = {
   ...en,
   pilotBadge: 'ग्रामीण व्यवसाय और ऋण सलाहकार',
-  tagline: 'लोन लेने से पहले जानें कि आपके गांव में यह धंधा चलेगा या नहीं।',
+  tagline: 'अपना व्यवसाय बनाएं। निवेश की योजना बनाएं। समझदारी से ऋण लें।',
+  heroSubtitle: 'व्यावसायिक अवसर खोजें, व्यवहार्यता जांचें, और आत्मविश्वास के साथ किश्तों की योजना बनाएं — अपनी भाषा में।',
+  heroEmpowerLine: 'ग्रामीण साथी — ग्रामीण उद्यमियों को सशक्त बनाते हुए',
   q1: 'क्या यह व्यवसाय मेरे गांव में चलेगा?',
   q2: 'इसका आकार कितना होना चाहिए?',
   q3: 'क्या मैं किश्त सुरक्षित रूप से चुका पाऊंगा?',
@@ -512,7 +518,9 @@ const hi: UiStrings = {
 const gu: UiStrings = {
   ...en,
   pilotBadge: 'ગ્રામીણ વ્યવસાય અને લોન સલાહકાર',
-  tagline: 'લોન લેતા પહેલા જાણો કે તમારા ગામમાં આ ધંધો ચાલશે કે નહીં.',
+  tagline: 'તમારો વ્યવસાય બનાવો. રોકાણની યોજના કરો. સમજદારીથી લોન લો.',
+  heroSubtitle: 'વ્યવસાયની તકો શોધો, શક્યતા તપાસો અને આત્મવિશ્વાસ સાથે લોન હપ્તાની યોજના બનાવો — તમારી ભાષામાં.',
+  heroEmpowerLine: 'ગ્રામીણ સાથી — ગ્રામીણ ઉદ્યોગસાહસિકોને સશક્ત બનાવતા',
   q1: 'શું આ ધંધો મારા ગામમાં ચાલશે?',
   q2: 'તેનું કદ કેટલું હોવું જોઈએ?',
   q3: 'શું હું હપ્તો સલામત રીતે ચૂકવી શકીશ?',

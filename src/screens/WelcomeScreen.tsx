@@ -59,7 +59,7 @@ export function WelcomeScreen({
     inputs.marginMoney > 0 &&
     (Boolean(inputs.villageId) || inputs.customVillageName.trim().length > 0);
 
-  const readText = `${strings.appName}. ${strings.tagline} ${strings.q1} ${strings.q2} ${strings.q3}`;
+  const readText = `${strings.appName}. ${strings.tagline} ${strings.heroSubtitle}`;
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] text-[#26332D]">
@@ -167,11 +167,20 @@ export function WelcomeScreen({
                 {strings.pilotBadge}
               </p>
             </div>
-            <h1 className="mt-4 text-[30px] font-extrabold leading-[1.12] tracking-[-0.026em] text-white [text-shadow:0_2px_18px_rgba(14,43,34,0.28)] sm:text-4xl lg:text-[44px]">
+            <h1 className="mt-4 text-[30px] font-extrabold leading-[1.12] tracking-[-0.026em] text-white [text-shadow:0_2px_18px_rgba(14,43,34,0.28)] sm:text-4xl lg:text-[42px]">
               {strings.tagline}
             </h1>
             <p className="mt-4 max-w-lg text-[15px] font-medium leading-relaxed text-[#EEF4EF] [text-shadow:0_1px_10px_rgba(14,43,34,0.22)] sm:text-base">
-              {strings.q1} {strings.q2} {strings.q3}
+              {strings.heroSubtitle}
+            </p>
+            <p className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#EBD7B2] [text-shadow:0_1px_8px_rgba(14,43,34,0.28)] sm:text-[13px]">
+              <GraminSaathiMark
+                size={18}
+                color="#DCE9DF"
+                secondaryColor="#8BAE9A"
+                accentColor="#C5A46D"
+              />
+              <span>{strings.heroEmpowerLine}</span>
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
