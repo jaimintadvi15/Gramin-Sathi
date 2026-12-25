@@ -257,17 +257,4 @@ GraminSaathi aims to bridge the gap between entrepreneurial ambition and informe
 ---
 
 ## 🔗 Project Links
-
-- **GitHub Repository:** https://github.com/jaimintadvi15/Gramin-Sathi
-
----
-
-## ⚠️ Disclaimer
-
-GraminSaathi is an educational and business-planning support platform. Its recommendations and financial estimates are illustrative and do not constitute professional financial, legal, or banking advice. Loan approval, eligibility, repayment terms, and actual business outcomes depend on individual circumstances and the relevant financial institution.
-
----
-
-<p align="center">
-  <sub>Developed for MSU Hack-A-Throne | Pre-Screening Round</sub>
 </p>
